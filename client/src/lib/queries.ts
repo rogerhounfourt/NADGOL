@@ -709,6 +709,41 @@ export function useChat() {
   });
 }
 
+/** Bloqueios do próprio usuário e denúncias visíveis a ele (o admin vê todas as da escola). */
+export function useModeracao() {
+  const { escolaId, demo } = useEscola();
+  const qc = useQueryClient();
+  const chave = ['moderacao', escolaId];
+  const consulta = useQuery({
+    queryKey: chave,
+    enabled: !demo && !!escolaId,
+    queryFn: async () => {
+      const [b, d] = await Promise.all([
+        supabase.from('nadgol_bloqueios').select('bloqueado_id'),
+        supabase.from('nadgol_denuncias').select('mensagem_id').eq('escola_id', escolaId),
+      ]);
+      falha(b.error); falha(d.error);
+      return { bloqueados: (b.data ?? []).map(x => x.bloqueado_id as string), denunciadas: (d.data ?? []).map(x => x.mensagem_id as string) };
+    },
+  });
+  const acao = useMutation({
+    mutationFn: async (a: { tipo: 'denunciar' | 'bloquear' | 'desbloquear' | 'apagar'; id?: string }) => {
+      const { error } = a.tipo === 'denunciar' ? await supabase.from('nadgol_denuncias').upsert({ mensagem_id: a.id, escola_id: escolaId }, { onConflict: 'mensagem_id,denunciante_id', ignoreDuplicates: true })
+        : a.tipo === 'bloquear' ? await supabase.from('nadgol_bloqueios').insert({ bloqueado_id: a.id })
+        : a.tipo === 'desbloquear' ? await supabase.from('nadgol_bloqueios').delete().neq('bloqueado_id', '00000000-0000-0000-0000-000000000000')
+        : await supabase.from('nadgol_mensagens').delete().eq('id', a.id!);
+      falha(error);
+    },
+    onSuccess: (_, a) => {
+      qc.invalidateQueries({ queryKey: chave });
+      if (a.tipo === 'apagar') qc.invalidateQueries({ queryKey: ['chat', escolaId] });
+      if (a.tipo === 'denunciar') toast.success('Denúncia enviada. A escola vai analisar.');
+    },
+    onError: erroPadrao,
+  });
+  return { bloqueados: consulta.data?.bloqueados ?? [], denunciadas: consulta.data?.denunciadas ?? [], acao };
+}
+
 function paraMensagem(r: any): ChatMessage {
   return { id: r.id, senderId: r.autor_id, senderName: r.autor_nome || 'Usuário', senderRole: PAPEL_ROLE[r.autor_papel] ?? 'parent', message: r.mensagem, timestamp: r.criado_em, roomId: r.sala };
 }

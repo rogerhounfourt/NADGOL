@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useApp } from '@/contexts/AppContext';
+import ExcluirConta from '@/components/ExcluirConta';
 
 /** Usuário autenticado que ainda não pertence a nenhuma escolinha */
 export default function SemVinculo() {
@@ -38,6 +39,7 @@ export default function SemVinculo() {
         <button type="button" onClick={() => void signOut()} style={{ width: '100%', marginTop: '10px', padding: '10px', background: 'transparent', border: 'none', color: 'rgba(255,255,255,0.5)', fontFamily: 'DM Sans, sans-serif', fontSize: '12px', cursor: 'pointer' }}>
           Sair
         </button>
+        <div style={{ textAlign: 'center', marginTop: 8 }}><ExcluirConta /></div>
       </form>
     </div>
   );

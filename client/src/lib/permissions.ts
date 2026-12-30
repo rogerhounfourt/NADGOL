@@ -4,9 +4,9 @@ import type { UserRole } from "./data";
 // Isto é só experiência de uso: quem protege os dados é o RLS no banco.
 export const ROLE_PERMISSIONS: Record<UserRole, string[]> = {
   admin: ['dashboard', 'classes', 'athletes', 'attendance', 'performance', 'nadscore', 'journey', 'scout', 'intelligence', 'mentality', 'radar', 'competitions', 'financial', 'evolution', 'ranking', 'notifications', 'chat', 'access', 'settings', 'preenrollment', 'rematriculas'],
-  coach: ['dashboard', 'classes', 'athletes', 'attendance', 'performance', 'nadscore', 'journey', 'scout', 'intelligence', 'mentality', 'radar', 'tactical', 'competitions', 'evolution', 'ranking', 'notifications', 'chat'],
-  parent: ['dashboard', 'athletes', 'attendance', 'financial', 'evolution', 'nadscore', 'journey', 'mentality', 'notifications', 'chat'],
-  athlete: ['dashboard', 'athletes', 'performance', 'nadscore', 'journey', 'scout', 'intelligence', 'mentality', 'radar', 'daily', 'mindgame', 'profile', 'evolution', 'ranking', 'notifications', 'chat'],
+  coach: ['dashboard', 'classes', 'athletes', 'attendance', 'performance', 'nadscore', 'journey', 'scout', 'intelligence', 'mentality', 'radar', 'tactical', 'competitions', 'evolution', 'ranking', 'notifications', 'chat', 'settings'],
+  parent: ['dashboard', 'athletes', 'attendance', 'financial', 'evolution', 'nadscore', 'journey', 'mentality', 'notifications', 'chat', 'settings'],
+  athlete: ['dashboard', 'athletes', 'performance', 'nadscore', 'journey', 'scout', 'intelligence', 'mentality', 'radar', 'daily', 'mindgame', 'profile', 'evolution', 'ranking', 'notifications', 'chat', 'settings'],
 };
 
 export function canAccess(role: UserRole, section: string) {

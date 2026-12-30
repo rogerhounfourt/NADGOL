@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { Loading, ErrorState } from '@/components/PageState';
-import { useChat, useSendMessage } from '@/lib/queries';
+import { useChat, useSendMessage, useModeracao } from '@/lib/queries';
 import { useApp } from '@/contexts/AppContext';
 import { Send, MessageSquare } from 'lucide-react';
 
@@ -22,13 +22,15 @@ export default function Chat() {
   const { currentUser, demo, escolas } = useApp();
   const chat = useChat();
   const enviar = useSendMessage();
-  const messages = chat.data ?? [];
+  const { bloqueados, denunciadas, acao } = useModeracao();
+  const messages = (chat.data ?? []).filter(m => !bloqueados.includes(m.senderId));
+  const moderar = 'text-[11px] text-white/40 underline';
   const [input, setInput] = useState('');
   const bottomRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages]);
+  }, [messages.length]);
 
   const send = () => {
     const texto = input.trim();
@@ -49,6 +51,10 @@ export default function Chat() {
           ● Ao vivo
         </span>
       </div>
+
+      {bloqueados.length > 0 && (
+        <p className="mb-2 text-xs text-white/50">{bloqueados.length} pessoa(s) bloqueada(s). <button type="button" className="underline" onClick={() => acao.mutate({ tipo: 'desbloquear' })}>Desbloquear</button></p>
+      )}
 
       {/* Messages */}
       <div className="nadgol-card" style={{ flex: 1, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
@@ -103,6 +109,13 @@ export default function Chat() {
                   }}>
                     <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '13px', color: 'rgba(255,255,255,0.85)', lineHeight: 1.5 }}>{msg.message}</p>
                   </div>
+                  {!demo && (
+                    <div className={`mt-1 flex gap-3 ${isMe ? 'justify-end' : ''}`}>
+                      {!isMe && <button type="button" className={moderar} onClick={() => acao.mutate({ tipo: 'denunciar', id: msg.id })}>{denunciadas.includes(msg.id) ? 'Denunciada' : 'Denunciar'}</button>}
+                      {!isMe && <button type="button" className={moderar} onClick={() => acao.mutate({ tipo: 'bloquear', id: msg.senderId })}>Bloquear</button>}
+                      {!isMe && currentUser?.role === 'admin' && <button type="button" className={`${moderar} ${denunciadas.includes(msg.id) ? 'text-[#ff6b61]' : ''}`} onClick={() => acao.mutate({ tipo: 'apagar', id: msg.id })}>Apagar</button>}
+                    </div>
+                  )}
                 </div>
               </div>
             );

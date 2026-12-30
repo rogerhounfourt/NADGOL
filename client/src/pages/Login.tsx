@@ -331,6 +331,10 @@ export default function Login() {
         )}
 
 
+        <p style={{ textAlign: 'center', marginTop: '16px', fontSize: '12px', color: 'rgba(255,255,255,0.65)', fontFamily: 'DM Sans, sans-serif' }}>
+          <a href="/privacidade.html" target="_blank" rel="noreferrer" style={{ textDecoration: 'underline' }}>Privacidade</a> · <a href="/termos.html" target="_blank" rel="noreferrer" style={{ textDecoration: 'underline' }}>Termos de uso</a>
+        </p>
+
         {/* Footer */}
         <p style={{
           fontFamily: 'DM Sans, sans-serif',
