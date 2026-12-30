@@ -4,6 +4,8 @@ import { UserPlus, Check, X, Clock, Phone, Mail, MapPin, CalendarDays, ChevronDo
 import { useApp } from '@/contexts/AppContext';
 import { Loading, Empty, ErrorState } from '@/components/PageState';
 import { usePreMatriculas, useUpdatePreMatricula, type PreMatricula } from '@/lib/queries';
+import { resumo, type Linha as LinhaPreMatricula } from '@/lib/prematricula';
+import { dataBr } from '@/lib/rematricula';
 
 const txt = (c = '#fff', s = 13): React.CSSProperties => ({ fontFamily: 'DM Sans, sans-serif', fontSize: `${s}px`, color: c });
 const btn: React.CSSProperties = { display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '8px 14px', borderRadius: '6px', fontSize: '12px', fontFamily: 'DM Sans, sans-serif', cursor: 'pointer', border: 'none' };
@@ -41,8 +43,9 @@ function Card({ pm, onAprovar, onRejeitar }: { pm: PreMatricula; onAprovar: () =
             <Badge status={pm.status} />
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', ...txt('#888', 12) }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}><CalendarDays size={12} /> {new Date(pm.data_nascimento).toLocaleDateString('pt-BR')} ({idade(pm.data_nascimento)})</span>
-            <span>{pm.sexo === 'M' ? '♂ Masc' : '♀ Fem'}</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}><CalendarDays size={12} /> {dataBr(pm.data_nascimento)} ({idade(pm.data_nascimento)})</span>
+            {pm.sexo && <span>{pm.sexo === 'M' ? '♂ Masc' : '♀ Fem'}</span>}
+            {pm.ficha && <span>{pm.ficha.unidade} · {pm.ficha.plano}</span>}
             {pm.posicao && <span>⚽ {pm.posicao}</span>}
             {pm.pe_dominante && <span>🦶 {pm.pe_dominante}</span>}
           </div>
@@ -62,6 +65,12 @@ function Card({ pm, onAprovar, onRejeitar }: { pm: PreMatricula; onAprovar: () =
 
       {expanded && (
         <div style={{ marginTop: '14px', paddingTop: '14px', borderTop: '1px solid #1E1E1E', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '12px' }}>
+          {pm.ficha && (
+            <div style={{ gridColumn: '1 / -1' }}>
+              {pm.fotoUrl && <a href={pm.fotoUrl} target="_blank" rel="noreferrer"><img src={pm.fotoUrl} alt="Foto do atleta" style={{ width: 72, height: 72, borderRadius: '50%', objectFit: 'cover', marginBottom: 10 }} /></a>}
+              {resumo(pm as LinhaPreMatricula).map(([k, v]) => <p key={k} style={txt('#ddd', 12)}><span style={txt('#666', 12)}>{k}: </span>{v}</p>)}
+            </div>
+          )}
           <div>
             <p style={{ ...txt('#666', 11), textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '4px' }}>Responsável</p>
             <p style={txt('#ddd', 13)}>{pm.nome_responsavel}</p>

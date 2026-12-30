@@ -1,6 +1,7 @@
 // Camada de dados do NADGOL: toda leitura/escrita no banco passa por aqui.
 // As telas recebem os mesmos formatos de antes (Athlete, TrainingClass...),
 // então o layout não muda. No modo demonstração, devolve os dados de exemplo.
+import type { Linha as LinhaPreMatricula } from './prematricula';
 import { useEffect } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
@@ -1359,7 +1360,10 @@ export interface PreMatricula {
   escola_id: string;
   nome_atleta: string;
   data_nascimento: string;
-  sexo: 'M' | 'F';
+  sexo: 'M' | 'F' | null;
+  foto_path: string | null;
+  ficha: LinhaPreMatricula['ficha'] | null;
+  fotoUrl?: string | null;
   posicao: string | null;
   pe_dominante: string | null;
   nome_responsavel: string;
@@ -1385,7 +1389,11 @@ export function usePreMatriculas() {
       const { data, error } = await supabase.from('nadgol_pre_matriculas')
         .select('*').eq('escola_id', escolaId).order('criado_em', { ascending: false });
       falha(error);
-      return (data ?? []) as PreMatricula[];
+      const linhas = (data ?? []) as PreMatricula[];
+      const fotos = linhas.flatMap(l => l.foto_path ?? []);
+      if (!fotos.length) return linhas;
+      const { data: urls } = await supabase.storage.from(BUCKET_REMATRICULA).createSignedUrls(fotos, 3600);
+      return linhas.map(l => ({ ...l, fotoUrl: urls?.find(u => u.path === l.foto_path)?.signedUrl ?? null }));
     },
   });
 }

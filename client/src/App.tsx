@@ -16,6 +16,7 @@ import TrocarSenha from "./pages/TrocarSenha";
 import { canAccess, SECOES_CONECTADAS } from "./lib/permissions";
 
 const PublicEnrollment = lazy(() => import("./pages/PublicEnrollment"));
+const PreMatriculaNadgol = lazy(() => import("./pages/PreMatriculaNadgol"));
 const Rematricula = lazy(() => import("./pages/Rematricula"));
 
 // Cada tela é baixada só quando é aberta (carregamento inicial bem menor)
@@ -141,7 +142,11 @@ export function slugDaEscola(): string | null {
 function App() {
   const isRematricula = /^\/rematricula\/?$/.test(window.location.pathname);
 
-  if (isRematricula || isCadastroSubdomain()) {
+  const isMatricula = /^\/matricula\/?$/.test(window.location.pathname);
+  // formulário próprio da Nadgol; as outras escolas seguem no genérico
+  const outraEscola = !['nadgol', null].includes(slugDaEscola());
+
+  if (isRematricula || isMatricula || isCadastroSubdomain()) {
     return (
       <ErrorBoundary>
         <ThemeProvider defaultTheme="dark">
@@ -149,7 +154,7 @@ function App() {
             <TooltipProvider>
               <Toaster />
               <Suspense fallback={<FullScreenLoading />}>
-                {isRematricula ? <Rematricula /> : <PublicEnrollment />}
+                {isRematricula ? <Rematricula /> : outraEscola ? <PublicEnrollment /> : <PreMatriculaNadgol />}
               </Suspense>
             </TooltipProvider>
           </QueryClientProvider>

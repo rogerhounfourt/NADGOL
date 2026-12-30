@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { toast } from 'sonner';
+import { Trash2 } from 'lucide-react';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 import { useApp } from '@/contexts/AppContext';
 import { Loading, Empty, ErrorState } from '@/components/PageState';
 import { useRematriculas, useDeleteRematricula, type Rematricula } from '@/lib/queries';
@@ -32,7 +34,20 @@ function Card({ r }: { r: Rematricula }) {
           <div className="mt-4 flex flex-wrap gap-2">
             <a href={`https://wa.me/55${digitos(r.responsavel_whatsapp)}`} target="_blank" rel="noreferrer" className="rounded-md bg-[#1faa55] px-3 py-2 text-xs font-semibold text-white">Chamar responsável</a>
             <button type="button" className={botao} onClick={() => navigator.clipboard.writeText(textoWhatsapp(r)).then(() => toast.success('Dados copiados.'), () => toast.error('Não foi possível copiar.'))}>Copiar dados</button>
-            <button type="button" disabled={apagar.isPending} className={`${botao} text-[#ff8a80]`} onClick={() => { if (window.confirm(`Apagar a rematrícula de ${r.aluno_nome}? Não dá para desfazer.`)) apagar.mutate(r); }}>Apagar</button>
+            <AlertDialog>
+              <AlertDialogTrigger disabled={apagar.isPending} className={`${botao} text-[#ff8a80]`}>{apagar.isPending ? 'Apagando…' : 'Apagar'}</AlertDialogTrigger>
+              <AlertDialogContent className="max-w-sm border-[#2A2A2A] bg-[#111] text-white">
+                <AlertDialogHeader className="items-center text-center sm:text-center">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#CC1A1A]/15 text-[#ff6b61]"><Trash2 size={22} aria-hidden /></span>
+                  <AlertDialogTitle>Apagar rematrícula?</AlertDialogTitle>
+                  <AlertDialogDescription className="text-[#bbb]">A ficha e a foto de <strong className="text-white">{r.aluno_nome}</strong> serão apagadas. Não dá para desfazer.</AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter className="grid grid-cols-2 gap-2">
+                  <AlertDialogCancel className="mt-0 border-[#2A2A2A] bg-transparent text-white hover:bg-[#1A1A1A] hover:text-white">Cancelar</AlertDialogCancel>
+                  <AlertDialogAction className="bg-[#CC1A1A] text-white hover:bg-[#a81515]" onClick={() => apagar.mutate(r)}>Apagar</AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
           </div>
         </div>
       )}
