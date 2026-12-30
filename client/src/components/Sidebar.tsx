@@ -31,6 +31,7 @@ const NAV_ITEMS = [
   { id: 'notifications', label: 'Notificações', icon: Bell },
   { id: 'chat', label: 'Chat Interno', icon: MessageSquare },
   { id: 'preenrollment', label: 'Pré-Matrículas', icon: UserPlus },
+  { id: 'rematriculas', label: 'Rematrículas', icon: UserCheck },
     { id: 'access', label: 'Acessos', icon: KeyRound },
   { id: 'settings', label: 'Configurações', icon: Settings },
 ];

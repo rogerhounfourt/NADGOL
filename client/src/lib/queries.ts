@@ -6,6 +6,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { useApp } from '@/contexts/AppContext';
 import { supabase } from './supabase';
+import { BUCKET_REMATRICULA, type Linha } from './rematricula';
 import { enviarFoto, enviarEscudo, removerFotoAntiga } from './foto';
 import { ATHLETES, CLASSES, FINANCIAL, getCategory, NOTIFICATIONS, CHAT_MESSAGES, COMPETITIONS, type Competition, type Notification, type ChatMessage, type UserRole, type Athlete, type TrainingClass, type FinancialRecord } from './data';
 
@@ -1404,6 +1405,45 @@ export function useUpdatePreMatricula() {
       falha(error);
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ['pre-matriculas', escolaId] }),
+    onError: erroPadrao,
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Rematrículas (só administrador)
+// ---------------------------------------------------------------------------
+export type Rematricula = Linha & { id: string; criado_em: string; fotoUrl: string | null };
+
+export function useRematriculas() {
+  const { escolaId, demo } = useEscola();
+  return useQuery({
+    queryKey: ['rematriculas', escolaId],
+    enabled: !demo && !!escolaId,
+    queryFn: async (): Promise<Rematricula[]> => {
+      const { data, error } = await supabase.from('nadgol_rematriculas')
+        .select('*').eq('escola_id', escolaId).order('criado_em', { ascending: false });
+      falha(error);
+      const linhas = (data ?? []) as Rematricula[];
+      if (!linhas.length) return [];
+      // bucket privado: endereço temporário de 1 hora para cada foto
+      const { data: urls } = await supabase.storage.from(BUCKET_REMATRICULA).createSignedUrls(linhas.map(l => l.foto_path), 3600);
+      return linhas.map(l => ({ ...l, fotoUrl: urls?.find(u => u.path === l.foto_path)?.signedUrl ?? null }));
+    },
+  });
+}
+
+export function useDeleteRematricula() {
+  const qc = useQueryClient();
+  const { escolaId } = useEscola();
+  return useMutation({
+    mutationFn: async (r: Rematricula) => {
+      // foto primeiro: se falhar, a linha continua e dá para tentar de novo
+      const { error: erroFoto } = await supabase.storage.from(BUCKET_REMATRICULA).remove([r.foto_path]);
+      falha(erroFoto);
+      const { error } = await supabase.from('nadgol_rematriculas').delete().eq('id', r.id);
+      falha(error);
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['rematriculas', escolaId] }),
     onError: erroPadrao,
   });
 }

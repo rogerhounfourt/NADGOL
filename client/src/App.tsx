@@ -16,6 +16,7 @@ import TrocarSenha from "./pages/TrocarSenha";
 import { canAccess, SECOES_CONECTADAS } from "./lib/permissions";
 
 const PublicEnrollment = lazy(() => import("./pages/PublicEnrollment"));
+const Rematricula = lazy(() => import("./pages/Rematricula"));
 
 // Cada tela é baixada só quando é aberta (carregamento inicial bem menor)
 const PAGE_MAP: Record<string, React.LazyExoticComponent<React.ComponentType>> = {
@@ -43,6 +44,7 @@ const PAGE_MAP: Record<string, React.LazyExoticComponent<React.ComponentType>> =
   access: lazy(() => import("./pages/Access")),
   settings: lazy(() => import("./pages/Settings")),
   preenrollment: lazy(() => import("./pages/PreEnrollment")),
+  rematriculas: lazy(() => import("./pages/Rematriculas")),
 };
 
 const queryClient = new QueryClient({
@@ -137,9 +139,9 @@ export function slugDaEscola(): string | null {
 }
 
 function App() {
-  const isCadastro = isCadastroSubdomain();
+  const isRematricula = /^\/rematricula\/?$/.test(window.location.pathname);
 
-  if (isCadastro) {
+  if (isRematricula || isCadastroSubdomain()) {
     return (
       <ErrorBoundary>
         <ThemeProvider defaultTheme="dark">
@@ -147,7 +149,7 @@ function App() {
             <TooltipProvider>
               <Toaster />
               <Suspense fallback={<FullScreenLoading />}>
-                <PublicEnrollment />
+                {isRematricula ? <Rematricula /> : <PublicEnrollment />}
               </Suspense>
             </TooltipProvider>
           </QueryClientProvider>
