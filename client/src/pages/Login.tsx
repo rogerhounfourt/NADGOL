@@ -348,7 +348,7 @@ export default function Login() {
         )}
 
         {!demo && (
-          <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '16px', opacity: 0, animation: 'fadeIn 0.6s cubic-bezier(0.23, 1, 0.32, 1) 600ms forwards' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', marginTop: '32px', opacity: 0, animation: 'fadeIn 0.6s cubic-bezier(0.23, 1, 0.32, 1) 600ms forwards' }}>
             {(['entrar', 'cadastro', 'recuperar'] as Modo[]).filter(m => m !== modo).map(m => (
               <button key={m} type="button" onClick={() => { setModo(m); setErro(null); setAviso(null); }}
                 style={{ background: 'transparent', border: 'none', color: 'rgba(255,255,255,0.65)', fontFamily: 'DM Sans, sans-serif', fontSize: '12px', cursor: 'pointer', textDecoration: 'underline', textUnderlineOffset: '3px', padding: '6px 0' }}>
