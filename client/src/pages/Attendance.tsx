@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { useApp } from '@/contexts/AppContext';
 import { useAthletes, useClasses, useAttendance, useSaveAttendance, type AttStatus, type AttPerf } from '@/lib/queries';
 import { Loading, Empty, ErrorState } from '@/components/PageState';
-import { CheckCircle2, XCircle, Clock, Save } from 'lucide-react';
+import { CheckCircle2, XCircle, Clock, Save, Check, ChevronDown } from 'lucide-react';
+import { Drawer, DrawerContent, DrawerTitle, DrawerTrigger, DrawerDescription } from '@/components/ui/drawer';
 
 type Status = AttStatus;
 type Performance = AttPerf;
@@ -14,6 +15,41 @@ const PERF_OPTIONS = [
   { key: 'evolving' as Performance, icon: '📈', label: 'Evoluindo', color: '#22C55E' },
   { key: 'needs_work' as Performance, icon: '🛠', label: 'Precisa Evoluir', color: '#6B7280' },
 ];
+
+/** Lista própria no lugar do <select>: a do Android abre branca e fora da identidade. */
+function SeletorTurma({ turmas, atual, onEscolher }: { turmas: { id: string; name: string }[]; atual: string; onEscolher: (id: string) => void }) {
+  const [aberto, setAberto] = useState(false);
+  const fonte = 'DM Sans, sans-serif';
+  return (
+    <Drawer open={aberto} onOpenChange={setAberto}>
+      <DrawerTrigger asChild>
+        <button type="button" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', width: '100%', maxWidth: '420px', marginBottom: '16px', padding: '12px 14px', background: '#111111', border: '1px solid #2A2A2A', borderLeft: '3px solid #CC1A1A', borderRadius: '12px', color: '#fff', textAlign: 'left', cursor: 'pointer' }}>
+          <span>
+            <span style={{ display: 'block', fontFamily: fonte, fontSize: '10px', color: 'rgba(255,255,255,0.5)', textTransform: 'uppercase', letterSpacing: '1.5px', marginBottom: '3px' }}>Turma</span>
+            <span style={{ fontFamily: fonte, fontSize: '14px', fontWeight: 600 }}>{turmas.find(t => t.id === atual)?.name ?? 'Nenhuma turma'}</span>
+          </span>
+          <ChevronDown size={18} color="#CC1A1A" style={{ flexShrink: 0 }} />
+        </button>
+      </DrawerTrigger>
+      <DrawerContent style={{ background: '#0E0E0E', borderColor: '#2A2A2A', borderRadius: '20px 20px 0 0' }}>
+        <DrawerTitle style={{ padding: '14px 20px 10px', fontFamily: 'Barlow Condensed, sans-serif', fontSize: '20px', textTransform: 'uppercase', letterSpacing: '1px', color: '#fff' }}>Escolha a turma</DrawerTitle>
+        <DrawerDescription className="sr-only">Toque em uma turma para ver os atletas.</DrawerDescription>
+        <div style={{ overflowY: 'auto', display: 'grid', gap: '8px', padding: '0 16px calc(20px + env(safe-area-inset-bottom))', width: '100%', maxWidth: '520px', margin: '0 auto' }}>
+          {turmas.map(t => {
+            const ativo = t.id === atual;
+            return (
+              <button key={t.id} type="button" aria-pressed={ativo} onClick={() => { onEscolher(t.id); setAberto(false); }}
+                style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', padding: '13px 16px', borderRadius: '12px', border: `1px solid ${ativo ? '#CC1A1A' : '#262626'}`, background: ativo ? 'linear-gradient(180deg, #D92323, #A81414)' : '#171717', color: ativo ? '#fff' : '#E5E5E5', fontFamily: fonte, fontSize: '13px', fontWeight: 600, textAlign: 'left', cursor: 'pointer' }}>
+                {t.name}
+                {ativo && <Check size={17} style={{ flexShrink: 0 }} />}
+              </button>
+            );
+          })}
+        </div>
+      </DrawerContent>
+    </Drawer>
+  );
+}
 
 export default function Attendance() {
   const { currentUser } = useApp();
@@ -69,67 +105,30 @@ export default function Attendance() {
               Lista de Presença
             </h1>
             <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '12px', color: 'rgba(255,255,255,0.4)', letterSpacing: '1px' }}>
-              {cls ? `${cls.name} · ${athletes.length} atleta${athletes.length === 1 ? '' : 's'}` : 'Nenhuma turma'}
+              {cls ? `${athletes.length} atleta${athletes.length === 1 ? '' : 's'}` : 'Nenhuma turma'}
             </p>
           </div>
         </div>
       </div>
 
       {/* Stats Summary */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '12px', marginBottom: '24px' }}>
-        <div style={{ padding: '16px', background: '#111111', border: '1px solid #1E1E1E', borderRadius: '8px', textAlign: 'center' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px', marginBottom: '20px' }}>
+        <div style={{ padding: '10px 4px', background: '#111111', border: '1px solid #1E1E1E', borderRadius: '8px', textAlign: 'center' }}>
           <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '11px', color: 'rgba(255,255,255,0.5)', marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '1px' }}>Presentes</p>
           <p style={{ fontFamily: 'Barlow Condensed, sans-serif', fontSize: '28px', fontWeight: 700, color: '#22C55E' }}>{presentCount}</p>
         </div>
-        <div style={{ padding: '16px', background: '#111111', border: '1px solid #1E1E1E', borderRadius: '8px', textAlign: 'center' }}>
+        <div style={{ padding: '10px 4px', background: '#111111', border: '1px solid #1E1E1E', borderRadius: '8px', textAlign: 'center' }}>
           <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '11px', color: 'rgba(255,255,255,0.5)', marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '1px' }}>Ausentes</p>
           <p style={{ fontFamily: 'Barlow Condensed, sans-serif', fontSize: '28px', fontWeight: 700, color: '#EF4444' }}>{absentCount}</p>
         </div>
-        <div style={{ padding: '16px', background: '#111111', border: '1px solid #1E1E1E', borderRadius: '8px', textAlign: 'center' }}>
+        <div style={{ padding: '10px 4px', background: '#111111', border: '1px solid #1E1E1E', borderRadius: '8px', textAlign: 'center' }}>
           <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '11px', color: 'rgba(255,255,255,0.5)', marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '1px' }}>Atrasados</p>
           <p style={{ fontFamily: 'Barlow Condensed, sans-serif', fontSize: '28px', fontWeight: 700, color: '#EAB308' }}>{lateCount}</p>
         </div>
       </div>
 
       {/* Class Selector */}
-      <div style={{ marginBottom: '24px' }}>
-        <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '12px', color: 'rgba(255,255,255,0.5)', marginBottom: '12px', textTransform: 'uppercase', letterSpacing: '1px' }}>Selecione a Turma</p>
-        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-          {CLASSES.map(c => (
-            <button
-              key={c.id}
-              onClick={() => setSelectedClass(c.id)}
-              style={{
-                padding: '10px 16px',
-                background: selectedClass === c.id ? '#CC1A1A' : '#111111',
-                color: selectedClass === c.id ? '#fff' : 'rgba(255,255,255,0.7)',
-                border: `1px solid ${selectedClass === c.id ? '#CC1A1A' : '#1E1E1E'}`,
-                borderRadius: '6px',
-                fontFamily: 'DM Sans, sans-serif',
-                fontSize: '12px',
-                fontWeight: 600,
-                cursor: 'pointer',
-                transition: 'all 200ms ease-out',
-                letterSpacing: '0.5px',
-              }}
-              onMouseEnter={(e) => {
-                if (selectedClass !== c.id) {
-                  e.currentTarget.style.borderColor = '#2A2A2A';
-                  e.currentTarget.style.background = '#1A1A1A';
-                }
-              }}
-              onMouseLeave={(e) => {
-                if (selectedClass !== c.id) {
-                  e.currentTarget.style.borderColor = '#1E1E1E';
-                  e.currentTarget.style.background = '#111111';
-                }
-              }}
-            >
-              {c.name}
-            </button>
-          ))}
-        </div>
-      </div>
+      <SeletorTurma turmas={CLASSES} atual={selectedClass} onEscolher={setSelectedClass} />
 
       {/* Data do treino e salvar */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', marginBottom: '16px' }}>
@@ -170,6 +169,8 @@ export default function Attendance() {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
+                flexWrap: 'wrap',
+                gap: '12px',
                 opacity: 0,
                 animation: `fadeInUp 0.5s cubic-bezier(0.23, 1, 0.32, 1) ${100 + Math.min(idx, 12) * 30}ms forwards`,
                 transition: 'all 200ms ease-out',
@@ -183,7 +184,7 @@ export default function Attendance() {
                 e.currentTarget.style.background = '#111111';
               }}
             >
-              <div style={{ flex: 1 }}>
+              <div style={{ flex: '1 1 220px' }}>
                 <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '14px', fontWeight: 600, color: '#fff', marginBottom: '4px' }}>
                   {athlete.name}
                 </p>
@@ -193,7 +194,7 @@ export default function Attendance() {
               </div>
 
               {/* Status Buttons */}
-              <div style={{ display: 'flex', gap: '8px', marginRight: '16px' }}>
+              <div style={{ display: 'flex', gap: '8px' }}>
                 <button
                   onClick={() => setStatus(athlete.id, 'present')}
                   style={{
