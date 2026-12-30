@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react';
 import { useApp, guardarConvite } from '@/contexts/AppContext';
 import { USERS, UserRole } from '@/lib/data';
 import { supabase } from '@/lib/supabase';
-import LoginSocial from '@/components/LoginSocial';
-import { Shield, User, Users, Dumbbell } from 'lucide-react';
+import { toast } from 'sonner';
+import LoginSocial, { NOME_PROVEDOR, type Provedor } from '@/components/LoginSocial';
+import { Shield, User, Users, Dumbbell, Mail } from 'lucide-react';
 
 const ROLE_OPTIONS = [
   { role: 'admin' as UserRole, label: 'Administrador', desc: 'Acesso total ao sistema', icon: Shield, color: '#CC1A1A' },
@@ -13,6 +14,12 @@ const ROLE_OPTIONS = [
 ];
 
 type Modo = 'entrar' | 'cadastro' | 'recuperar';
+
+// Marcado em SemVinculo: depois de entrar com a senha, liga o Google/Apple à conta.
+export const CHAVE_VINCULAR = 'nadgol_vincular';
+const provedorPendente = () => {
+  try { return sessionStorage.getItem(CHAVE_VINCULAR) as Provedor | null; } catch { return null; }
+};
 
 const campoStyle: React.CSSProperties = {
   width: '100%', padding: '14px 16px', background: 'rgba(17,17,17,0.85)', backdropFilter: 'blur(10px)',
@@ -32,7 +39,11 @@ export default function Login() {
   const [senha, setSenha] = useState('');
   const [enviando, setEnviando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
-  const [aviso, setAviso] = useState<string | null>(null);
+  const [aviso, setAviso] = useState<string | null>(() => {
+    const p = provedorPendente();
+    return p ? `Entre com seu e-mail e senha para ligar o ${NOME_PROVEDOR[p]} à sua conta.` : null;
+  });
+  const [comEmail, setComEmail] = useState(() => !!provedorPendente());
   const [convite, setConvite] = useState<{ escola: string; papel: string } | null>(null);
 
   // Link de convite: /convite/<token>
@@ -63,7 +74,15 @@ export default function Login() {
     let msg: string | null = null;
     if (modo === 'entrar') {
       msg = await signIn(email, senha);
-      if (!msg) setShowIntro(true);
+      if (!msg) {
+        setShowIntro(true);
+        const provider = provedorPendente();
+        if (provider) {
+          sessionStorage.removeItem(CHAVE_VINCULAR);
+          const { error } = await supabase.auth.linkIdentity({ provider, options: { redirectTo: window.location.origin } });
+          if (error) toast.error(`Você entrou, mas não foi possível ligar o ${NOME_PROVEDOR[provider]}.`);
+        }
+      }
     } else if (modo === 'cadastro') {
       msg = await signUp(email, senha, nome);
       if (!msg) setShowIntro(true);
@@ -77,6 +96,7 @@ export default function Login() {
   };
 
   const podeEnviar = demo ? !!selectedRole : (!!email && (modo === 'recuperar' || senha.length > 0) && (modo !== 'cadastro' || nome.trim().length > 1) && !enviando);
+  const mostrarForm = modo !== 'entrar' || comEmail;
   const PAPEL_LABEL: Record<string, string> = { admin: 'Administrador', treinador: 'Treinador', responsavel: 'Responsável', atleta: 'Atleta' };
 
   return (
@@ -164,7 +184,7 @@ export default function Login() {
           }}>
             {demo ? 'Selecione seu perfil de acesso'
               : convite ? `Convite · ${convite.escola} · ${PAPEL_LABEL[convite.papel] ?? ''}`
-              : modo === 'entrar' ? 'Acesse com seu e-mail e senha'
+              : modo === 'entrar' ? (comEmail ? 'Acesse com seu e-mail e senha' : 'Escolha como entrar')
               : modo === 'cadastro' ? 'Crie seu acesso'
               : 'Recuperar senha'}
           </p>
@@ -261,13 +281,23 @@ export default function Login() {
           })}
         </div>
         ) : (
-        <div style={{ display: 'grid', gap: '12px', marginBottom: '24px', opacity: 0, animation: 'fadeInUp 0.5s cubic-bezier(0.23, 1, 0.32, 1) 300ms forwards' }}>
+        <div style={{ display: 'grid', gap: '12px', marginBottom: mostrarForm ? '24px' : 0, opacity: 0, animation: 'fadeInUp 0.5s cubic-bezier(0.23, 1, 0.32, 1) 300ms forwards' }}>
+          {modo !== 'recuperar' && <LoginSocial onErro={setErro} />}
+          {!mostrarForm && (
+            <button type="button" onClick={() => { setComEmail(true); setErro(null); }} className="btn-vidro btn-vidro-fosco">
+              <Mail size={20} />Continuar com e-mail
+            </button>
+          )}
+          {mostrarForm && (
+          <div style={{ display: 'grid', gap: '12px', animation: 'fadeInUp 0.35s cubic-bezier(0.23, 1, 0.32, 1)' }}>
           {modo === 'cadastro' && (
             <input style={campoStyle} placeholder="Seu nome completo" autoComplete="name" value={nome} onChange={e => setNome(e.target.value)} required />
           )}
-          <input style={campoStyle} type="email" placeholder="E-mail" autoComplete="email" inputMode="email" value={email} onChange={e => setEmail(e.target.value)} required />
+          <input style={campoStyle} type="email" placeholder="E-mail" autoComplete="email" inputMode="email" value={email} onChange={e => setEmail(e.target.value)} required autoFocus={comEmail} />
           {modo !== 'recuperar' && (
             <input style={campoStyle} type="password" placeholder={modo === 'cadastro' ? 'Crie uma senha (mín. 8 caracteres)' : 'Senha'} autoComplete={modo === 'cadastro' ? 'new-password' : 'current-password'} minLength={modo === 'cadastro' ? 8 : undefined} value={senha} onChange={e => setSenha(e.target.value)} required />
+          )}
+          </div>
           )}
           {erro && <p role="alert" style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '13px', color: '#FCA5A5', background: 'rgba(204,26,26,0.15)', border: '1px solid rgba(204,26,26,0.4)', borderRadius: '8px', padding: '10px 12px' }}>{erro}</p>}
           {aviso && <p role="status" style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '13px', color: '#86EFAC', background: 'rgba(34,197,94,0.12)', border: '1px solid rgba(34,197,94,0.35)', borderRadius: '8px', padding: '10px 12px' }}>{aviso}</p>}
@@ -275,6 +305,7 @@ export default function Login() {
         )}
 
         {/* Login Button */}
+        {(demo || mostrarForm) && (
         <button
           type={demo ? 'button' : 'submit'}
           onClick={demo ? handleLogin : undefined}
@@ -294,7 +325,7 @@ export default function Login() {
             cursor: podeEnviar ? 'pointer' : 'not-allowed',
             transition: 'all 200ms cubic-bezier(0.23, 1, 0.32, 1)',
             opacity: 0,
-            animation: 'fadeInUp 0.5s cubic-bezier(0.23, 1, 0.32, 1) 550ms forwards',
+            animation: 'fadeInUp 0.35s cubic-bezier(0.23, 1, 0.32, 1) forwards',
             boxShadow: podeEnviar ? '0 0 24px rgba(204,26,26,0.4), inset 0 0 20px rgba(255,255,255,0.1)' : 'none',
             backdropFilter: 'blur(10px)',
             textShadow: '0 2px 4px rgba(0,0,0,0.5)',
@@ -314,8 +345,7 @@ export default function Login() {
         >
           {demo ? 'Acessar Plataforma' : enviando ? 'Aguarde...' : modo === 'entrar' ? 'Entrar' : modo === 'cadastro' ? 'Criar acesso' : 'Enviar link'}
         </button>
-
-        {!demo && modo !== 'recuperar' && <LoginSocial onErro={setErro} />}
+        )}
 
         {!demo && (
           <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '16px', opacity: 0, animation: 'fadeIn 0.6s cubic-bezier(0.23, 1, 0.32, 1) 600ms forwards' }}>

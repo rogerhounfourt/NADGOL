@@ -1,6 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useApp } from '@/contexts/AppContext';
 import ExcluirConta from '@/components/ExcluirConta';
+import { NOME_PROVEDOR, temLoginSocial, type Provedor } from '@/components/LoginSocial';
+import { CHAVE_VINCULAR } from '@/pages/Login';
+import { supabase } from '@/lib/supabase';
 
 /** Usuário autenticado que ainda não pertence a nenhuma escolinha */
 export default function SemVinculo() {
@@ -8,6 +11,36 @@ export default function SemVinculo() {
   const [codigo, setCodigo] = useState('');
   const [erro, setErro] = useState<string | null>(null);
   const [enviando, setEnviando] = useState(false);
+
+  const [vincular, setVincular] = useState<Provedor | null>(null);
+
+  // Só conta criada pelo Google/Apple (sem senha), e só se o servidor permitir vincular.
+  useEffect(() => {
+    if (!temLoginSocial()) return;
+    void (async () => {
+      const { data } = await supabase.auth.getUser();
+      const ids = data.user?.identities ?? [];
+      const provider = ids[0]?.provider;
+      if ((provider !== 'google' && provider !== 'apple') || ids.some(i => i.provider === 'email')) return;
+      const outro = provider === 'google' ? 'apple' : 'google';
+      const { error } = await supabase.auth.linkIdentity({ provider: outro, options: { skipBrowserRedirect: true } });
+      if (error?.code !== 'manual_linking_disabled') setVincular(provider);
+    })();
+  }, []);
+
+  // Apaga o acesso vazio recém-criado, para o Google/Apple poder ser ligado à conta de e-mail.
+  const usarContaDeEmail = async () => {
+    if (!vincular) return;
+    setEnviando(true); setErro(null);
+    const { data: loginApagado, error } = await supabase.rpc('nadgol_excluir_minha_conta');
+    if (error || !loginApagado) {
+      setErro('Não foi possível trocar de conta. Fale com a escolinha.');
+      setEnviando(false);
+      return;
+    }
+    sessionStorage.setItem(CHAVE_VINCULAR, vincular);
+    await signOut();
+  };
 
   const enviar = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -36,6 +69,11 @@ export default function SemVinculo() {
         <button type="submit" disabled={enviando || !codigo.trim()} className="nadgol-btn-primary" style={{ width: '100%', padding: '12px', borderRadius: '6px', border: 'none', fontSize: '13px', cursor: 'pointer', opacity: enviando || !codigo.trim() ? 0.5 : 1 }}>
           {enviando ? 'Verificando...' : 'Vincular conta'}
         </button>
+        {vincular && (
+          <button type="button" disabled={enviando} onClick={() => void usarContaDeEmail()} className="btn-vidro btn-vidro-fosco" style={{ marginTop: 12 }}>
+            Já tenho cadastro com e-mail e senha
+          </button>
+        )}
         <button type="button" onClick={() => void signOut()} style={{ width: '100%', marginTop: '10px', padding: '10px', background: 'transparent', border: 'none', color: 'rgba(255,255,255,0.5)', fontFamily: 'DM Sans, sans-serif', fontSize: '12px', cursor: 'pointer' }}>
           Sair
         </button>

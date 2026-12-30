@@ -310,3 +310,32 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* Botões de entrada com reflexo de vidro */
+.btn-vidro {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; min-height: 50px; border-radius: 12px; cursor: pointer;
+  font: 600 15px 'DM Sans', sans-serif;
+  backdrop-filter: blur(14px);
+  transition: transform 180ms, box-shadow 180ms;
+}
+.btn-vidro::before {
+  content: ''; position: absolute; inset: 0 0 50% 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,0.28), rgba(255,255,255,0.05));
+}
+.btn-vidro::after {
+  content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,0.55), transparent);
+  transform: skewX(-20deg);
+  animation: reflexo 4.5s ease-in-out infinite;
+}
+.btn-vidro:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0,0,0,0.55); }
+.btn-vidro:active { transform: scale(0.98); }
+.btn-vidro:hover::after { animation-duration: 1.2s; }
+.btn-vidro-claro { background: rgba(255,255,255,0.94); color: #1f1f1f; border: 1px solid #fff; }
+.btn-vidro-claro::after { background: linear-gradient(100deg, transparent, rgba(120,150,255,0.25), transparent); }
+.btn-vidro-preto { background: rgba(0,0,0,0.72); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+.btn-vidro-fosco { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.22); }
+@keyframes reflexo { 0%, 60% { left: -60%; } 100% { left: 130%; } }
+@media (prefers-reduced-motion: reduce) { .btn-vidro::after { animation: none; } }
