@@ -44,9 +44,7 @@ exception when others then
 end $$;
 revoke all on function public.nadgol_avisar_cadastro() from public, anon, authenticated;
 
-drop trigger if exists nadgol_rematriculas_aviso on public.nadgol_rematriculas;
-create trigger nadgol_rematriculas_aviso after insert on public.nadgol_rematriculas
+create or replace trigger nadgol_rematriculas_aviso after insert on public.nadgol_rematriculas
   for each row execute function public.nadgol_avisar_cadastro();
-drop trigger if exists nadgol_pre_matriculas_aviso on public.nadgol_pre_matriculas;
-create trigger nadgol_pre_matriculas_aviso after insert on public.nadgol_pre_matriculas
+create or replace trigger nadgol_pre_matriculas_aviso after insert on public.nadgol_pre_matriculas
   for each row execute function public.nadgol_avisar_cadastro();
