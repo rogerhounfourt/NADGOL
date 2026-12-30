@@ -6,6 +6,10 @@ const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
 /** Sem as variáveis, o app abre em modo demonstração (dados de exemplo, sem login real). */
 export const isSupabaseConfigured = Boolean(url && anonKey);
 
+/** Quem chega pelo link de "Esqueci a senha" precisa criar a senha nova; lido antes de o cliente limpar o endereço. */
+export const CHAVE_RECUPERACAO = "nadgol_recuperacao";
+if (window.location.hash.includes("type=recovery")) sessionStorage.setItem(CHAVE_RECUPERACAO, "1");
+
 export const supabase = createClient(url ?? "https://nao-configurado.invalid", anonKey ?? "nao-configurado", {
   auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: "nadgol-auth" },
 });

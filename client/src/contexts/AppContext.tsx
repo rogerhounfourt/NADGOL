@@ -2,7 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useR
 import { useLocation } from 'wouter';
 import { useQueryClient } from '@tanstack/react-query';
 import { User, UserRole } from '@/lib/data';
-import { supabase, isSupabaseConfigured } from '@/lib/supabase';
+import { supabase, isSupabaseConfigured, CHAVE_RECUPERACAO } from '@/lib/supabase';
 import { senhaForte } from '@/lib/senha';
 
 const PAPEL_PARA_ROLE: Record<string, UserRole> = {
@@ -87,7 +87,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     supabase.auth.getSession().then(({ data }) => {
       uidRef.current = data.session?.user.id ?? null;
       setAuthUserId(data.session?.user.id ?? null);
-      setPrecisaTrocarSenha(data.session?.user.user_metadata?.must_change_password === true);
+      setPrecisaTrocarSenha(sessionStorage.getItem(CHAVE_RECUPERACAO) === '1' || data.session?.user.user_metadata?.must_change_password === true);
       if (!data.session) setLoading(false);
     });
     const { data: sub } = supabase.auth.onAuthStateChange((_evt, session) => {
@@ -96,8 +96,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       if (uid && uid !== uidRef.current) setLoading(true);
       uidRef.current = uid;
       setAuthUserId(uid);
-      setPrecisaTrocarSenha(session?.user.user_metadata?.must_change_password === true);
-      if (!session) { setPerfil(null); setEscolas([]); setLoading(false); }
+      setPrecisaTrocarSenha(sessionStorage.getItem(CHAVE_RECUPERACAO) === '1' || session?.user.user_metadata?.must_change_password === true);
+      if (!session) { sessionStorage.removeItem(CHAVE_RECUPERACAO); setPerfil(null); setEscolas([]); setLoading(false); }
     });
     return () => sub.subscription.unsubscribe();
   }, [demo]);
@@ -174,16 +174,17 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     const { error } = await supabase.auth.updateUser({ password: nova, data: { must_change_password: false } });
     if (error) {
       const m = error.message.toLowerCase();
-      if (m.includes('different') || m.includes('same')) return 'A nova senha precisa ser diferente da provisória.';
+      if (m.includes('different') || m.includes('same')) return 'A nova senha precisa ser diferente da anterior.';
       return traduzErro(error.message);
     }
+    sessionStorage.removeItem(CHAVE_RECUPERACAO);
     setPrecisaTrocarSenha(false);
     return null;
   }, []);
 
   const signUp = useCallback(async (email: string, senha: string, nome: string) => {
     if (senha.length < 8) return 'A senha precisa ter pelo menos 8 caracteres.';
-    const { data, error } = await supabase.auth.signUp({ email: email.trim(), password: senha, options: { data: { full_name: nome.trim() } } });
+    const { data, error } = await supabase.auth.signUp({ email: email.trim(), password: senha, options: { data: { full_name: nome.trim() }, emailRedirectTo: window.location.origin } });
     if (error) return traduzErro(error.message);
     if (!data.session) return 'Cadastro criado. Confirme pelo link enviado ao seu e-mail e depois entre.';
     await supabase.rpc('nadgol_garantir_perfil', { p_nome: nome.trim() });

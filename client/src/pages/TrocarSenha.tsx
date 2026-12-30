@@ -35,7 +35,7 @@ export default function TrocarSenha() {
           <h1 style={{ fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 800, fontSize: '24px', color: '#fff', textTransform: 'uppercase', letterSpacing: '1px' }}>Crie sua senha</h1>
         </div>
         <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '13px', color: 'rgba(255,255,255,0.55)', lineHeight: 1.6, marginBottom: '18px' }}>
-          Você entrou com uma senha provisória. Para continuar, defina uma senha só sua.
+          Para continuar, defina uma senha nova, só sua.
         </p>
 
         <input type="password" autoComplete="new-password" autoFocus placeholder="Nova senha" value={nova} onChange={e => setNova(e.target.value)} style={campo} />
