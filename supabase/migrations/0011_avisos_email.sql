@@ -14,7 +14,7 @@ begin
     headers := jsonb_build_object('Authorization', 'Bearer ' || v_chave, 'Content-Type', 'application/json'),
     body := jsonb_build_object(
       'from', coalesce(v_de, 'Nadgol Academy <avisos@nadgolacademy.com.br>'),
-      'to', jsonb_build_array('kleyvison.rocha2@gmail.com', 'rhwebdeveloper@gmail.com'),
+      'to', jsonb_build_array('nadgolacademy@gmail.com', 'rhwebdeveloper@gmail.com'),
       'subject', p_assunto, 'text', p_texto)
   );
 end $$;
