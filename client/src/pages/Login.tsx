@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useApp, guardarConvite } from '@/contexts/AppContext';
 import { USERS, UserRole } from '@/lib/data';
 import { supabase } from '@/lib/supabase';
+import LoginSocial from '@/components/LoginSocial';
 import { Shield, User, Users, Dumbbell } from 'lucide-react';
 
 const ROLE_OPTIONS = [
@@ -313,6 +314,8 @@ export default function Login() {
         >
           {demo ? 'Acessar Plataforma' : enviando ? 'Aguarde...' : modo === 'entrar' ? 'Entrar' : modo === 'cadastro' ? 'Criar acesso' : 'Enviar link'}
         </button>
+
+        {!demo && modo !== 'recuperar' && <LoginSocial onErro={setErro} />}
 
         {!demo && (
           <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '16px', opacity: 0, animation: 'fadeIn 0.6s cubic-bezier(0.23, 1, 0.32, 1) 600ms forwards' }}>
