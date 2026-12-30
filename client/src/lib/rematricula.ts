@@ -2,7 +2,6 @@
 export const UNIDADES = ['Serrinha', 'Coité', 'Barrocas'] as const;
 export const DIAS = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta'];
 export const TIMES = ['Bahia', 'Vitória', 'Flamengo', 'Corinthians', 'Palmeiras', 'São Paulo'];
-export const WHATSAPP_NADGOL = '557599987715';
 export const BUCKET_REMATRICULA = 'nadgol-rematriculas';
 
 export const VAZIO = {
@@ -110,7 +109,7 @@ export function paraLinha(f: Ficha, escolaId: string, fotoPath: string) {
 }
 export type Linha = ReturnType<typeof paraLinha>;
 
-/** Pares [rótulo, valor] usados na conferência, no painel e no resumo do WhatsApp. */
+/** Pares [rótulo, valor] usados na conferência, no painel e nos dados copiados. */
 export function resumo(r: Linha): [string, string][] {
   const anos = idade(r.aluno_nascimento);
   const itens: [string, string | null][] = [

@@ -2,8 +2,8 @@ import { useState, type ReactNode } from 'react';
 import { supabase } from '@/lib/supabase';
 import { reduzirImagem } from '@/lib/foto';
 import {
-  BUCKET_REMATRICULA, DIAS, TIMES, UNIDADES, VAZIO, WHATSAPP_NADGOL, formatarCpf, formatarFone, idade,
-  paraLinha, resumo, textoWhatsapp, validar, type Ficha, type Linha,
+  BUCKET_REMATRICULA, DIAS, TIMES, UNIDADES, VAZIO, formatarCpf, formatarFone, idade,
+  paraLinha, resumo, validar, type Ficha, type Linha,
 } from '@/lib/rematricula';
 
 const TOTAL = 6;
@@ -269,8 +269,7 @@ export default function Rematricula() {
             <h1 className="text-5xl font-extrabold uppercase leading-none" style={titulo}>Rematrícula feita</h1>
             <p className="mx-auto mt-4 max-w-sm leading-relaxed text-[#d4d4d4]">Os dados de <strong className="text-white">{enviada.aluno_nome}</strong> foram enviados para a nova temporada.</p>
             <p className="mx-auto mt-3 max-w-sm leading-relaxed text-[#d4d4d4]">Em breve nosso aplicativo estará disponível, e o cadastro já está pronto para ele.</p>
-            <a href={`https://wa.me/${WHATSAPP_NADGOL}?text=${encodeURIComponent(textoWhatsapp(enviada))}`} target="_blank" rel="noreferrer" className="mt-8 block rounded-xl bg-[#1faa55] py-4 text-lg font-semibold">Enviar resumo no WhatsApp</a>
-            <button type="button" onClick={outra} className="mt-6 rounded-full border border-[#2A2A2A] px-6 py-3 font-semibold">Fazer outra rematrícula</button>
+            <button type="button" onClick={outra} className="mt-8 rounded-full border border-[#2A2A2A] px-6 py-3 font-semibold">Fazer outra rematrícula</button>
           </section>
         )}
       </main>

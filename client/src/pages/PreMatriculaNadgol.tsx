@@ -1,8 +1,8 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { supabase } from '@/lib/supabase';
 import { reduzirImagem } from '@/lib/foto';
-import { BUCKET_REMATRICULA, WHATSAPP_NADGOL, formatarCpf, formatarFone } from '@/lib/rematricula';
-import { LOCAIS, OBJETIVOS, PLANOS, POSICOES, UFS, VAZIO, formatarCep, paraLinha, textoWhatsapp, validar, type Ficha, type Linha } from '@/lib/prematricula';
+import { BUCKET_REMATRICULA, formatarCpf, formatarFone } from '@/lib/rematricula';
+import { LOCAIS, OBJETIVOS, PLANOS, POSICOES, UFS, VAZIO, formatarCep, paraLinha, validar, type Ficha, type Linha } from '@/lib/prematricula';
 
 const campo = 'w-full rounded-[10px] border-[1.5px] border-[#ddd] bg-white p-3.5 text-base text-[#111] outline-none focus:border-[#a80000]';
 const barlow = { fontFamily: 'Barlow Condensed, sans-serif' };
@@ -82,8 +82,7 @@ export default function PreMatriculaNadgol() {
         {enviada ? (
           <main className="px-6 py-12 text-center">
             <h2 className="text-4xl font-extrabold uppercase" style={barlow}>Pré-matrícula enviada</h2>
-            <p className="mt-3">Recebemos os dados de <strong>{enviada.nome_atleta}</strong>. Para agilizar, envie também o resumo no WhatsApp{enviada.foto_path ? '.' : ' e anexe a foto 3x4 do atleta na mesma conversa.'}</p>
-            <a href={`https://wa.me/${WHATSAPP_NADGOL}?text=${encodeURIComponent(textoWhatsapp(enviada))}`} target="_blank" rel="noreferrer" className="mt-7 block rounded-xl bg-[#1faa55] py-4 text-lg font-bold text-white">Enviar resumo no WhatsApp</a>
+            <p className="mt-3">Recebemos os dados de <strong>{enviada.nome_atleta}</strong>. A equipe vai entrar em contato para confirmar a vaga{enviada.foto_path ? '.' : ' e receber a foto 3x4 do atleta.'}</p>
           </main>
         ) : (
           <main className="px-6 pb-9">

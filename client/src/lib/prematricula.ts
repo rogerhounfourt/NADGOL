@@ -68,7 +68,7 @@ export function paraLinha(f: Ficha, escolaId: string, fotoPath: string | null) {
 }
 export type Linha = ReturnType<typeof paraLinha>;
 
-/** Pares [rótulo, valor] para o painel e o WhatsApp. */
+/** Pares [rótulo, valor] para o painel. */
 export function resumo(r: Linha): [string, string][] {
   const x = r.ficha;
   return [
@@ -89,6 +89,3 @@ export function resumo(r: Linha): [string, string][] {
     ['Termos de pagamento', x.termos_aceitos ? 'Aceitos' : 'Não'],
   ];
 }
-
-export const textoWhatsapp = (r: Linha) =>
-  ['*PRÉ-MATRÍCULA — NADGOL ACADEMY*', '', ...resumo(r).map(([k, v]) => `*${k}:* ${v}`)].join('\n');
