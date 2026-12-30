@@ -1,19 +1,7 @@
-{{ if eq .RedirectTo "https://app.nadgolacademy.com.br" }}<!doctype html><html lang="pt-BR"><body style="margin:0;padding:0;background:#f2f2f2">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2f2f2;padding:24px 12px">
-<tr><td align="center">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:12px;overflow:hidden;font-family:Arial,Helvetica,sans-serif">
-<tr><td align="center" bgcolor="#080808" style="padding:28px 24px;border-bottom:4px solid #CC1A1A">
-<img src="https://app.nadgolacademy.com.br/prematricula/logo.png" width="240" alt="Nadgol Academy" style="display:block;border:0;width:240px;max-width:100%;height:auto;color:#ffffff;font-size:22px;font-weight:bold">
-</td></tr>
-<tr><td style="padding:32px 32px 8px;color:#111111">
-<h1 style="margin:0 0 12px;font-size:22px">Criar uma nova senha</h1>
-<p style="margin:0 0 24px;font-size:15px;line-height:1.6;color:#444444">Recebemos um pedido para trocar a senha da conta <strong>{{ .Email }}</strong> no app da Nadgol Academy. Toque no botão para criar a nova senha.</p>
-<table role="presentation" cellpadding="0" cellspacing="0" align="center"><tr><td bgcolor="#CC1A1A" style="border-radius:8px">
-<a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:14px 32px;color:#ffffff;font-size:15px;font-weight:bold;text-decoration:none">Criar nova senha</a>
-</td></tr></table>
-<p style="margin:24px 0 0;font-size:13px;line-height:1.6;color:#777777">O link vale por tempo limitado e só pode ser usado uma vez. Se não foi você que pediu, ignore este e-mail: sua senha continua a mesma.</p>
-</td></tr>
-<tr><td style="padding:20px 32px 28px;font-size:12px;line-height:1.6;color:#999999;word-break:break-all">Se o botão não funcionar, copie e cole este endereço no navegador:<br><a href="{{ .ConfirmationURL }}" style="color:#991414">{{ .ConfirmationURL }}</a></td></tr>
-</table>
-</td></tr></table>
-</body></html>{{ else }}<h2>Reset Password</h2><p>Follow this link to reset the password for your user:</p><p><a href="{{ .ConfirmationURL }}">Reset Password</a></p>{{ end }}
+{{ if eq .RedirectTo "https://app.nadgolacademy.com.br" }}<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><style>u + .body .gs{background:#000;mix-blend-mode:screen} u + .body .gd{background:#000;mix-blend-mode:difference}</style></head><body class="body" style="margin:0;padding:0;background:#080808">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#080808" style="background:#080808;background-image:linear-gradient(#080808,#080808);padding:24px 12px"><tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#080808" style="background:#080808;background-image:linear-gradient(#080808,#080808);max-width:520px;border:1px solid #2A2A2A;border-radius:12px;overflow:hidden;font-family:Arial,Helvetica,sans-serif">
+<tr><td><img src="https://app.nadgolacademy.com.br/email/topo.png" width="520" alt="Nadgol Academy" style="display:block;border:0;width:100%;height:auto"></td></tr>
+<tr><td bgcolor="#080808" style="background:#080808;background-image:linear-gradient(#080808,#080808);padding:30px 32px 8px;color:#ffffff"><div class="gs"><div class="gd"><h1 style="margin:0 0 12px;font-size:22px;color:#ffffff">Criar uma nova senha</h1><p style="margin:0 0 24px;font-size:15px;line-height:1.6;color:#ffffff">Recebemos um pedido para trocar a senha da conta <strong>{{ .Email }}</strong> no app da Nadgol Academy. Toque no botão para criar a nova senha.</p></div></div><p style="margin:0;text-align:center"><a href="{{ .ConfirmationURL }}"><img src="https://app.nadgolacademy.com.br/email/botao.png" width="260" alt="Criar nova senha" style="display:inline-block;border:0;width:260px;height:auto;color:#ff5a5a;font-size:16px;font-weight:bold"></a></p><div class="gs"><div class="gd"><p style="margin:24px 0 0;font-size:13px;line-height:1.6;color:#ffffff">O link vale por tempo limitado e só pode ser usado uma vez. Se não foi você que pediu, ignore este e-mail: sua senha continua a mesma.</p></div></div></td></tr>
+<tr><td bgcolor="#080808" style="background:#080808;background-image:linear-gradient(#080808,#080808);padding:20px 32px 28px;font-size:13px"><a href="{{ .ConfirmationURL }}" style="color:#ff5a5a">Se o botão não funcionar, toque aqui</a></td></tr>
+</table></td></tr></table></body></html>{{ else }}<h2>Reset Password</h2><p>Follow this link to reset the password for your user:</p><p><a href="{{ .ConfirmationURL }}">Reset Password</a></p>{{ end }}
