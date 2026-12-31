@@ -5,8 +5,15 @@ import { ROLE_PERMISSIONS, rotuloSecao } from '@/lib/permissions';
 import {
   LayoutDashboard, Users, UserCheck, ClipboardList, Activity,
   Trophy, DollarSign, TrendingUp, Medal, Bell, MessageSquare,
-  Settings, ChevronLeft, ChevronRight, LogOut, Zap, BookOpen, Eye, Brain, Heart, Radar, Clipboard, Lightbulb, KeyRound
+  Settings, ChevronLeft, ChevronRight, ChevronDown, LogOut, Zap, BookOpen, Eye, Brain, Heart, Radar, Clipboard, Lightbulb, KeyRound
 , UserPlus } from 'lucide-react';
+
+const NAV_CATEGORIES = [
+  { id: 'gestao', label: 'Gestão', items: ['dashboard','classes','athletes','attendance','financial','notifications','chat','preenrollment','rematriculas','access','settings'] },
+  { id: 'treino', label: 'Treino', items: ['performance','daily','nadscore','journey','evolution','ranking','tactical','mindgame','profile'] },
+  { id: 'competicao', label: 'Competição', items: ['competitions'] },
+  { id: 'inteligencia', label: 'Inteligência', items: ['scout','intelligence','radar','mentality'] },
+];
 
 const NAV_ITEMS = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -40,6 +47,7 @@ const NAV_ITEMS = [
 export default function Sidebar() {
   const { currentUser, activeSection, setActiveSection, sidebarOpen, setSidebarOpen, setCurrentUser, setShowIntro } = useApp();
   const [isDesktop, setIsDesktop] = useState(window.innerWidth >= 1024);
+  const [openCategories, setOpenCategories] = useState<string[]>(['gestao']);
 
   useEffect(() => {
     const handler = () => setIsDesktop(window.innerWidth >= 1024);
@@ -148,7 +156,22 @@ export default function Sidebar() {
 
         {/* Nav items */}
         <nav style={{ flex: 1, overflowY: 'auto', overflowX: 'hidden', padding: '8px 0' }}>
-          {NAV_ITEMS.filter(item => allowed.includes(item.id)).map(item => {
+          {NAV_CATEGORIES.map(category => {
+            const categoryItems = NAV_ITEMS.filter(item => category.items.includes(item.id) && allowed.includes(item.id));
+            if (!categoryItems.length) return null;
+            const isOpen = !showLabels || openCategories.includes(category.id) || categoryItems.some(item => item.id === activeSection);
+            return (
+              <div key={category.id}>
+                {showLabels && (
+                  <button
+                    onClick={() => setOpenCategories(prev => prev.includes(category.id) ? prev.filter(id => id !== category.id) : [...prev, category.id])}
+                    style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 16px 6px', background: 'transparent', border: 'none', cursor: 'pointer', color: 'rgba(255,255,255,0.35)', fontFamily: 'DM Sans, sans-serif', fontSize: '10px', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase' }}
+                  >
+                    {category.label}
+                    <ChevronDown size={14} style={{ transform: isOpen ? 'rotate(0deg)' : 'rotate(-90deg)', transition: 'transform 150ms' }} />
+                  </button>
+                )}
+                {isOpen && categoryItems.map(item => {
             const Icon = item.icon;
             const isActive = activeSection === item.id;
             return (
@@ -179,6 +202,9 @@ export default function Sidebar() {
                 <Icon size={18} style={{ flexShrink: 0 }} />
                 {showLabels && rotuloSecao(currentUser?.role, item.id, item.label)}
               </button>
+            );
+                })}
+              </div>
             );
           })}
         </nav>
