@@ -1,0 +1,61 @@
+# RESUMO — Nadgol Academy (para o Caju)
+
+Atualizado em 31/12/2026.
+
+**Situação agora:** o app Android está em **teste interno** na Play Store (versão 1.0.1). **Não foi enviado para análise**: o envio está parado porque as telas vão mudar.
+
+## Endereços
+
+| O quê | Endereço |
+|---|---|
+| Site de apresentação | https://nadgolacademy.com.br |
+| App (web) | https://app.nadgolacademy.com.br |
+| Matrícula pública | https://cadastro.nadgolacademy.com.br |
+| Privacidade / Termos | https://app.nadgolacademy.com.br/privacidade.html · /termos.html |
+| Pedir exclusão da conta | https://app.nadgolacademy.com.br/excluir-conta.html |
+
+## O que já foi feito
+
+**No sistema (site e app web)**
+- Página de apresentação da escola.
+- Pré-matrícula no formato da Nadgol e rematrícula pública. As fichas ficam salvas no app, sem envio por WhatsApp.
+- Aviso por e-mail a cada matrícula ou rematrícula.
+- E-mail de "esqueci a senha" com a marca da Nadgol.
+- Entrada com e-mail e senha. Os botões Google e Apple só aparecem quando forem ligados no servidor.
+- Excluir conta, denunciar e bloquear no chat, política de privacidade e termos.
+- Lista de presença melhorada no celular.
+
+**App Android**
+- App criado (`br.app.nadgol`), com login só por e-mail nesta primeira versão.
+- Botão "voltar" do celular volta de tela em vez de fechar o app.
+- Escudo novo e topo com "Nadgol Academy" (no app e no site).
+
+**Play Store** (conta ConnectAi Automações)
+- Textos, ícone e imagem de destaque preenchidos.
+- Todas as declarações obrigatórias feitas. Classificação: Livre.
+- Conta de demonstração para o avaliador da Google.
+- Teste interno: https://play.google.com/apps/internaltest/4701368863457709397 (só para e-mails cadastrados como testadores).
+
+## O que falta
+
+**Antes de enviar para a Google**
+1. Incluir as mudanças do Caju e ajustar as telas.
+2. Gerar o app de novo (versão 3) e testar.
+3. Tirar novas capturas de tela, com nomes inventados (nunca com alunos reais).
+4. Revisar a "Segurança dos dados" se as mudanças passarem a guardar alguma informação nova.
+5. Enviar para análise, com a autorização do Roger.
+
+**Outras pendências**
+- Guardar uma cópia da chave de assinatura do app e da senha dela. Sem isso, atualizar o app fica difícil.
+- Revisar os textos de privacidade e termos.
+- Apple (iPhone): fica para depois.
+
+## Para o Caju: o que você quer incluir
+
+Para cada item, escreva: em qual tela, o que deve aparecer e quem pode ver (administrador, professor, responsável ou aluno).
+
+| # | Tela | O que incluir | Quem vê |
+|---|---|---|---|
+| 1 | | | |
+| 2 | | | |
+| 3 | | | |
