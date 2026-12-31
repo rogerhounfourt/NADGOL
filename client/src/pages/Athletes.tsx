@@ -295,7 +295,7 @@ export default function Athletes() {
       <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '12px' }}>
         <select value={categoriaFilter} onChange={e => setCategoriaFilter(e.target.value)} style={{ background: '#161616', color: '#fff', border: '1px solid #2A2A2A', borderRadius: '10px', padding: '8px 10px', fontSize: '13px' }}>
           <option value="todas">Categoria: todas</option>
-          {[...new Set(athletes.map(a => getCategory(a.birthYear)))].map(c => <option key={c} value={c}>{c}</option>)}
+          {Array.from(new Set(athletes.map(a => getCategory(a.birthYear)))).map(c => <option key={c} value={c}>{c}</option>)}
         </select>
         <select value={statusFilter} onChange={e => setStatusFilter(e.target.value)} style={{ background: '#161616', color: '#fff', border: '1px solid #2A2A2A', borderRadius: '10px', padding: '8px 10px', fontSize: '13px' }}>
           <option value="todos">Status: todos</option>
