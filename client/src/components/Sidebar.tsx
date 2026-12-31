@@ -10,7 +10,7 @@ import {
 
 const NAV_CATEGORIES = [
   { id: 'gestao', label: 'Gestão', icon: LayoutDashboard, items: ['dashboard','classes','athletes','attendance','financial','notifications','chat','preenrollment','rematriculas','access','settings'] },
-  { id: 'treino', label: 'Treino', icon: Activity, items: ['performance','daily','nadscore','journey','evolution','ranking','tactical','mindgame','profile'] },
+  { id: 'treino', label: 'Treino', icon: Activity, items: ['today','performance','daily','nadscore','journey','evolution','ranking','tactical','mindgame','profile'] },
   { id: 'competicao', label: 'Competição', icon: Trophy, items: ['competitions'] },
   { id: 'inteligencia', label: 'Inteligência', icon: Brain, items: ['scout','intelligence','radar','mentality'] },
 ];
@@ -20,6 +20,7 @@ const NAV_ITEMS = [
   { id: 'classes', label: 'Turmas', icon: Users },
   { id: 'athletes', label: 'Atletas', icon: UserCheck },
   { id: 'attendance', label: 'Presença', icon: ClipboardList },
+  { id: 'today', label: 'Hoje', icon: Zap },
   { id: 'performance', label: 'Performance', icon: Activity },
   { id: 'nadscore', label: 'NadScore', icon: Zap },
   { id: 'journey', label: 'Jornada', icon: BookOpen },

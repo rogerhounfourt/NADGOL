@@ -7,6 +7,7 @@ import { LayoutDashboard, Users, ClipboardList, Medal, Bell, Activity, Zap, Menu
 
 // Candidatos em ordem de prioridade; cada perfil mostra os 4 primeiros que pode abrir (+ "Mais").
 const CANDIDATOS = [
+  { id: 'today', label: 'Hoje', icon: Zap },
   { id: 'dashboard', label: 'Início', icon: LayoutDashboard },
   { id: 'athletes', label: 'Atletas', icon: Users },
   { id: 'attendance', label: 'Presença', icon: ClipboardList },

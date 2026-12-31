@@ -22,6 +22,7 @@ const Rematricula = lazy(() => import("./pages/Rematricula"));
 // Cada tela é baixada só quando é aberta (carregamento inicial bem menor)
 const PAGE_MAP: Record<string, React.LazyExoticComponent<React.ComponentType>> = {
   dashboard: lazy(() => import("./pages/Dashboard")),
+  today: lazy(() => import("./pages/AthleteToday")),
   athletes: lazy(() => import("./pages/Athletes")),
   classes: lazy(() => import("./pages/Classes")),
   attendance: lazy(() => import("./pages/Attendance")),
