@@ -24,7 +24,8 @@ if (!ehLanding) {
 }
 
 // PWA: só em produção (no dev o service worker atrapalharia o hot reload).
-if (!ehLanding && import.meta.env.PROD && "serviceWorker" in navigator) {
+// No app de celular os arquivos já vão dentro do pacote: sem service worker.
+if (!ehLanding && window.location.hostname !== "localhost" && import.meta.env.PROD && "serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("/sw.js").catch(() => {});
   });

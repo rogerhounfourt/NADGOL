@@ -82,7 +82,7 @@ export default function IntroScreen({ role, name, onComplete }: IntroScreenProps
         transitionDelay: '600ms',
       }}>
         <img
-          src="/escudo-nadgol.svg"
+          src="/escudo.png"
           alt="Nadgol Academy Shield"
           style={{ width: '120px', height: 'auto', filter: 'drop-shadow(0 0 32px rgba(204,26,26,0.5)) drop-shadow(0 0 16px rgba(204,26,26,0.3))' }}
         />
@@ -95,7 +95,7 @@ export default function IntroScreen({ role, name, onComplete }: IntroScreenProps
         transitionDelay: '700ms',
       }}>
         <img
-          src="/escudo-nadgol.svg"
+          src="/escudo.png"
           alt="Nadgol Academy Shield"
           style={{ width: '80px', height: 'auto', filter: 'drop-shadow(0 0 24px rgba(204,26,26,0.4))' }}
         />
@@ -217,7 +217,7 @@ export default function IntroScreen({ role, name, onComplete }: IntroScreenProps
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', filter: 'drop-shadow(0 4px 16px rgba(204,26,26,0.3))' }}>
             <img
-              src="/escudo-nadgol.svg"
+              src="/escudo.png"
               alt="Nadgol Academy Shield"
               style={{ width: '48px', height: 'auto' }}
             />
@@ -243,7 +243,7 @@ export default function IntroScreen({ role, name, onComplete }: IntroScreenProps
 export function NadgolShield({ size = 40, className = '' }: { size?: number; className?: string }) {
   return (
     <img
-      src="/escudo-nadgol.svg"
+      src="/escudo.png"
       alt="Nadgol Academy Shield"
       style={{ width: size, height: 'auto' }}
       className={className}

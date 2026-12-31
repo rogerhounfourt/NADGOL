@@ -98,7 +98,7 @@ export default function Sidebar() {
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', overflow: 'hidden', filter: 'drop-shadow(0 0 12px rgba(204,26,26,0.25))' }}>
             <img
-              src="/escudo-nadgol.svg"
+              src="/escudo.png"
               alt="Nadgol Academy Shield"
               style={{ width: '40px', height: 'auto' }}
             />

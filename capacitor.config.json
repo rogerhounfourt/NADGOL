@@ -1,0 +1,6 @@
+{
+  "appId": "br.app.nadgol",
+  "appName": "Nadgol Academy",
+  "webDir": "dist/public",
+  "android": { "backgroundColor": "#080808", "adjustMarginsForEdgeToEdge": "force" }
+}

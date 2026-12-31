@@ -2,7 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useR
 import { useLocation } from 'wouter';
 import { useQueryClient } from '@tanstack/react-query';
 import { User, UserRole } from '@/lib/data';
-import { supabase, isSupabaseConfigured, CHAVE_RECUPERACAO } from '@/lib/supabase';
+import { supabase, isSupabaseConfigured, CHAVE_RECUPERACAO, URL_APP } from '@/lib/supabase';
 import { senhaForte } from '@/lib/senha';
 
 const PAPEL_PARA_ROLE: Record<string, UserRole> = {
@@ -184,7 +184,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const signUp = useCallback(async (email: string, senha: string, nome: string) => {
     if (senha.length < 8) return 'A senha precisa ter pelo menos 8 caracteres.';
-    const { data, error } = await supabase.auth.signUp({ email: email.trim(), password: senha, options: { data: { full_name: nome.trim() }, emailRedirectTo: window.location.origin } });
+    const { data, error } = await supabase.auth.signUp({ email: email.trim(), password: senha, options: { data: { full_name: nome.trim() }, emailRedirectTo: URL_APP } });
     if (error) return traduzErro(error.message);
     if (!data.session) return 'Cadastro criado. Confirme pelo link enviado ao seu e-mail e depois entre.';
     await supabase.rpc('nadgol_garantir_perfil', { p_nome: nome.trim() });
@@ -192,7 +192,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const recuperarSenha = useCallback(async (email: string) => {
-    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: window.location.origin });
+    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: URL_APP });
     return error ? traduzErro(error.message) : null;
   }, []);
 

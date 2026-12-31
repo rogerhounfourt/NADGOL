@@ -6,7 +6,7 @@ import { useEffect } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { useApp } from '@/contexts/AppContext';
-import { supabase } from './supabase';
+import { supabase, URL_APP } from './supabase';
 import { BUCKET_REMATRICULA, type Linha } from './rematricula';
 import { enviarFoto, enviarEscudo, removerFotoAntiga } from './foto';
 import { ATHLETES, CLASSES, FINANCIAL, getCategory, NOTIFICATIONS, CHAT_MESSAGES, COMPETITIONS, type Competition, type Notification, type ChatMessage, type UserRole, type Athlete, type TrainingClass, type FinancialRecord } from './data';
@@ -470,7 +470,7 @@ export interface EscolaRow { id: string; nome: string; slug: string; plano: stri
 export interface ConviteRow { id: string; papel: Papel; nome: string | null; token: string; expiraEm: string; usadoEm: string | null; atletaNome: string | null }
 export interface MembroRow { id: string; usuarioId: string; papel: Papel; ativo: boolean; nome: string; email: string }
 
-export const linkConvite = (token: string) => `${window.location.origin}/convite/${token}`;
+export const linkConvite = (token: string) => `${URL_APP}/convite/${token}`;
 
 const slugify = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 50);
 

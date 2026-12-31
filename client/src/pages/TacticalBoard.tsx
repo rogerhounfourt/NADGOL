@@ -150,11 +150,6 @@ const TacticalBoard = () => {
       {/* Header */}
       <div style={{ marginBottom: "24px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "8px" }}>
-          <img
-            src="/escudo-nadgol.svg"
-            alt="Nadgol Shield"
-            style={{ width: "32px", height: "32px" }}
-          />
           <h1 style={{ fontSize: "28px", fontWeight: "700", color: "#FFFFFF", margin: 0 }}>
             Nadgol Tactical Board
           </h1>

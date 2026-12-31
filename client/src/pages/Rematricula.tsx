@@ -103,7 +103,7 @@ export default function Rematricula() {
     <div className="min-h-screen bg-[#080808] text-white" style={{ fontFamily: 'DM Sans, sans-serif', colorScheme: 'dark' }}>
       <main className="mx-auto w-full max-w-xl px-5 pb-16 pt-6">
         <div className="flex items-center gap-3">
-          <img src="/escudo-nadgol.svg" alt="" className="h-16 w-16" />
+          <img src="/escudo.png" alt="" className="h-16 w-16" />
           <span className="text-2xl font-extrabold uppercase leading-none" style={titulo}>Nadgol<br /><span className="text-sm tracking-[0.35em]">Academy</span></span>
         </div>
 

@@ -2,34 +2,8 @@ import { Bell, Menu, Search } from 'lucide-react';
 import { useApp } from '@/contexts/AppContext';
 import { useNotifications } from '@/lib/queries';
 
-const SECTION_TITLES: Record<string, string> = {
-  dashboard: 'Dashboard',
-  classes: 'Turmas',
-  athletes: 'Atletas',
-  attendance: 'Lista de Presença',
-  performance: 'Performance',
-  competitions: 'Competições',
-  financial: 'Financeiro',
-  evolution: 'Evolução',
-  ranking: 'Ranking',
-  notifications: 'Notificações',
-  chat: 'Chat Interno',
-  access: 'Acessos',
-  settings: 'Configurações',
-  nadscore: 'NadScore',
-  journey: 'Jornada',
-  scout: 'Scout',
-  intelligence: 'Inteligência',
-  mentality: 'Mentalidade',
-  radar: 'Radar',
-  tactical: 'Quadro Tático',
-  daily: 'Performance Diária',
-  mindgame: 'Mind Game',
-  profile: 'Perfil do Atleta',
-};
-
 export default function TopHeader() {
-  const { currentUser, activeSection, setActiveSection, sidebarOpen, setSidebarOpen } = useApp();
+  const { currentUser, setActiveSection, sidebarOpen, setSidebarOpen } = useApp();
   const notificacoes = useNotifications();
   if (!currentUser) return null;
 
@@ -58,26 +32,13 @@ export default function TopHeader() {
         </button>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
           <img
-            src="/escudo-nadgol.svg"
+            src="/escudo.png"
             alt="Nadgol Academy Shield"
             style={{ width: '36px', height: 'auto', filter: 'drop-shadow(0 0 10px rgba(204,26,26,0.2))' }}
           />
-          <div>
-            <h1 style={{
-              fontFamily: 'Barlow Condensed, sans-serif',
-              fontWeight: 700,
-              fontSize: '22px',
-              color: '#fff',
-              letterSpacing: '0.05em',
-              textTransform: 'uppercase',
-              lineHeight: 1,
-            }}>
-              {SECTION_TITLES[activeSection] || activeSection}
-            </h1>
-            <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '11px', color: 'rgba(255,255,255,0.35)', letterSpacing: '1px' }}>
-              NADGOL ACADEMY
-            </p>
-          </div>
+          <p style={{ fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 700, fontSize: '18px', color: '#fff', letterSpacing: '0.08em', textTransform: 'uppercase', lineHeight: 1 }}>
+            Nadgol Academy
+          </p>
         </div>
       </div>
 

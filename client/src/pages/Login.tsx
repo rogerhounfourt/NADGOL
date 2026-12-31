@@ -142,7 +142,7 @@ export default function Login() {
         <div style={{ textAlign: 'center', marginBottom: '48px' }}>
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '20px' }}>
             <img
-              src="/escudo-nadgol.svg"
+              src="/escudo.png"
               alt="Nadgol Academy Shield"
               style={{
                 width: '110px',

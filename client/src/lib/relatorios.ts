@@ -31,7 +31,7 @@ const CSS = `
 
 function cabecalho(titulo: string, escola: string) {
   const hoje = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
-  return `<header><img src="${location.origin}/escudo-nadgol.svg" alt=""/><div><h1>${esc(titulo)}</h1><p>${esc(escola)} · Gerado em ${hoje}</p></div></header>`;
+  return `<header><img src="${location.origin}/escudo.png" alt=""/><div><h1>${esc(titulo)}</h1><p>${esc(escola)} · Gerado em ${hoje}</p></div></header>`;
 }
 const kpi = (rotulo: string, valor: string) => `<div class="kpi"><b>${esc(valor)}</b><span>${esc(rotulo)}</span></div>`;
 const tabela = (cols: string[], linhas: (string | number)[][], vazio: string) =>
