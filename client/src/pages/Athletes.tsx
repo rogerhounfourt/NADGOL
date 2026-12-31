@@ -10,7 +10,7 @@ import FormModal, { type FormField } from '@/components/FormModal';
 import { Loading, Empty, ErrorState } from '@/components/PageState';
 import { Search, Plus, ChevronRight, X, Pencil, Trash2 } from 'lucide-react';
 
-const POSITIONS = ['Todos', 'Atacante', 'Meio-Campo', 'Zagueiro', 'Lateral', 'Goleiro'];
+const POSITIONS = ['Todos', 'Meia', 'Ponta', 'Atacante', 'Meio-Campo', 'Zagueiro', 'Lateral', 'Goleiro', 'Volante'];
 
 function AthleteModal({ athlete, onClose, onEdit, onDeactivate }: { athlete: Athlete; onClose: () => void; onEdit?: () => void; onDeactivate?: () => void }) {
   return (
@@ -198,6 +198,9 @@ function AtletaForm({ atleta, classes, role, onClose }: { atleta?: Athlete; clas
 export default function Athletes() {
   const [search, setSearch] = useState('');
   const [posFilter, setPosFilter] = useState('Todos');
+  const [mostrarDemo, setMostrarDemo] = useState(true);
+  const [categoriaFilter, setCategoriaFilter] = useState('todas');
+  const [statusFilter, setStatusFilter] = useState('todos');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -213,10 +216,14 @@ export default function Athletes() {
   const selected = athletes.find(a => a.id === selectedId) ?? null;
   const editing = athletes.find(a => a.id === editingId) ?? null;
 
+  const ehDemo = (nome: string) => /DEMONSTRAÇÃO|Exemplo/i.test(nome);
   const filtered = athletes.filter(a => {
     const matchSearch = a.name.toLowerCase().includes(search.toLowerCase());
     const matchPos = posFilter === 'Todos' || a.position === posFilter;
-    return matchSearch && matchPos;
+    const matchDemo = mostrarDemo || !ehDemo(a.name);
+    const matchCategoria = categoriaFilter === 'todas' || getCategory(a.birthYear) === categoriaFilter;
+    const matchStatus = statusFilter === 'todos' || a.status === statusFilter;
+    return matchSearch && matchPos && matchDemo && matchCategoria && matchStatus;
   });
 
   return (
@@ -241,7 +248,7 @@ export default function Athletes() {
           <ReportButton label="Relatório PDF" disabled={!metricas.data?.length} onClick={() => relatorioEscola({ escola: currentUser?.escolaNome ?? 'Nadgol Academy', atletas: metricas.data ?? [] })} />
         )}
         {canEdit && (
-          <button onClick={() => setCreating(true)} className="nadgol-btn-primary" style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 16px', borderRadius: '6px', fontSize: '13px' }}>
+          <button onClick={() => setCreating(true)} className="nadgol-btn-primary" style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '12px 22px', borderRadius: '999px', fontSize: '14px', fontWeight: 700 }}>
             <Plus size={16} /> Novo Atleta
           </button>
         )}
@@ -273,7 +280,7 @@ export default function Athletes() {
                 padding: '8px 14px',
                 background: posFilter === pos ? '#CC1A1A' : '#111111',
                 border: `1px solid ${posFilter === pos ? '#CC1A1A' : '#2A2A2A'}`,
-                borderRadius: '6px',
+                borderRadius: '999px',
                 color: posFilter === pos ? '#fff' : 'rgba(255,255,255,0.5)',
                 fontFamily: 'DM Sans, sans-serif', fontSize: '12px', fontWeight: 500,
                 cursor: 'pointer', transition: 'all 150ms',
@@ -283,6 +290,24 @@ export default function Athletes() {
             </button>
           ))}
         </div>
+      </div>
+
+      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '12px' }}>
+        <select value={categoriaFilter} onChange={e => setCategoriaFilter(e.target.value)} style={{ background: '#161616', color: '#fff', border: '1px solid #2A2A2A', borderRadius: '10px', padding: '8px 10px', fontSize: '13px' }}>
+          <option value="todas">Categoria: todas</option>
+          {[...new Set(athletes.map(a => getCategory(a.birthYear)))].map(c => <option key={c} value={c}>{c}</option>)}
+        </select>
+        <select value={statusFilter} onChange={e => setStatusFilter(e.target.value)} style={{ background: '#161616', color: '#fff', border: '1px solid #2A2A2A', borderRadius: '10px', padding: '8px 10px', fontSize: '13px' }}>
+          <option value="todos">Status: todos</option>
+          <option value="active">Ativo</option>
+          <option value="inactive">Inativo</option>
+          <option value="locked">Trancado</option>
+          <option value="at_club">Em clube</option>
+        </select>
+        <label style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'rgba(255,255,255,0.65)', fontSize: '13px', cursor: 'pointer' }}>
+          <input type="checkbox" checked={mostrarDemo} onChange={e => setMostrarDemo(e.target.checked)} style={{ width: 18, height: 18, accentColor: '#CC1A1A' }} />
+          Mostrar atletas de demonstração (rotulados, separados dos reais)
+        </label>
       </div>
 
       {isLoading && <Loading label="Carregando atletas..." />}
@@ -310,8 +335,9 @@ export default function Athletes() {
                 <p style={{ fontFamily: 'DM Sans, sans-serif', fontWeight: 600, fontSize: '14px', color: '#fff', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                   {athlete.name}
                 </p>
+                {/DEMONSTRAÇÃO|Exemplo/i.test(athlete.name) && <span style={{ background: '#CC1A1A', color: '#fff', fontSize: '10px', fontWeight: 800, padding: '2px 8px', borderRadius: '6px', letterSpacing: '1px' }}>DEMONSTRAÇÃO</span>}
                 <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '12px', color: 'rgba(255,255,255,0.4)' }}>
-                  {athlete.position} · {getCategory(athlete.birthYear)}
+                  {athlete.position} · {getCategory(athlete.birthYear)} · {getAge(athlete.birthDate)} anos
                 </p>
               </div>
               <ChevronRight size={16} color="rgba(255,255,255,0.2)" />
@@ -319,9 +345,9 @@ export default function Athletes() {
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '6px' }}>
               {[
-                { label: 'Gols', value: athlete.goals ?? 0 },
-                { label: 'Assist.', value: athlete.assists ?? 0 },
-                { label: 'Pres.', value: `${athlete.attendance ?? 0}%` },
+                { label: 'Presença', value: athlete.attendance ? `${athlete.attendance}%` : '—' },
+                { label: 'Treinos', value: athlete.goals ?? 0 },
+                { label: 'Plano', value: '—' },
               ].map(({ label, value }) => (
                 <div key={label} style={{ background: '#1A1A1A', borderRadius: '4px', padding: '6px', textAlign: 'center' }}>
                   <p style={{ fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 700, fontSize: '16px', color: '#CC1A1A', lineHeight: 1 }}>{value}</p>
