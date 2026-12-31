@@ -47,7 +47,7 @@ const NAV_ITEMS = [
 export default function Sidebar() {
   const { currentUser, activeSection, setActiveSection, sidebarOpen, setSidebarOpen, setCurrentUser, setShowIntro } = useApp();
   const [isDesktop, setIsDesktop] = useState(window.innerWidth >= 1024);
-  const [openCategories, setOpenCategories] = useState<string[]>(['gestao']);
+  const [openCategory, setOpenCategory] = useState<string>('gestao');
 
   useEffect(() => {
     const handler = () => setIsDesktop(window.innerWidth >= 1024);
@@ -159,12 +159,12 @@ export default function Sidebar() {
           {NAV_CATEGORIES.map(category => {
             const categoryItems = NAV_ITEMS.filter(item => category.items.includes(item.id) && allowed.includes(item.id));
             if (!categoryItems.length) return null;
-            const isOpen = !showLabels || openCategories.includes(category.id) || categoryItems.some(item => item.id === activeSection);
+            const isOpen = !showLabels || openCategory === category.id;
             return (
               <div key={category.id}>
                 {showLabels && (
                   <button
-                    onClick={() => setOpenCategories(prev => prev.includes(category.id) ? prev.filter(id => id !== category.id) : [...prev, category.id])}
+                    onClick={() => setOpenCategory(prev => prev === category.id ? '' : category.id)}
                     style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 16px 6px', background: 'transparent', border: 'none', cursor: 'pointer', color: 'rgba(255,255,255,0.35)', fontFamily: 'DM Sans, sans-serif', fontSize: '10px', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase' }}
                   >
                     {category.label}
