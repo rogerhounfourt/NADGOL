@@ -9,10 +9,10 @@ import {
 , UserPlus } from 'lucide-react';
 
 const NAV_CATEGORIES = [
-  { id: 'gestao', label: 'Gestão', items: ['dashboard','classes','athletes','attendance','financial','notifications','chat','preenrollment','rematriculas','access','settings'] },
-  { id: 'treino', label: 'Treino', items: ['performance','daily','nadscore','journey','evolution','ranking','tactical','mindgame','profile'] },
-  { id: 'competicao', label: 'Competição', items: ['competitions'] },
-  { id: 'inteligencia', label: 'Inteligência', items: ['scout','intelligence','radar','mentality'] },
+  { id: 'gestao', label: 'Gestão', icon: LayoutDashboard, items: ['dashboard','classes','athletes','attendance','financial','notifications','chat','preenrollment','rematriculas','access','settings'] },
+  { id: 'treino', label: 'Treino', icon: Activity, items: ['performance','daily','nadscore','journey','evolution','ranking','tactical','mindgame','profile'] },
+  { id: 'competicao', label: 'Competição', icon: Trophy, items: ['competitions'] },
+  { id: 'inteligencia', label: 'Inteligência', icon: Brain, items: ['scout','intelligence','radar','mentality'] },
 ];
 
 const NAV_ITEMS = [
@@ -165,9 +165,12 @@ export default function Sidebar() {
                 {showLabels && (
                   <button
                     onClick={() => setOpenCategory(prev => prev === category.id ? '' : category.id)}
-                    style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 16px 6px', background: 'transparent', border: 'none', cursor: 'pointer', color: 'rgba(255,255,255,0.35)', fontFamily: 'DM Sans, sans-serif', fontSize: '10px', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase' }}
+                    style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 16px', marginTop: '6px', background: isOpen ? 'rgba(204,26,26,0.12)' : 'transparent', border: 'none', borderLeft: isOpen ? '3px solid #CC1A1A' : '3px solid transparent', cursor: 'pointer', color: isOpen ? '#fff' : 'rgba(255,255,255,0.45)', fontFamily: 'DM Sans, sans-serif', fontSize: '11px', fontWeight: 800, letterSpacing: '2px', textTransform: 'uppercase' }}
                   >
-                    {category.label}
+                    <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <category.icon size={16} style={{ color: isOpen ? '#CC1A1A' : 'rgba(255,255,255,0.45)' }} />
+                      {category.label}
+                    </span>
                     <ChevronDown size={14} style={{ transform: isOpen ? 'rotate(0deg)' : 'rotate(-90deg)', transition: 'transform 150ms' }} />
                   </button>
                 )}
