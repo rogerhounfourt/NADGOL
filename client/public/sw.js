@@ -1,6 +1,6 @@
 // Service worker do Nadgol: deixa o app instalável e abrir rápido.
 // Nunca guarda chamadas ao banco/API (dados sempre frescos e protegidos pelo login).
-const VERSAO = 'nadgol-v1';
+const VERSAO = 'nadgol-v2';
 const SHELL = ['/', '/manifest.webmanifest', '/escudo.png', '/icon-192.png'];
 
 self.addEventListener('install', (e) => {
