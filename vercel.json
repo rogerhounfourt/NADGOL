@@ -3,7 +3,7 @@
   "outputDirectory": "dist/public",
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/((?!assets/).*)",
       "has": [
         {
           "type": "host",
@@ -13,7 +13,7 @@
       "destination": "/landing.html"
     },
     {
-      "source": "/(.*)",
+      "source": "/((?!assets/).*)",
       "destination": "/app.html"
     }
   ],
