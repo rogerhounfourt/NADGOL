@@ -135,12 +135,12 @@ export function slugDaEscola(): string | null {
   const suf = '.nadgolacademy.com.br';
   if (!host.endsWith(suf)) return null;
   const label = host.slice(0, -suf.length);
-  if (!label || label.includes('.') || ['www', 'cadastro', 'app'].includes(label)) return null;
+  if (!label || label.includes('.') || ['www', 'cadastro', 'app', 'rematricula'].includes(label)) return null;
   return label;
 }
 
 function App() {
-  const isRematricula = /^\/rematricula\/?$/.test(window.location.pathname);
+  const isRematricula = window.location.hostname.toLowerCase().startsWith('rematricula.') || /^\/rematricula\/?$/.test(window.location.pathname);
 
   const isMatricula = /^\/matricula\/?$/.test(window.location.pathname);
   // formulário próprio da Nadgol; as outras escolas seguem no genérico
