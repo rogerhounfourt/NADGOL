@@ -83,3 +83,11 @@ Para cada item, escreva: em qual tela, o que deve aparecer e quem pode ver (admi
 - A ficha do atleta abre direto no **Treino do dia**: um treino por dia (o de hoje é o seguinte ao último finalizado), exercícios em blocos e, ao tocar no exercício, o detalhe com carga, descanso, boneco com o músculo em vermelho e evolução de carga.
 - Atleta sem treino: botão para a equipe montar Dia 1, 2 e 3 a partir de um modelo (é ponto de partida, não prescrição).
 - O boneco é o desenho enviado pelo Kleyvison, com o músculo pintado por cima. A arte tem logos da Nike (tênis) e listras da Adidas (calção): vale pedir uma versão sem marcas antes de publicar nas lojas.
+- Refinamentos: "Finalizar treino" fixo na tela, miniatura do vídeo (link do YouTube), "Minhas anotações" (equipe e família veem), "Trocar exercício" (equipe), gráfico de perfil atlético e de evolução dos testes.
+
+### O que precisamos do Kleyvison
+1. Versão do boneco sem logos da Nike e da Adidas (antes de ir para as lojas).
+2. Links dos vídeos de cada exercício (YouTube).
+3. Os treinos reais: exercícios, séries e blocos por categoria, no lugar do modelo de exemplo.
+4. Aparelho de bioimpedância: quais números ele entrega (um laudo de exemplo sem nome serve).
+5. Como calcular carga, prontidão e NadScore (no projeto está "decisão pendente").

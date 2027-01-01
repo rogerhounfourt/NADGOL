@@ -1,4 +1,5 @@
 // Ficha completa do atleta: cabeçalho com números e abas.
+import { PolarAngleAxis, PolarGrid, PolarRadiusAxis, Radar, RadarChart, ResponsiveContainer } from 'recharts';
 import { useState } from 'react';
 import { Camera, ChevronLeft, Pencil, Trash2 } from 'lucide-react';
 import AvatarAtleta from '@/components/AvatarAtleta';
@@ -110,6 +111,16 @@ function AbaFicha({ atleta, ficha, onEdit, onDeactivate }: { atleta: Athlete; fi
       <div className="nadgol-card" style={{ padding: '16px' }}>
         <h3 style={titulo}>Perfil atlético</h3>
         <p style={{ ...apoio, marginBottom: '12px' }}>Percepção do profissional, de 0 a 10.</p>
+        {perfil.length >= 3 && (
+          <ResponsiveContainer width="100%" height={240}>
+            <RadarChart data={perfil.map(q => ({ q, v: ficha!.perfil![q] }))} outerRadius="70%">
+              <PolarGrid stroke="#333" />
+              <PolarAngleAxis dataKey="q" tick={{ fill: '#aaa', fontSize: 10, fontFamily: FONTE }} />
+              <PolarRadiusAxis domain={[0, 10]} tick={false} axisLine={false} />
+              <Radar dataKey="v" stroke={VERMELHO} fill={VERMELHO} fillOpacity={0.35} />
+            </RadarChart>
+          </ResponsiveContainer>
+        )}
         {perfil.map(q => (
           <div key={q} style={{ display: 'flex', alignItems: 'center', gap: '10px', fontFamily: FONTE, fontSize: '12px', color: '#fff', marginTop: '8px' }}>
             <span style={{ width: '92px' }}>{q}</span>

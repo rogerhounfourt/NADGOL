@@ -1,6 +1,7 @@
 // Performance Física: avaliações por categoria, comparadas só com o próprio atleta.
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
+import { Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { useCreatePhysicalEval, usePhysicalEvals, type AvalFisica } from '@/lib/queries';
 import { CATEGORIAS_TESTE, COLUNAS_ANTIGAS, PERIODOS, TODOS_TESTES, imc, numero, type Teste } from '@/lib/testes';
 import type { Athlete } from '@/lib/data';
@@ -19,8 +20,35 @@ export default function AbaFisica({ atleta, equipe }: { atleta: Athlete; equipe:
     {isLoading && <p style={apoio}>Carregando...</p>}
     {isError && <p role="alert" style={apoio}>Não foi possível carregar as avaliações.</p>}
     {!isLoading && !isError && !avals.length && <p style={apoio}>Nenhuma avaliação física registrada.</p>}
+    <Evolucao avals={avals} />
     {avals.map((a, i) => <Cartao key={a.id} aval={a} anteriores={avals.slice(0, i)} />).reverse()}
   </>);
+}
+
+function Evolucao({ avals }: { avals: AvalFisica[] }) {
+  const comHistorico = TODOS_TESTES.filter(t => avals.filter(a => valor(a, t.id) !== null).length >= 2);
+  const [id, setId] = useState('');
+  const teste = comHistorico.find(t => t.id === id) ?? comHistorico[0];
+  if (!teste) return null;
+  const pontos = avals.flatMap(a => { const v = valor(a, teste.id); return v === null ? [] : [{ dia: new Date(`${a.data}T12:00:00`).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit' }), v }]; });
+  return (
+    <div className="nadgol-card" style={{ padding: '16px' }}>
+      <h3 style={{ ...titulo, fontSize: '15px', marginBottom: '10px' }}>Evolução</h3>
+      <select aria-label="Teste do gráfico" value={teste.id} onChange={e => setId(e.target.value)} style={campo}>
+        {comHistorico.map(t => <option key={t.id} value={t.id}>{t.nome}{t.un && ` (${t.un})`}</option>)}
+      </select>
+      <div style={{ height: 180, marginTop: '12px' }}>
+        <ResponsiveContainer width="100%" height="100%">
+          <LineChart data={pontos} margin={{ top: 8, right: 12, bottom: 0, left: -12 }}>
+            <XAxis dataKey="dia" tick={{ fill: '#888', fontSize: 10 }} />
+            <YAxis domain={['auto', 'auto']} tick={{ fill: '#888', fontSize: 10 }} />
+            <Tooltip contentStyle={{ background: '#111', border: '1px solid #333', borderRadius: 10 }} formatter={v => [`${v} ${teste.un ?? ''}`, teste.nome]} />
+            <Line type="monotone" dataKey="v" stroke={VERMELHO} strokeWidth={2.5} dot={{ r: 4, fill: VERMELHO }} />
+          </LineChart>
+        </ResponsiveContainer>
+      </div>
+    </div>
+  );
 }
 
 function Cartao({ aval, anteriores }: { aval: AvalFisica; anteriores: AvalFisica[] }) {

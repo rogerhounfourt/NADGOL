@@ -43,3 +43,26 @@ export const MODELO: { titulo: string; foco: string; exercicios: Exercicio[] }[]
     e('Complementar', 'Super-homem', 'Lombar', '3x 12', 45),
   ] },
 ];
+
+// Lista para trocar ou escolher exercícios; o nome preenche o músculo.
+export const BIBLIOTECA: Record<string, string[]> = {
+  'Ombros': ['Desenvolvimento com halteres', 'Elevação lateral'],
+  'Peito': ['Flexão de braços', 'Supino com halteres'],
+  'Bíceps': ['Rosca direta', 'Rosca alternada'],
+  'Tríceps': ['Tríceps no banco', 'Tríceps na polia'],
+  'Abdômen': ['Prancha', 'Prancha lateral', 'Dead bug', 'Abdominal curto'],
+  'Costas': ['Puxada alta ou barra assistida', 'Remada curvada', 'Remada unilateral'],
+  'Lombar': ['Super-homem', 'Perdigueiro'],
+  'Glúteos': ['Elevação pélvica', 'Afundo alternado', 'Ponte unilateral'],
+  'Quadríceps': ['Agachamento livre', 'Agachamento goblet', 'Agachamento búlgaro', 'Subida no banco', 'Skipping alto', 'Corrida intervalada'],
+  'Posteriores': ['Flexão nórdica', 'Levantamento terra romeno', 'Sprint de 20 m'],
+  'Adutores': ['Prancha Copenhague', 'Afundo lateral', 'Mudança de direção 5-10-5'],
+  'Panturrilhas': ['Panturrilha em pé', 'Saltos no lugar'],
+};
+export const musculoDe = (nome: string) => Object.keys(BIBLIOTECA).find(m => BIBLIOTECA[m].includes(nome));
+
+/** Miniatura de um link do YouTube (watch, youtu.be ou shorts); outros links não têm. */
+export function miniaturaYouTube(url?: string): string | null {
+  const id = url?.match(/^https:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/)|youtu\.be\/)([\w-]{11})/)?.[1];
+  return id ? `https://i.ytimg.com/vi/${id}/default.jpg` : null;
+}

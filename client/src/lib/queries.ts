@@ -1170,6 +1170,35 @@ export function useSessoes(atletaId: string) {
   });
 }
 
+export function useNota(atletaId: string, exercicio: string) {
+  const { demo } = useEscola();
+  return useQuery({
+    queryKey: ['nota', atletaId, exercicio],
+    enabled: !demo && !!atletaId,
+    queryFn: async (): Promise<string> => {
+      const { data, error } = await supabase.from('nadgol_treino_notas').select('nota').eq('atleta_id', atletaId).eq('exercicio', exercicio).maybeSingle();
+      falha(error);
+      return data?.nota ?? '';
+    },
+  });
+}
+
+export function useSaveNota() {
+  const { escolaId, demo } = useEscola();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (v: { atletaId: string; exercicio: string; nota: string }) => {
+      if (demo) { avisoDemo(); return; }
+      const { error } = await supabase.from('nadgol_treino_notas').upsert(
+        { escola_id: escolaId, atleta_id: v.atletaId, exercicio: v.exercicio, nota: v.nota.trim(), atualizado_em: new Date().toISOString() },
+        { onConflict: 'atleta_id,exercicio' });
+      falha(error);
+    },
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ['nota'] }); if (!demo) toast.success('Anotação salva.'); },
+    onError: erroPadrao,
+  });
+}
+
 export function useRegistrarSessao() {
   const { escolaId, demo } = useEscola();
   const qc = useQueryClient();

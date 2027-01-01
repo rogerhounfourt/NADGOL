@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MODELO, MUSCULOS, emBlocos, proximoTreino } from './treino';
+import { BIBLIOTECA, MODELO, MUSCULOS, emBlocos, miniaturaYouTube, musculoDe, proximoTreino } from './treino';
 
 describe('dias de treino', () => {
   const dias = [{ titulo: 'Dia 1' }, { titulo: 'Dia 2' }];
@@ -17,5 +17,21 @@ describe('dias de treino', () => {
   });
   it('só usa músculos que o boneco conhece', () => {
     MODELO.flatMap(d => d.exercicios).forEach(x => expect(MUSCULOS).toContain(x.musculo));
+  });
+});
+
+describe('biblioteca e miniaturas', () => {
+  it('acha o músculo pelo nome', () => {
+    expect(musculoDe('Prancha')).toBe('Abdômen');
+    expect(musculoDe('outro')).toBeUndefined();
+    Object.keys(BIBLIOTECA).forEach(m => expect(MUSCULOS).toContain(m));
+  });
+  it('só gera miniatura para link do YouTube', () => {
+    const img = 'https://i.ytimg.com/vi/abcdefghijk/default.jpg';
+    expect(miniaturaYouTube('https://www.youtube.com/watch?v=abcdefghijk')).toBe(img);
+    expect(miniaturaYouTube('https://youtu.be/abcdefghijk')).toBe(img);
+    expect(miniaturaYouTube('https://youtube.com/shorts/abcdefghijk')).toBe(img);
+    expect(miniaturaYouTube('https://evil.com/youtu.be/abcdefghijk')).toBeNull();
+    expect(miniaturaYouTube()).toBeNull();
   });
 });
