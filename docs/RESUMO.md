@@ -82,4 +82,4 @@ Para cada item, escreva: em qual tela, o que deve aparecer e quem pode ver (admi
 
 - A ficha do atleta abre direto no **Treino do dia**: um treino por dia (o de hoje é o seguinte ao último finalizado), exercícios em blocos e, ao tocar no exercício, o detalhe com carga, descanso, boneco com o músculo em vermelho e evolução de carga.
 - Atleta sem treino: botão para a equipe montar Dia 1, 2 e 3 a partir de um modelo (é ponto de partida, não prescrição).
-- O boneco é um desenho simples nosso. Se o Kleyvison mandar as imagens do personagem do projeto dele (frente e costas, um destaque por músculo), dá para trocar.
+- O boneco é o desenho enviado pelo Kleyvison, com o músculo pintado por cima. A arte tem logos da Nike (tênis) e listras da Adidas (calção): vale pedir uma versão sem marcas antes de publicar nas lojas.

@@ -1,55 +1,42 @@
-// Boneco de ativação muscular (frente e costas). Desenha a metade esquerda e espelha.
+// Boneco de ativação muscular: desenho do projeto, com o músculo pintado por cima.
 import { FONTE, VERMELHO } from './ui';
+import desenho from './boneco.webp';
 
-const PELE = '#3a3a40';
-const MUSC = '#55555c';
-
-type Forma = [musculo: string, d: string];
-const FRENTE: Forma[] = [
-  ['Ombros', 'M37 45 C27 44 21 51 21 63 C28 62 34 57 39 50 Z'],
-  ['Peito', 'M59 50 C50 46 39 49 35 59 C38 70 50 73 59 68 Z'],
-  ['Bíceps', 'M22 66 C16 74 15 86 17 95 C24 95 29 87 30 76 C31 67 27 63 22 66 Z'],
-  ['Abdômen', 'M59 72 C50 72 44 74 44 80 L46 110 C50 117 55 120 59 121 Z'],
-  ['Quadríceps', 'M42 124 C33 134 32 158 39 178 C46 180 52 176 53 166 C55 150 54 134 50 128 Z'],
-  ['Adutores', 'M52 127 C56 131 59 134 59 138 L57 162 C55 148 54 136 52 127 Z'],
-  ['Panturrilhas', 'M38 192 C33 203 35 218 41 230 C45 220 47 204 45 193 Z'],
-];
-const COSTAS: Forma[] = [
-  ['Ombros', 'M37 45 C27 44 21 51 21 63 C28 62 34 57 39 50 Z'],
-  ['Costas', 'M59 40 C52 45 44 47 39 52 C34 62 38 74 46 88 C50 96 55 99 59 100 Z'],
-  ['Tríceps', 'M22 66 C16 74 15 86 17 95 C24 95 29 87 30 76 C31 67 27 63 22 66 Z'],
-  ['Lombar', 'M59 103 C54 102 49 99 47 94 L46 114 C50 119 55 119 59 118 Z'],
-  ['Glúteos', 'M59 122 C50 117 42 119 39 130 C38 143 46 150 59 146 Z'],
-  ['Posteriores', 'M40 149 C34 159 35 172 40 184 C49 185 55 176 56 163 L57 150 C51 153 45 152 40 149 Z'],
-  ['Panturrilhas', 'M40 190 C32 198 33 213 40 224 C50 220 54 204 50 192 C47 187 43 187 40 190 Z'],
-];
-
-// Silhueta de meio corpo: cabeça à parte.
-const CORPO = 'M60 34 L53 34 L52 41 C40 42 28 44 22 52 C15 66 13 82 12 96 L7 124 C5 132 13 134 16 127 L24 100 L33 72 L41 92 L42 112 C36 122 31 140 33 160 L37 184 C31 196 32 214 38 232 L38 246 L31 254 L47 254 L49 246 L50 232 C55 214 57 198 53 184 L58 156 L60 140 Z';
-
-function Figura({ formas, ativo, rotulo, x }: { formas: Forma[]; ativo?: string; rotulo: string; x: number }) {
-  const metade = (
-    <>
-      <path d={CORPO} fill={PELE} />
-      {formas.map(([m, d]) => <path key={m} d={d} fill={m === ativo ? VERMELHO : MUSC} stroke="#141414" strokeWidth="1" />)}
-    </>
-  );
-  return (
-    <g transform={`translate(${x} 0)`}>
-      <ellipse cx="60" cy="19" rx="13" ry="16" fill={PELE} />
-      {metade}
-      <g transform="translate(120 0) scale(-1 1)">{metade}</g>
-      <text x="60" y="270" textAnchor="middle" fill="rgba(255,255,255,0.5)" fontSize="11" fontFamily={FONTE}>{rotulo}</text>
-    </g>
-  );
-}
+// Coordenadas da arte original. Cada forma cobre um lado; o outro é espelhado pelo centro da figura.
+const COSTAS = 357, FRENTE = 922;
+export const FORMAS: Record<string, [centro: number, d: string]> = {
+  'Ombros': [FRENTE, 'M850 562 C810 564 780 592 776 640 C794 642 818 624 836 600 Z'],
+  'Peito': [FRENTE, 'M917 580 C885 570 852 576 836 600 C836 628 860 644 890 642 L917 634 Z'],
+  'Bíceps': [FRENTE, 'M812 632 C784 648 766 690 763 728 C778 740 800 722 813 696 C826 668 826 642 812 632 Z'],
+  'Abdômen': [FRENTE, 'M920 660 C895 656 866 664 860 678 L866 750 C878 775 895 792 920 798 Z'],
+  'Quadríceps': [FRENTE, 'M808 1022 C808 1058 820 1092 828 1108 C842 1114 852 1102 860 1090 C880 1082 892 1054 896 1022 Z'],
+  'Adutores': [FRENTE, 'M874 1022 L900 1022 C897 1048 890 1068 880 1082 C874 1064 872 1042 874 1022 Z'],
+  'Costas': [COSTAS, 'M355 528 C335 548 300 560 272 578 C262 622 276 664 306 692 C320 722 338 742 355 748 Z'],
+  'Tríceps': [COSTAS, 'M246 624 C216 642 192 690 191 736 C210 742 232 716 248 690 C260 662 262 638 246 624 Z'],
+  'Lombar': [COSTAS, 'M355 694 C340 694 322 686 310 692 L300 782 C318 790 340 788 355 786 Z'],
+  'Glúteos': [COSTAS, 'M355 838 C322 826 280 838 268 876 C268 916 304 934 355 918 Z'],
+  'Posteriores': [COSTAS, 'M240 1038 C242 1072 250 1104 262 1122 C282 1112 292 1092 298 1080 C318 1076 332 1060 336 1038 Z'],
+  'Panturrilhas': [COSTAS, 'M252 1100 C226 1122 214 1180 226 1232 C244 1246 260 1226 268 1206 C284 1232 304 1220 308 1188 C310 1144 296 1108 276 1100 Z'],
+};
 
 export default function Boneco({ musculo }: { musculo?: string }) {
+  const forma = musculo ? FORMAS[musculo] : undefined;
+  // Os glúteos ficam sob o calção preto, onde a pintura "multiply" não aparece.
+  const sobreRoupa = musculo === 'Glúteos';
   return (
-    <figure style={{ margin: 0, textAlign: 'center' }}>
-      <svg viewBox="0 0 260 276" role="img" aria-label={musculo ? `Músculo trabalhado: ${musculo}` : 'Músculos do corpo'} style={{ width: '100%', maxWidth: '300px' }}>
-        <Figura formas={COSTAS} ativo={musculo} rotulo="Costas" x={0} />
-        <Figura formas={FRENTE} ativo={musculo} rotulo="Frente" x={140} />
+    <figure style={{ margin: 0, textAlign: 'center', background: '#000', borderRadius: '14px', padding: '10px' }}>
+      <svg viewBox="110 280 1050 1310" role="img" aria-label={musculo ? `Músculo trabalhado: ${musculo}` : 'Músculos do corpo'} style={{ width: '100%', maxWidth: '320px', isolation: 'isolate' }}>
+        <image href={desenho} x="110" y="280" width="1050" height="1250" />
+        {forma && (
+          <g fill={VERMELHO} opacity={sobreRoupa ? 0.6 : 0.9} style={{ mixBlendMode: sobreRoupa ? 'normal' : 'multiply' }}>
+            <path d={forma[1]} />
+            <path d={forma[1]} transform={`translate(${forma[0] * 2} 0) scale(-1 1)`} />
+          </g>
+        )}
+        <g fill="rgba(255,255,255,0.5)" fontSize="38" fontFamily={FONTE} textAnchor="middle">
+          <text x={COSTAS} y="1575">Costas</text>
+          <text x={FRENTE} y="1575">Frente</text>
+        </g>
       </svg>
       <figcaption style={{ fontFamily: FONTE, fontSize: '12px', color: 'rgba(255,255,255,0.6)' }}>{musculo ? `Em vermelho: ${musculo}` : 'Escolha o músculo ao editar o treino.'}</figcaption>
     </figure>
