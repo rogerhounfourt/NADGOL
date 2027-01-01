@@ -104,7 +104,7 @@ const NadgolScout = () => {
             onClick={() => setSelectedAthlete(athlete)}
             style={{
               background: "#1A1A1A",
-              border: selectedAthlete?.id === athlete.id ? "2px solid #CC1A1A" : "1px solid #333333",
+              border: selectedAthlete?.id === athlete.id ? "2px solid #C93434" : "1px solid #333333",
               borderRadius: "12px",
               padding: "16px",
               cursor: "pointer",
@@ -121,13 +121,13 @@ const NadgolScout = () => {
                   {athlete.position} • {athlete.age} anos
                 </p>
               </div>
-              <Star style={{ color: "#CC1A1A", width: "20px" }} />
+              <Star style={{ color: "#C93434", width: "20px" }} />
             </div>
 
             {/* Overall Card */}
             <div
               style={{
-                background: "linear-gradient(135deg, #CC1A1A 0%, #8B0000 100%)",
+                background: "linear-gradient(135deg, #C93434 0%, #8B0000 100%)",
                 borderRadius: "8px",
                 padding: "12px",
                 marginBottom: "12px",
@@ -145,13 +145,13 @@ const NadgolScout = () => {
             {/* Stats */}
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px", marginBottom: "12px" }}>
               <div style={{ background: "#0A0A0A", borderRadius: "6px", padding: "8px", textAlign: "center" }}>
-                <div style={{ fontSize: "14px", fontWeight: "600", color: "#CC1A1A" }}>
+                <div style={{ fontSize: "14px", fontWeight: "600", color: "#C93434" }}>
                   {athlete.nadscore}
                 </div>
                 <div style={{ fontSize: "10px", color: "#999999" }}>NadScore</div>
               </div>
               <div style={{ background: "#0A0A0A", borderRadius: "6px", padding: "8px", textAlign: "center" }}>
-                <div style={{ fontSize: "14px", fontWeight: "600", color: "#CC1A1A" }}>
+                <div style={{ fontSize: "14px", fontWeight: "600", color: "#C93434" }}>
                   {athlete.presenca}%
                 </div>
                 <div style={{ fontSize: "10px", color: "#999999" }}>Presença</div>
@@ -174,7 +174,7 @@ const NadgolScout = () => {
               style={{
                 width: "100%",
                 padding: "10px",
-                background: "#CC1A1A",
+                background: "#C93434",
                 color: "#FFFFFF",
                 border: "none",
                 borderRadius: "6px",
@@ -184,7 +184,7 @@ const NadgolScout = () => {
                 transition: "background 200ms",
               }}
               onMouseEnter={(e) => (e.currentTarget.style.background = "#AA1515")}
-              onMouseLeave={(e) => (e.currentTarget.style.background = "#CC1A1A")}
+              onMouseLeave={(e) => (e.currentTarget.style.background = "#C93434")}
             >
               <Eye style={{ display: "inline", marginRight: "6px", width: "16px" }} />
               Ver Perfil Completo
@@ -212,7 +212,7 @@ const NadgolScout = () => {
                 <YAxis stroke="#666666" />
                 <Tooltip contentStyle={{ background: "#0A0A0A", border: "1px solid #333333" }} />
                 <Legend />
-                <Line type="monotone" dataKey="velocidade" stroke="#CC1A1A" strokeWidth={2} />
+                <Line type="monotone" dataKey="velocidade" stroke="#C93434" strokeWidth={2} />
                 <Line type="monotone" dataKey="resistencia" stroke="#00CC00" strokeWidth={2} />
                 <Line type="monotone" dataKey="vo2" stroke="#0099FF" strokeWidth={2} />
               </LineChart>
@@ -229,7 +229,7 @@ const NadgolScout = () => {
                 <PolarGrid stroke="#333333" />
                 <PolarAngleAxis dataKey="attribute" stroke="#666666" />
                 <PolarRadiusAxis stroke="#666666" />
-                <Radar name="Atributos" dataKey="value" stroke="#CC1A1A" fill="#CC1A1A" fillOpacity={0.3} />
+                <Radar name="Atributos" dataKey="value" stroke="#C93434" fill="#C93434" fillOpacity={0.3} />
               </RadarChart>
             </ResponsiveContainer>
           </div>

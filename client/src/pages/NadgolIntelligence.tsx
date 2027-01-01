@@ -91,7 +91,7 @@ const NadgolIntelligence = () => {
       {/* AI Stats */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "16px", marginBottom: "32px" }}>
         <div style={{ background: "#1A1A1A", border: "1px solid #333333", borderRadius: "12px", padding: "16px" }}>
-          <div style={{ fontSize: "24px", fontWeight: "700", color: "#CC1A1A", marginBottom: "4px" }}>
+          <div style={{ fontSize: "24px", fontWeight: "700", color: "#C93434", marginBottom: "4px" }}>
             {insights.length}
           </div>
           <div style={{ fontSize: "14px", color: "#999999" }}>
@@ -124,9 +124,9 @@ const NadgolIntelligence = () => {
             onClick={() => setSelectedCategory(category)}
             style={{
               padding: "8px 16px",
-              background: selectedCategory === category ? "#CC1A1A" : "#1A1A1A",
+              background: selectedCategory === category ? "#C93434" : "#1A1A1A",
               color: "#FFFFFF",
-              border: selectedCategory === category ? "1px solid #CC1A1A" : "1px solid #333333",
+              border: selectedCategory === category ? "1px solid #C93434" : "1px solid #333333",
               borderRadius: "6px",
               fontSize: "12px",
               fontWeight: "600",
@@ -159,8 +159,8 @@ const NadgolIntelligence = () => {
               transition: "all 200ms",
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.borderColor = "#CC1A1A";
-              e.currentTarget.style.boxShadow = "0 0 20px rgba(204, 26, 26, 0.2)";
+              e.currentTarget.style.borderColor = "#C93434";
+              e.currentTarget.style.boxShadow = "0 0 20px rgba(201, 52, 52, 0.2)";
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.borderColor = "#333333";
@@ -225,8 +225,8 @@ const NadgolIntelligence = () => {
                 transition: "all 200ms",
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = "#CC1A1A";
-                e.currentTarget.style.color = "#CC1A1A";
+                e.currentTarget.style.borderColor = "#C93434";
+                e.currentTarget.style.color = "#C93434";
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.borderColor = "#333333";
@@ -242,7 +242,7 @@ const NadgolIntelligence = () => {
       {/* AI Explanation */}
       <div style={{ marginTop: "32px", background: "#1A1A1A", border: "1px solid #333333", borderRadius: "12px", padding: "20px" }}>
         <div style={{ display: "flex", alignItems: "flex-start", gap: "12px" }}>
-          <Brain style={{ color: "#CC1A1A", width: "24px", height: "24px", marginTop: "4px", flexShrink: 0 }} />
+          <Brain style={{ color: "#C93434", width: "24px", height: "24px", marginTop: "4px", flexShrink: 0 }} />
           <div>
             <h3 style={{ fontSize: "16px", fontWeight: "600", color: "#FFFFFF", margin: "0 0 8px 0" }}>
               Como funciona a Nadgol Intelligence?

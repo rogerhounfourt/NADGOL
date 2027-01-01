@@ -23,8 +23,8 @@ export default function Financial() {
   const getAthlete = (id: string) => ATHLETES.find(a => a.id === id);
 
   const getStatusColor = (status: string) => {
-    if (status === 'paid') return '#22C55E';
-    if (status === 'pending') return '#EAB308';
+    if (status === 'paid') return '#E8E8E8';
+    if (status === 'pending') return '#9CA3AF';
     if (status === 'overdue') return '#EF4444';
     return '#6B7280';
   };
@@ -46,10 +46,10 @@ export default function Financial() {
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '8px' }}>
           <div>
-            <h1 style={{ fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 900, fontSize: '32px', color: '#fff', letterSpacing: '1px', textTransform: 'uppercase', lineHeight: 1, marginBottom: '4px' }}>
+            <h1 style={{ fontFamily: 'system-ui, sans-serif', fontWeight: 900, fontSize: '32px', color: '#fff', letterSpacing: '1px', textTransform: 'uppercase', lineHeight: 1, marginBottom: '4px' }}>
               Financeiro
             </h1>
-            <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '12px', color: 'rgba(255,255,255,0.4)', letterSpacing: '1px' }}>
+            <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '12px', color: 'rgba(255,255,255,0.4)', letterSpacing: '1px' }}>
               Gestão de mensalidades e pagamentos · {demo ? 'Maio 2026' : nomeCompetencia(competencia)}
             </p>
           </div>
@@ -59,14 +59,14 @@ export default function Financial() {
       {/* Mês de referência e geração das mensalidades */}
       {!demo && (
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', marginBottom: '20px' }}>
-          <label style={{ display: 'flex', alignItems: 'center', gap: '10px', fontFamily: 'DM Sans, sans-serif', fontSize: '12px', color: 'rgba(255,255,255,0.5)', textTransform: 'uppercase', letterSpacing: '1px' }}>
+          <label style={{ display: 'flex', alignItems: 'center', gap: '10px', fontFamily: 'system-ui, sans-serif', fontSize: '12px', color: 'rgba(255,255,255,0.5)', textTransform: 'uppercase', letterSpacing: '1px' }}>
             Mês
             <input type="month" value={competencia} onChange={e => e.target.value && setCompetencia(e.target.value)}
-              style={{ padding: '9px 12px', background: '#111111', border: '1px solid #1E1E1E', borderRadius: '6px', color: '#fff', fontFamily: 'DM Sans, sans-serif', fontSize: '13px', outline: 'none', colorScheme: 'dark' }} />
+              style={{ padding: '9px 12px', background: '#111111', border: '1px solid #1E1E1E', borderRadius: '14px', color: '#fff', fontFamily: 'system-ui, sans-serif', fontSize: '13px', outline: 'none', colorScheme: 'dark' }} />
           </label>
           {isAdmin && (
             <button onClick={() => generate.mutate(competencia)} disabled={generate.isPending} className="nadgol-btn-primary"
-              style={{ padding: '10px 18px', borderRadius: '6px', fontSize: '13px', border: 'none', cursor: 'pointer', opacity: generate.isPending ? 0.5 : 1 }}>
+              style={{ padding: '10px 18px', borderRadius: '14px', fontSize: '13px', border: 'none', cursor: 'pointer', opacity: generate.isPending ? 0.5 : 1 }}>
               {generate.isPending ? 'Gerando...' : `Gerar mensalidades de ${nomeCompetencia(competencia)}`}
             </button>
           )}
@@ -79,47 +79,47 @@ export default function Financial() {
           padding: '20px',
           background: '#111111',
           border: '1px solid #1E1E1E',
-          borderRadius: '8px',
+          borderRadius: '18px',
           opacity: 0,
           animation: 'fadeInUp 0.5s cubic-bezier(0.23, 1, 0.32, 1) 50ms forwards',
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px' }}>
-            <div style={{ width: '44px', height: '44px', borderRadius: '10px', background: '#22C55E15', border: '1px solid #22C55E30', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <CheckCircle2 size={22} color="#22C55E" strokeWidth={1.5} />
+            <div style={{ width: '44px', height: '44px', borderRadius: '10px', background: '#E8E8E815', border: '1px solid #E8E8E830', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <CheckCircle2 size={22} color="#E8E8E8" strokeWidth={1.5} />
             </div>
             <div>
-              <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '11px', color: 'rgba(255,255,255,0.5)', textTransform: 'uppercase', letterSpacing: '1px' }}>Pagos</p>
-              <p style={{ fontFamily: 'Barlow Condensed, sans-serif', fontSize: '24px', fontWeight: 700, color: '#22C55E' }}>{paid}</p>
+              <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '11px', color: 'rgba(255,255,255,0.5)', textTransform: 'uppercase', letterSpacing: '1px' }}>Pagos</p>
+              <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '24px', fontWeight: 700, color: '#E8E8E8' }}>{paid}</p>
             </div>
           </div>
-          <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '12px', color: 'rgba(255,255,255,0.4)' }}>R$ {totalRevenue.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</p>
+          <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '12px', color: 'rgba(255,255,255,0.4)' }}>R$ {totalRevenue.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</p>
         </div>
 
         <div style={{
           padding: '20px',
           background: '#111111',
           border: '1px solid #1E1E1E',
-          borderRadius: '8px',
+          borderRadius: '18px',
           opacity: 0,
           animation: 'fadeInUp 0.5s cubic-bezier(0.23, 1, 0.32, 1) 100ms forwards',
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px' }}>
-            <div style={{ width: '44px', height: '44px', borderRadius: '10px', background: '#EAB30815', border: '1px solid #EAB30830', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <AlertCircle size={22} color="#EAB308" strokeWidth={1.5} />
+            <div style={{ width: '44px', height: '44px', borderRadius: '10px', background: '#9CA3AF15', border: '1px solid #9CA3AF30', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <AlertCircle size={22} color="#9CA3AF" strokeWidth={1.5} />
             </div>
             <div>
-              <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '11px', color: 'rgba(255,255,255,0.5)', textTransform: 'uppercase', letterSpacing: '1px' }}>Pendentes</p>
-              <p style={{ fontFamily: 'Barlow Condensed, sans-serif', fontSize: '24px', fontWeight: 700, color: '#EAB308' }}>{pending}</p>
+              <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '11px', color: 'rgba(255,255,255,0.5)', textTransform: 'uppercase', letterSpacing: '1px' }}>Pendentes</p>
+              <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '24px', fontWeight: 700, color: '#9CA3AF' }}>{pending}</p>
             </div>
           </div>
-          <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '12px', color: 'rgba(255,255,255,0.4)' }}>Aguardando pagamento</p>
+          <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '12px', color: 'rgba(255,255,255,0.4)' }}>Aguardando pagamento</p>
         </div>
 
         <div style={{
           padding: '20px',
           background: '#111111',
           border: '1px solid #1E1E1E',
-          borderRadius: '8px',
+          borderRadius: '18px',
           opacity: 0,
           animation: 'fadeInUp 0.5s cubic-bezier(0.23, 1, 0.32, 1) 150ms forwards',
         }}>
@@ -128,17 +128,17 @@ export default function Financial() {
               <TrendingUp size={22} color="#EF4444" strokeWidth={1.5} />
             </div>
             <div>
-              <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '11px', color: 'rgba(255,255,255,0.5)', textTransform: 'uppercase', letterSpacing: '1px' }}>Atrasados</p>
-              <p style={{ fontFamily: 'Barlow Condensed, sans-serif', fontSize: '24px', fontWeight: 700, color: '#EF4444' }}>{overdue}</p>
+              <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '11px', color: 'rgba(255,255,255,0.5)', textTransform: 'uppercase', letterSpacing: '1px' }}>Atrasados</p>
+              <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '24px', fontWeight: 700, color: '#EF4444' }}>{overdue}</p>
             </div>
           </div>
-          <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '12px', color: 'rgba(255,255,255,0.4)' }}>Requer atenção urgente</p>
+          <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '12px', color: 'rgba(255,255,255,0.4)' }}>Requer atenção urgente</p>
         </div>
       </div>
 
       {/* Filter Buttons */}
       <div style={{ marginBottom: '24px' }}>
-        <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '12px', color: 'rgba(255,255,255,0.5)', marginBottom: '12px', textTransform: 'uppercase', letterSpacing: '1px' }}>Filtrar por Status</p>
+        <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '12px', color: 'rgba(255,255,255,0.5)', marginBottom: '12px', textTransform: 'uppercase', letterSpacing: '1px' }}>Filtrar por Status</p>
         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
           {[
             { key: 'all', label: 'Todos' },
@@ -151,11 +151,11 @@ export default function Financial() {
               onClick={() => setFilter(key as any)}
               style={{
                 padding: '10px 16px',
-                background: filter === key ? '#CC1A1A' : '#111111',
+                background: filter === key ? '#C93434' : '#111111',
                 color: filter === key ? '#fff' : 'rgba(255,255,255,0.7)',
-                border: `1px solid ${filter === key ? '#CC1A1A' : '#1E1E1E'}`,
-                borderRadius: '6px',
-                fontFamily: 'DM Sans, sans-serif',
+                border: `1px solid ${filter === key ? '#C93434' : '#1E1E1E'}`,
+                borderRadius: '14px',
+                fontFamily: 'system-ui, sans-serif',
                 fontSize: '12px',
                 fontWeight: 600,
                 cursor: 'pointer',
@@ -186,13 +186,13 @@ export default function Financial() {
         padding: '24px',
         background: '#111111',
         border: '1px solid #1E1E1E',
-        borderRadius: '8px',
+        borderRadius: '18px',
         opacity: 0,
         animation: 'fadeInUp 0.5s cubic-bezier(0.23, 1, 0.32, 1) 200ms forwards',
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '20px' }}>
-          <div style={{ width: '3px', height: '18px', background: '#CC1A1A', borderRadius: '2px' }} />
-          <h3 style={{ fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 700, fontSize: '16px', color: '#fff', letterSpacing: '0.5px', textTransform: 'uppercase' }}>
+          <div style={{ width: '3px', height: '18px', background: '#C93434', borderRadius: '2px' }} />
+          <h3 style={{ fontFamily: 'system-ui, sans-serif', fontWeight: 700, fontSize: '16px', color: '#fff', letterSpacing: '0.5px', textTransform: 'uppercase' }}>
             Registros Financeiros
           </h3>
         </div>
@@ -214,7 +214,7 @@ export default function Financial() {
                   padding: '16px',
                   background: '#1A1A1A',
                   border: `1px solid ${statusColor}30`,
-                  borderRadius: '8px',
+                  borderRadius: '18px',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
@@ -232,10 +232,10 @@ export default function Financial() {
                 }}
               >
                 <div style={{ flex: 1 }}>
-                  <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '14px', fontWeight: 600, color: '#fff', marginBottom: '4px' }}>
+                  <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '14px', fontWeight: 600, color: '#fff', marginBottom: '4px' }}>
                     {athlete?.name || 'Atleta Desconhecido'}
                   </p>
-                  <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '11px', color: 'rgba(255,255,255,0.4)' }}>
+                  <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '11px', color: 'rgba(255,255,255,0.4)' }}>
                     {rec.month}/{rec.year} · {rec.paidDate ? `Pago em ${new Date(`${rec.paidDate}T12:00:00`).toLocaleDateString('pt-BR')}` : 'Não pago'}
                   </p>
                 </div>
@@ -244,21 +244,21 @@ export default function Financial() {
                   {isAdmin && !demo && (
                     rec.status === 'paid' ? (
                       <button onClick={() => setPaid.mutate({ id: rec.id, pago: false })} disabled={setPaid.isPending} title="Desfazer pagamento" aria-label="Desfazer pagamento"
-                        style={{ padding: '8px', background: 'transparent', border: '1px solid #2A2A2A', borderRadius: '6px', color: 'rgba(255,255,255,0.5)', cursor: 'pointer', display: 'flex' }}>
+                        style={{ padding: '8px', background: 'transparent', border: '1px solid #2A2A2A', borderRadius: '14px', color: 'rgba(255,255,255,0.5)', cursor: 'pointer', display: 'flex' }}>
                         <Undo2 size={14} />
                       </button>
                     ) : (
                       <button onClick={() => setPaid.mutate({ id: rec.id, pago: true })} disabled={setPaid.isPending}
-                        style={{ padding: '8px 12px', background: 'rgba(34,197,94,0.12)', border: '1px solid rgba(34,197,94,0.35)', borderRadius: '6px', color: '#22C55E', fontFamily: 'DM Sans, sans-serif', fontSize: '12px', fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap' }}>
+                        style={{ padding: '8px 12px', background: 'rgba(232,232,232,0.12)', border: '1px solid rgba(232,232,232,0.35)', borderRadius: '14px', color: '#E8E8E8', fontFamily: 'system-ui, sans-serif', fontSize: '12px', fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap' }}>
                         Marcar pago
                       </button>
                     )
                   )}
                   <div style={{ textAlign: 'right' }}>
-                    <p style={{ fontFamily: 'Barlow Condensed, sans-serif', fontSize: '18px', fontWeight: 700, color: '#fff', marginBottom: '2px' }}>
+                    <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '18px', fontWeight: 700, color: '#fff', marginBottom: '2px' }}>
                       R$ {rec.amount.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                     </p>
-                    <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '11px', color: statusColor, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                    <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '11px', color: statusColor, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                       {getStatusLabel(rec.status)}
                     </p>
                   </div>

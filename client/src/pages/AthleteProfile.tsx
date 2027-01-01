@@ -36,8 +36,8 @@ export default function AthleteProfile() {
       { name: 'Sedentário', emoji: '😴', color: '#666' },
       { name: 'Acima do Peso', emoji: '😐', color: '#FFA500' },
       { name: 'Normal', emoji: '🙂', color: '#00D4FF' },
-      { name: 'Condicionado', emoji: '💪', color: '#22C55E' },
-      { name: 'Alta Performance', emoji: '⚡', color: '#CC1A1A' },
+      { name: 'Condicionado', emoji: '💪', color: '#E8E8E8' },
+      { name: 'Alta Performance', emoji: '⚡', color: '#C93434' },
       { name: 'Elite / No Shape', emoji: '🔥', color: '#FFD700' },
     ];
     const stageIndex = Math.min(Math.floor(xpValue / 500), stages.length - 1);
@@ -50,14 +50,14 @@ export default function AthleteProfile() {
     <div style={{ padding: '24px', background: '#0a0a0a', minHeight: '100vh' }}>
       {/* Header */}
       <div style={{ marginBottom: '32px' }}>
-        <h1 style={{ fontFamily: 'Barlow Condensed, sans-serif', fontSize: '32px', fontWeight: 800, color: '#fff', letterSpacing: '2px', margin: 0, marginBottom: '8px' }}>
+        <h1 style={{ fontFamily: 'system-ui, sans-serif', fontSize: '32px', fontWeight: 800, color: '#fff', letterSpacing: '2px', margin: 0, marginBottom: '8px' }}>
           MEU PERFIL
         </h1>
-        <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '13px', color: 'rgba(255,255,255,0.5)', margin: 0 }}>
+        <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '13px', color: 'rgba(255,255,255,0.5)', margin: 0 }}>
           Sua jornada de evolução como atleta profissional{atleta ? ` · ${atleta.name}` : ''}
         </p>
         {!demo && lista.length > 1 && (
-          <select value={atletaId} onChange={e => setAtletaId(e.target.value)} style={{ marginTop: '12px', padding: '8px 12px', background: '#111', border: '1px solid #2A2A2A', borderRadius: '6px', color: '#fff', fontSize: '12px' }}>
+          <select value={atletaId} onChange={e => setAtletaId(e.target.value)} style={{ marginTop: '12px', padding: '8px 12px', background: '#111', border: '1px solid #2A2A2A', borderRadius: '14px', color: '#fff', fontSize: '12px' }}>
             {lista.map(a => <option key={a.id} value={a.id}>{a.name}</option>)}
           </select>
         )}
@@ -65,8 +65,8 @@ export default function AthleteProfile() {
 
       {/* Avatar Section */}
       <div style={{
-        background: 'linear-gradient(135deg, rgba(204,26,26,0.15), rgba(204,26,26,0.08))',
-        border: '2px solid rgba(204,26,26,0.3)',
+        background: 'linear-gradient(135deg, rgba(201,52,52,0.15), rgba(201,52,52,0.08))',
+        border: '2px solid rgba(201,52,52,0.3)',
         borderRadius: '16px',
         padding: '32px',
         textAlign: 'center',
@@ -84,7 +84,7 @@ export default function AthleteProfile() {
         </div>
 
         <h2 style={{
-          fontFamily: 'Barlow Condensed, sans-serif',
+          fontFamily: 'system-ui, sans-serif',
           fontSize: '24px',
           fontWeight: 800,
           color: stage.color,
@@ -95,7 +95,7 @@ export default function AthleteProfile() {
         </h2>
 
         <p style={{
-          fontFamily: 'DM Sans, sans-serif',
+          fontFamily: 'system-ui, sans-serif',
           fontSize: '12px',
           color: 'rgba(255,255,255,0.6)',
           margin: '0 0 24px 0',
@@ -107,7 +107,7 @@ export default function AthleteProfile() {
         <div style={{ marginBottom: '24px' }}>
           <div style={{
             height: '8px',
-            background: 'rgba(204,26,26,0.1)',
+            background: 'rgba(201,52,52,0.1)',
             borderRadius: '4px',
             overflow: 'hidden',
             marginBottom: '8px',
@@ -120,7 +120,7 @@ export default function AthleteProfile() {
             }} />
           </div>
           <p style={{
-            fontFamily: 'DM Sans, sans-serif',
+            fontFamily: 'system-ui, sans-serif',
             fontSize: '11px',
             color: 'rgba(255,255,255,0.5)',
             margin: 0,
@@ -137,7 +137,7 @@ export default function AthleteProfile() {
           marginBottom: '16px',
         }}>
           <p style={{
-            fontFamily: 'DM Sans, sans-serif',
+            fontFamily: 'system-ui, sans-serif',
             fontSize: '11px',
             color: 'rgba(255,255,255,0.6)',
             margin: '0 0 12px 0',
@@ -148,7 +148,7 @@ export default function AthleteProfile() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px' }}>
             <div>
               <label style={{
-                fontFamily: 'DM Sans, sans-serif',
+                fontFamily: 'system-ui, sans-serif',
                 fontSize: '10px',
                 color: 'rgba(255,255,255,0.5)',
                 display: 'block',
@@ -163,10 +163,10 @@ export default function AthleteProfile() {
                   width: '100%',
                   padding: '6px',
                   background: 'rgba(255,255,255,0.05)',
-                  border: '1px solid rgba(204,26,26,0.2)',
+                  border: '1px solid rgba(201,52,52,0.2)',
                   borderRadius: '4px',
                   color: '#fff',
-                  fontFamily: 'DM Sans, sans-serif',
+                  fontFamily: 'system-ui, sans-serif',
                   fontSize: '11px',
                   cursor: 'pointer',
                 }}
@@ -178,7 +178,7 @@ export default function AthleteProfile() {
             </div>
             <div>
               <label style={{
-                fontFamily: 'DM Sans, sans-serif',
+                fontFamily: 'system-ui, sans-serif',
                 fontSize: '10px',
                 color: 'rgba(255,255,255,0.5)',
                 display: 'block',
@@ -193,10 +193,10 @@ export default function AthleteProfile() {
                   width: '100%',
                   padding: '6px',
                   background: 'rgba(255,255,255,0.05)',
-                  border: '1px solid rgba(204,26,26,0.2)',
+                  border: '1px solid rgba(201,52,52,0.2)',
                   borderRadius: '4px',
                   color: '#fff',
-                  fontFamily: 'DM Sans, sans-serif',
+                  fontFamily: 'system-ui, sans-serif',
                   fontSize: '11px',
                   cursor: 'pointer',
                 }}
@@ -214,11 +214,11 @@ export default function AthleteProfile() {
           <div style={{
             background: 'rgba(255,215,0,0.1)',
             border: '1px solid rgba(255,215,0,0.2)',
-            borderRadius: '8px',
+            borderRadius: '18px',
             padding: '12px',
           }}>
             <p style={{
-              fontFamily: 'DM Sans, sans-serif',
+              fontFamily: 'system-ui, sans-serif',
               fontSize: '10px',
               color: 'rgba(255,255,255,0.5)',
               margin: '0 0 4px 0',
@@ -226,7 +226,7 @@ export default function AthleteProfile() {
               XP Total
             </p>
             <p style={{
-              fontFamily: 'Barlow Condensed, sans-serif',
+              fontFamily: 'system-ui, sans-serif',
               fontSize: '16px',
               fontWeight: 800,
               color: '#FFD700',
@@ -238,11 +238,11 @@ export default function AthleteProfile() {
           <div style={{
             background: 'rgba(255,215,0,0.1)',
             border: '1px solid rgba(255,215,0,0.2)',
-            borderRadius: '8px',
+            borderRadius: '18px',
             padding: '12px',
           }}>
             <p style={{
-              fontFamily: 'DM Sans, sans-serif',
+              fontFamily: 'system-ui, sans-serif',
               fontSize: '10px',
               color: 'rgba(255,255,255,0.5)',
               margin: '0 0 4px 0',
@@ -250,7 +250,7 @@ export default function AthleteProfile() {
               Nadgol Coins
             </p>
             <p style={{
-              fontFamily: 'Barlow Condensed, sans-serif',
+              fontFamily: 'system-ui, sans-serif',
               fontSize: '16px',
               fontWeight: 800,
               color: '#FFD700',
@@ -268,13 +268,13 @@ export default function AthleteProfile() {
           { icon: Moon, label: 'Recuperação', value: 85, color: '#00D4FF' },
           { icon: Droplet, label: 'Hidratação', value: 72, color: '#00D4FF' },
           { icon: Zap, label: 'Energia', value: 91, color: '#FFD700' },
-          { icon: Brain, label: 'Foco Mental', value: 78, color: '#CC1A1A' },
+          { icon: Brain, label: 'Foco Mental', value: 78, color: '#C93434' },
         ].map((indicator, idx) => {
           const Icon = indicator.icon;
           return (
             <div key={idx} style={{
-              background: `linear-gradient(135deg, rgba(${indicator.color === '#00D4FF' ? '0,212,255' : indicator.color === '#FFD700' ? '255,215,0' : '204,26,26'},0.1), rgba(${indicator.color === '#00D4FF' ? '0,212,255' : indicator.color === '#FFD700' ? '255,215,0' : '204,26,26'},0.05))`,
-              border: `1px solid rgba(${indicator.color === '#00D4FF' ? '0,212,255' : indicator.color === '#FFD700' ? '255,215,0' : '204,26,26'},0.2)`,
+              background: `linear-gradient(135deg, rgba(${indicator.color === '#00D4FF' ? '0,212,255' : indicator.color === '#FFD700' ? '255,215,0' : '201,52,52'},0.1), rgba(${indicator.color === '#00D4FF' ? '0,212,255' : indicator.color === '#FFD700' ? '255,215,0' : '201,52,52'},0.05))`,
+              border: `1px solid rgba(${indicator.color === '#00D4FF' ? '0,212,255' : indicator.color === '#FFD700' ? '255,215,0' : '201,52,52'},0.2)`,
               borderRadius: '12px',
               padding: '16px',
               backdropFilter: 'blur(10px)',
@@ -282,7 +282,7 @@ export default function AthleteProfile() {
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
                 <Icon size={18} style={{ color: indicator.color }} />
                 <p style={{
-                  fontFamily: 'DM Sans, sans-serif',
+                  fontFamily: 'system-ui, sans-serif',
                   fontSize: '11px',
                   color: 'rgba(255,255,255,0.6)',
                   margin: 0,
@@ -305,7 +305,7 @@ export default function AthleteProfile() {
                 }} />
               </div>
               <p style={{
-                fontFamily: 'Barlow Condensed, sans-serif',
+                fontFamily: 'system-ui, sans-serif',
                 fontSize: '14px',
                 fontWeight: 800,
                 color: indicator.color,
@@ -320,13 +320,13 @@ export default function AthleteProfile() {
 
       {/* Achievements */}
       <div style={{
-        background: 'linear-gradient(135deg, rgba(204,26,26,0.1), rgba(204,26,26,0.05))',
-        border: '1px solid rgba(204,26,26,0.2)',
+        background: 'linear-gradient(135deg, rgba(201,52,52,0.1), rgba(201,52,52,0.05))',
+        border: '1px solid rgba(201,52,52,0.2)',
         borderRadius: '12px',
         padding: '24px',
       }}>
         <h3 style={{
-          fontFamily: 'DM Sans, sans-serif',
+          fontFamily: 'system-ui, sans-serif',
           fontSize: '14px',
           fontWeight: 600,
           color: '#fff',
@@ -335,12 +335,12 @@ export default function AthleteProfile() {
           🏅 CONQUISTAS DESBLOQUEADAS
         </h3>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(80px, 1fr))', gap: '12px' }}>
-          {conquistas.length === 0 && <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '12px', color: 'rgba(255,255,255,0.4)', gridColumn: '1 / -1' }}>Nenhuma conquista desbloqueada ainda.</p>}
+          {conquistas.length === 0 && <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '12px', color: 'rgba(255,255,255,0.4)', gridColumn: '1 / -1' }}>Nenhuma conquista desbloqueada ainda.</p>}
           {conquistas.map((achievement, idx) => (
             <div key={idx} style={{
               background: 'rgba(255,215,0,0.1)',
               border: '1px solid rgba(255,215,0,0.2)',
-              borderRadius: '8px',
+              borderRadius: '18px',
               padding: '12px',
               textAlign: 'center',
               cursor: 'pointer',
@@ -359,7 +359,7 @@ export default function AthleteProfile() {
                 {achievement.emoji}
               </p>
               <p style={{
-                fontFamily: 'DM Sans, sans-serif',
+                fontFamily: 'system-ui, sans-serif',
                 fontSize: '9px',
                 color: 'rgba(255,255,255,0.7)',
                 margin: 0,
@@ -380,7 +380,7 @@ export default function AthleteProfile() {
         padding: '24px',
       }}>
         <h3 style={{
-          fontFamily: 'DM Sans, sans-serif',
+          fontFamily: 'system-ui, sans-serif',
           fontSize: '14px',
           fontWeight: 600,
           color: '#00D4FF',
@@ -389,7 +389,7 @@ export default function AthleteProfile() {
           📊 GANHO DE XP ESTA SEMANA
         </h3>
         <div style={{ display: 'grid', gap: '12px' }}>
-          {ganhos.length === 0 && <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '12px', color: 'rgba(255,255,255,0.4)' }}>Nenhum XP ganho nos últimos 7 dias.</p>}
+          {ganhos.length === 0 && <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '12px', color: 'rgba(255,255,255,0.4)' }}>Nenhum XP ganho nos últimos 7 dias.</p>}
           {ganhos.map((item, idx) => (
             <div key={idx} style={{
               display: 'flex',
@@ -397,10 +397,10 @@ export default function AthleteProfile() {
               alignItems: 'center',
               padding: '12px',
               background: 'rgba(0,212,255,0.05)',
-              borderRadius: '8px',
+              borderRadius: '18px',
             }}>
               <p style={{
-                fontFamily: 'DM Sans, sans-serif',
+                fontFamily: 'system-ui, sans-serif',
                 fontSize: '12px',
                 color: '#fff',
                 margin: 0,
@@ -408,7 +408,7 @@ export default function AthleteProfile() {
                 {item.activity}
               </p>
               <p style={{
-                fontFamily: 'Barlow Condensed, sans-serif',
+                fontFamily: 'system-ui, sans-serif',
                 fontSize: '14px',
                 fontWeight: 800,
                 color: '#00D4FF',

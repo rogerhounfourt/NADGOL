@@ -5,7 +5,7 @@ import { BUCKET_REMATRICULA, formatarCpf, formatarFone } from '@/lib/rematricula
 import { LOCAIS, OBJETIVOS, PLANOS, POSICOES, UFS, VAZIO, formatarCep, paraLinha, validar, type Ficha, type Linha } from '@/lib/prematricula';
 
 const campo = 'w-full rounded-[10px] border-[1.5px] border-[#ddd] bg-white p-3.5 text-base text-[#111] outline-none focus:border-[#a80000]';
-const barlow = { fontFamily: 'Barlow Condensed, sans-serif' };
+const barlow = { fontFamily: 'system-ui, sans-serif' };
 const cartao = 'flex cursor-pointer items-start gap-3 rounded-[10px] border-[1.5px] border-[#ddd] p-3.5 has-[:checked]:border-[#a80000] has-[:checked]:bg-[#fff1f1]';
 
 const Titulo = ({ children }: { children: ReactNode }) => <h2 className="mb-4 mt-8 border-l-4 border-[#a80000] pl-2.5 text-sm font-bold uppercase tracking-[0.14em]">{children}</h2>;
@@ -69,7 +69,7 @@ export default function PreMatriculaNadgol() {
   }
 
   return (
-    <div className="min-h-screen bg-[#050505] text-[#111]" style={{ fontFamily: 'DM Sans, sans-serif', colorScheme: 'light' }}>
+    <div className="min-h-screen bg-[#050505] text-[#111]" style={{ fontFamily: 'system-ui, sans-serif', colorScheme: 'light' }}>
       <div className="mx-auto min-h-screen max-w-3xl bg-white">
         <header className="bg-black px-6 pt-7 text-white">
           <img src="/prematricula/logo.png" alt="Nadgol Academy" className="w-[min(340px,82%)]" />

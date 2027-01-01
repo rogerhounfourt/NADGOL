@@ -36,6 +36,15 @@ Atualizado em 31/12/2026.
 - Conta de demonstração para o avaliador da Google.
 - Teste interno: https://play.google.com/apps/internaltest/4701368863457709397 (só para e-mails cadastrados como testadores).
 
+## Aba Atletas igual ao projeto do Muse (31/12 — publicado no site)
+
+- Lista nova: botão "Novo Atleta", busca, filtros de posição, categoria e status, cartão com foto, Presença, Jogos e NadScore.
+- Ficha do atleta em tela cheia, com as abas Ficha, Performance Física, Boletim, Financeiro e Jornada.
+- Cadastro em etapas: foto, dados, responsável, esporte, momento esportivo, perfil físico, objetivos e saúde, revisão.
+- A tabela nova (`supabase/migrations/0015_ficha_atleta.sql`) já está criada no banco.
+- O app Android ainda precisa de uma versão nova para mostrar isso.
+- Ainda não existe aqui: Treino do dia, Treino, Controle de Carga, Fisiologia, as 9 categorias de testes físicos, bioimpedância e o "Modo Atleta" (o atleta lançar o próprio boletim).
+
 ## O que falta
 
 **Antes de enviar para a Google**

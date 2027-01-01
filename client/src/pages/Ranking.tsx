@@ -15,8 +15,8 @@ export default function Ranking() {
     <div style={{ padding: '24px' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '24px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <div style={{ width: '3px', height: '20px', background: '#CC1A1A', borderRadius: '2px' }} />
-          <h2 style={{ fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 800, fontSize: '24px', color: '#fff', textTransform: 'uppercase', letterSpacing: '1px' }}>
+          <div style={{ width: '3px', height: '20px', background: '#C93434', borderRadius: '2px' }} />
+          <h2 style={{ fontFamily: 'system-ui, sans-serif', fontWeight: 800, fontSize: '24px', color: '#fff', textTransform: 'uppercase', letterSpacing: '1px' }}>
             Ranking de Atletas
           </h2>
         </div>
@@ -49,14 +49,14 @@ export default function Ranking() {
                     position: 'absolute', bottom: '-4px', right: '-4px',
                     width: '22px', height: '22px', borderRadius: '50%',
                     background: color, display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 900, fontSize: '12px', color: '#000',
+                    fontFamily: 'system-ui, sans-serif', fontWeight: 900, fontSize: '12px', color: '#000',
                   }}>
                     {pos}
                   </div>
                 </div>
               </div>
-              <p style={{ fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 700, fontSize: '16px', color: '#fff', marginBottom: '4px' }}>{athlete.name.split(' ')[0]}</p>
-              <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '11px', color: 'rgba(255,255,255,0.4)', marginBottom: '12px' }}>{getCategory(athlete.birthYear)}</p>
+              <p style={{ fontFamily: 'system-ui, sans-serif', fontWeight: 700, fontSize: '16px', color: '#fff', marginBottom: '4px' }}>{athlete.name.split(' ')[0]}</p>
+              <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '11px', color: 'rgba(255,255,255,0.4)', marginBottom: '12px' }}>{getCategory(athlete.birthYear)}</p>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '6px' }}>
                 {[
                   { label: 'Gols', value: athlete.goals ?? 0 },
@@ -64,8 +64,8 @@ export default function Ranking() {
                   { label: 'Pres.', value: `${athlete.attendance}%` },
                 ].map(({ label, value }) => (
                   <div key={label} style={{ background: '#1A1A1A', borderRadius: '4px', padding: '6px 4px' }}>
-                    <p style={{ fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 700, fontSize: '16px', color, lineHeight: 1 }}>{value}</p>
-                    <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '10px', color: 'rgba(255,255,255,0.35)' }}>{label}</p>
+                    <p style={{ fontFamily: 'system-ui, sans-serif', fontWeight: 700, fontSize: '16px', color, lineHeight: 1 }}>{value}</p>
+                    <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '10px', color: 'rgba(255,255,255,0.35)' }}>{label}</p>
                   </div>
                 ))}
               </div>
@@ -77,8 +77,8 @@ export default function Ranking() {
       {/* Full ranking list */}
       <div className="nadgol-card" style={{ overflow: 'hidden' }}>
         <div style={{ padding: '16px 20px', borderBottom: '1px solid #2A2A2A', display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <Medal size={16} color="#CC1A1A" />
-          <h3 style={{ fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 700, fontSize: '16px', color: '#fff', textTransform: 'uppercase', letterSpacing: '1px' }}>
+          <Medal size={16} color="#C93434" />
+          <h3 style={{ fontFamily: 'system-ui, sans-serif', fontWeight: 700, fontSize: '16px', color: '#fff', textTransform: 'uppercase', letterSpacing: '1px' }}>
             Classificação Geral
           </h3>
         </div>
@@ -96,7 +96,7 @@ export default function Ranking() {
               }}
             >
               <span style={{
-                fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 800, fontSize: '20px',
+                fontFamily: 'system-ui, sans-serif', fontWeight: 800, fontSize: '20px',
                 color: i === 0 ? '#FFD700' : i === 1 ? '#C0C0C0' : i === 2 ? '#CD7F32' : 'rgba(255,255,255,0.25)',
                 width: '28px', textAlign: 'center', flexShrink: 0,
               }}>
@@ -104,8 +104,8 @@ export default function Ranking() {
               </span>
               <AvatarAtleta nome={athlete.name} foto={athlete.photo} tamanho={36} />
               <div style={{ flex: 1 }}>
-                <p style={{ fontFamily: 'DM Sans, sans-serif', fontWeight: 600, fontSize: '14px', color: '#fff' }}>{athlete.name}</p>
-                <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '11px', color: 'rgba(255,255,255,0.35)' }}>{athlete.position} · {getCategory(athlete.birthYear)}</p>
+                <p style={{ fontFamily: 'system-ui, sans-serif', fontWeight: 600, fontSize: '14px', color: '#fff' }}>{athlete.name}</p>
+                <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '11px', color: 'rgba(255,255,255,0.35)' }}>{athlete.position} · {getCategory(athlete.birthYear)}</p>
               </div>
               <div style={{ display: 'flex', gap: '20px' }}>
                 {[
@@ -114,8 +114,8 @@ export default function Ranking() {
                   { label: 'Pres.', value: `${athlete.attendance}%` },
                 ].map(({ label, value }) => (
                   <div key={label} style={{ textAlign: 'center' }}>
-                    <p style={{ fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 700, fontSize: '16px', color: '#CC1A1A', lineHeight: 1 }}>{value}</p>
-                    <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '10px', color: 'rgba(255,255,255,0.35)' }}>{label}</p>
+                    <p style={{ fontFamily: 'system-ui, sans-serif', fontWeight: 700, fontSize: '16px', color: '#C93434', lineHeight: 1 }}>{value}</p>
+                    <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '10px', color: 'rgba(255,255,255,0.35)' }}>{label}</p>
                   </div>
                 ))}
               </div>

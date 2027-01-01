@@ -63,10 +63,10 @@ const MentalityDiscipline = () => {
               textAlign: "center",
             }}
           >
-            <div style={{ display: "flex", justifyContent: "center", marginBottom: "12px", color: "#CC1A1A" }}>
+            <div style={{ display: "flex", justifyContent: "center", marginBottom: "12px", color: "#C93434" }}>
               {indicator.icon}
             </div>
-            <div style={{ fontSize: "28px", fontWeight: "700", color: "#CC1A1A", marginBottom: "4px" }}>
+            <div style={{ fontSize: "28px", fontWeight: "700", color: "#C93434", marginBottom: "4px" }}>
               {indicator.value}%
             </div>
             <div style={{ fontSize: "12px", color: "#999999" }}>
@@ -88,7 +88,7 @@ const MentalityDiscipline = () => {
             <YAxis stroke="#666666" domain={[0, 100]} />
             <Tooltip contentStyle={{ background: "#0A0A0A", border: "1px solid #333333" }} />
             <Legend />
-            <Line type="monotone" dataKey="mentalidade" stroke="#CC1A1A" strokeWidth={2} connectNulls />
+            <Line type="monotone" dataKey="mentalidade" stroke="#C93434" strokeWidth={2} connectNulls />
             <Line type="monotone" dataKey="disciplina" stroke="#00CC00" strokeWidth={2} connectNulls />
           </LineChart>
         </ResponsiveContainer>
@@ -124,7 +124,7 @@ const MentalityDiscipline = () => {
                   style={{
                     fontSize: "20px",
                     fontWeight: "700",
-                    color: evaluation.score >= 85 ? "#00CC00" : evaluation.score >= 75 ? "#FFAA00" : "#CC1A1A",
+                    color: evaluation.score >= 85 ? "#00CC00" : evaluation.score >= 75 ? "#FFAA00" : "#C93434",
                   }}
                 >
                   {evaluation.score}

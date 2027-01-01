@@ -11,7 +11,7 @@ import {
 import { Trophy, Calendar, Users, Plus, Target, Pencil, Trash2, UserPlus, X, Shirt } from 'lucide-react';
 import AvatarAtleta from '@/components/AvatarAtleta';
 
-const f = (c = '#fff', s = 13): React.CSSProperties => ({ fontFamily: 'DM Sans, sans-serif', fontSize: `${s}px`, color: c });
+const f = (c = '#fff', s = 13): React.CSSProperties => ({ fontFamily: 'system-ui, sans-serif', fontSize: `${s}px`, color: c });
 
 /* ─── Modal de inscrição de atletas ──────────────────────────────────── */
 function EnrollModal({ comp, onClose }: { comp: CompetitionRow; onClose: () => void }) {
@@ -38,10 +38,10 @@ function EnrollModal({ comp, onClose }: { comp: CompetitionRow; onClose: () => v
   return (
     <div style={{ position: 'fixed', inset: 0, zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px' }} onClick={onClose}>
       <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.8)' }} />
-      <div onClick={e => e.stopPropagation()} style={{ position: 'relative', background: '#111', border: '1px solid #2A2A2A', borderRadius: '8px', width: '100%', maxWidth: '520px', maxHeight: '90vh', overflowY: 'auto', animation: 'fadeInUp 0.3s cubic-bezier(0.23, 1, 0.32, 1) forwards' }}>
+      <div onClick={e => e.stopPropagation()} style={{ position: 'relative', background: '#111', border: '1px solid #2A2A2A', borderRadius: '18px', width: '100%', maxWidth: '520px', maxHeight: '90vh', overflowY: 'auto', animation: 'fadeInUp 0.3s cubic-bezier(0.23, 1, 0.32, 1) forwards' }}>
         <div style={{ padding: '18px 20px', borderBottom: '1px solid #2A2A2A', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div>
-            <h2 style={{ fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 800, fontSize: '20px', color: '#fff', textTransform: 'uppercase' }}>Convocação</h2>
+            <h2 style={{ fontFamily: 'system-ui, sans-serif', fontWeight: 800, fontSize: '20px', color: '#fff', textTransform: 'uppercase' }}>Convocação</h2>
             <p style={f('rgba(255,255,255,0.4)', 11)}>{comp.name}</p>
           </div>
           <button onClick={onClose} aria-label="Fechar" style={{ background: 'transparent', border: 'none', color: 'rgba(255,255,255,0.4)', cursor: 'pointer' }}><X size={20} /></button>
@@ -67,7 +67,7 @@ function EnrollModal({ comp, onClose }: { comp: CompetitionRow; onClose: () => v
                             type="number" min={1} max={99} placeholder="Nº" inputMode="numeric"
                             value={camisaVal} onChange={e => setCam(a.id, e.target.value)}
                             onBlur={() => salvarCamisa(a.id)}
-                            style={{ width: '48px', padding: '5px 4px', background: '#1A1A1A', border: '1px solid #2A2A2A', borderRadius: '4px', color: '#fff', fontFamily: 'DM Sans, sans-serif', fontSize: '12px', textAlign: 'center', outline: 'none' }}
+                            style={{ width: '48px', padding: '5px 4px', background: '#1A1A1A', border: '1px solid #2A2A2A', borderRadius: '4px', color: '#fff', fontFamily: 'system-ui, sans-serif', fontSize: '12px', textAlign: 'center', outline: 'none' }}
                           />
                         </div>
                         <button onClick={() => { if (window.confirm(`Remover ${a.name.split(' ')[0]} da convocação?`)) remover.mutate({ competicaoId: comp.id, atletaId: a.id }); }}
@@ -89,7 +89,7 @@ function EnrollModal({ comp, onClose }: { comp: CompetitionRow; onClose: () => v
                       <AvatarAtleta nome={a.name} foto={a.photo} tamanho={28} />
                       <span style={{ ...f('rgba(255,255,255,0.6)'), flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{a.name}</span>
                       <button onClick={() => inscrever.mutate({ competicaoId: comp.id, atletaId: a.id })}
-                        style={{ display: 'flex', alignItems: 'center', gap: '4px', padding: '5px 10px', background: 'rgba(34,197,94,0.1)', border: '1px solid rgba(34,197,94,0.3)', borderRadius: '4px', color: '#22C55E', ...f('#22C55E', 11), cursor: 'pointer' }}>
+                        style={{ display: 'flex', alignItems: 'center', gap: '4px', padding: '5px 10px', background: 'rgba(232,232,232,0.1)', border: '1px solid rgba(232,232,232,0.3)', borderRadius: '4px', color: '#E8E8E8', ...f('#E8E8E8', 11), cursor: 'pointer' }}>
                         <UserPlus size={13} /> Convocar
                       </button>
                     </div>
@@ -101,7 +101,7 @@ function EnrollModal({ comp, onClose }: { comp: CompetitionRow; onClose: () => v
         </div>
 
         <div style={{ padding: '0 20px 20px', display: 'flex', justifyContent: 'flex-end' }}>
-          <button onClick={onClose} className="nadgol-btn-primary" style={{ padding: '10px 20px', borderRadius: '6px', fontSize: '13px', border: 'none', cursor: 'pointer' }}>Fechar</button>
+          <button onClick={onClose} className="nadgol-btn-primary" style={{ padding: '10px 20px', borderRadius: '14px', fontSize: '13px', border: 'none', cursor: 'pointer' }}>Fechar</button>
         </div>
       </div>
     </div>
@@ -132,14 +132,14 @@ export default function Competitions() {
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '24px', flexWrap: 'wrap', gap: '12px' }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
-            <div style={{ width: '3px', height: '20px', background: '#CC1A1A', borderRadius: '2px' }} />
-            <h2 style={{ fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 800, fontSize: '24px', color: '#fff', textTransform: 'uppercase', letterSpacing: '1px' }}>
+            <div style={{ width: '3px', height: '20px', background: '#C93434', borderRadius: '2px' }} />
+            <h2 style={{ fontFamily: 'system-ui, sans-serif', fontWeight: 800, fontSize: '24px', color: '#fff', textTransform: 'uppercase', letterSpacing: '1px' }}>
               Competições
             </h2>
           </div>
         </div>
         {podeCriar && (
-          <button onClick={() => setModal(true)} className="nadgol-btn-primary" style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 16px', borderRadius: '6px', fontSize: '13px' }}>
+          <button onClick={() => setModal(true)} className="nadgol-btn-primary" style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 16px', borderRadius: '14px', fontSize: '13px' }}>
             <Plus size={16} /> Nova Competição
           </button>
         )}
@@ -155,26 +155,26 @@ export default function Competitions() {
               className="nadgol-card"
               style={{
                 padding: '20px',
-                borderTop: comp.result?.includes('Campeão') ? '2px solid #FFD700' : '2px solid #CC1A1A',
+                borderTop: comp.result?.includes('Campeão') ? '2px solid #FFD700' : '2px solid #C93434',
                 opacity: 0,
                 animation: `fadeInUp 0.4s cubic-bezier(0.23, 1, 0.32, 1) ${i * 100}ms forwards`,
               }}
             >
               <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: '14px' }}>
                 <div style={{ flex: 1 }}>
-                  <h3 style={{ fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 700, fontSize: '18px', color: '#fff', textTransform: 'uppercase', marginBottom: '6px' }}>
+                  <h3 style={{ fontFamily: 'system-ui, sans-serif', fontWeight: 700, fontSize: '18px', color: '#fff', textTransform: 'uppercase', marginBottom: '6px' }}>
                     {comp.name}
                   </h3>
                   <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                       <Calendar size={13} color="rgba(255,255,255,0.35)" />
-                      <span style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '12px', color: 'rgba(255,255,255,0.4)' }}>
+                      <span style={{ fontFamily: 'system-ui, sans-serif', fontSize: '12px', color: 'rgba(255,255,255,0.4)' }}>
                         {new Date(`${String(comp.date).slice(0, 10)}T12:00:00`).toLocaleDateString('pt-BR')}
                       </span>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                       <Users size={13} color="rgba(255,255,255,0.35)" />
-                      <span style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '12px', color: 'rgba(255,255,255,0.4)' }}>
+                      <span style={{ fontFamily: 'system-ui, sans-serif', fontSize: '12px', color: 'rgba(255,255,255,0.4)' }}>
                         {comp.athletes.length} atletas
                       </span>
                     </div>
@@ -183,15 +183,15 @@ export default function Competitions() {
                 <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                   {comp.result ? (
                     <span style={{
-                      fontFamily: 'DM Sans, sans-serif', fontSize: '12px',
-                      color: comp.result.includes('Campeão') ? '#FFD700' : '#22C55E',
-                      background: comp.result.includes('Campeão') ? 'rgba(255,215,0,0.1)' : 'rgba(34,197,94,0.1)',
+                      fontFamily: 'system-ui, sans-serif', fontSize: '12px',
+                      color: comp.result.includes('Campeão') ? '#FFD700' : '#E8E8E8',
+                      background: comp.result.includes('Campeão') ? 'rgba(255,215,0,0.1)' : 'rgba(232,232,232,0.1)',
                       padding: '4px 10px', borderRadius: '4px', whiteSpace: 'nowrap',
                     }}>
                       {comp.result}
                     </span>
                   ) : (
-                    <span style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '12px', color: '#EAB308', background: 'rgba(234,179,8,0.1)', padding: '4px 10px', borderRadius: '4px' }}>
+                    <span style={{ fontFamily: 'system-ui, sans-serif', fontSize: '12px', color: '#9CA3AF', background: 'rgba(156,163,175,0.1)', padding: '4px 10px', borderRadius: '4px' }}>
                       Em breve
                     </span>
                   )}
@@ -203,7 +203,7 @@ export default function Competitions() {
                 {athletes.map(a => (
                   <div key={a.id} style={{ display: 'flex', alignItems: 'center', gap: '6px', background: '#1A1A1A', borderRadius: '4px', padding: '5px 10px' }}>
                     <AvatarAtleta nome={a.name} foto={a.photo} tamanho={22} />
-                    <span style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '12px', color: 'rgba(255,255,255,0.7)' }}>{a.name.split(' ')[0]}</span>
+                    <span style={{ fontFamily: 'system-ui, sans-serif', fontSize: '12px', color: 'rgba(255,255,255,0.7)' }}>{a.name.split(' ')[0]}</span>
                   </div>
                 ))}
               </div>
@@ -211,7 +211,7 @@ export default function Competitions() {
               {/* Ações do card */}
               {podeCriar && (
                 <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', borderTop: '1px solid #1E1E1E', paddingTop: '12px' }}>
-                  <button onClick={() => setEnrolling(comp)} style={{ display: 'flex', alignItems: 'center', gap: '5px', padding: '6px 12px', background: 'rgba(34,197,94,0.08)', border: '1px solid rgba(34,197,94,0.25)', borderRadius: '5px', ...f('#22C55E', 11), cursor: 'pointer' }}>
+                  <button onClick={() => setEnrolling(comp)} style={{ display: 'flex', alignItems: 'center', gap: '5px', padding: '6px 12px', background: 'rgba(232,232,232,0.08)', border: '1px solid rgba(232,232,232,0.25)', borderRadius: '5px', ...f('#E8E8E8', 11), cursor: 'pointer' }}>
                     <UserPlus size={13} /> Convocação
                   </button>
                   <button onClick={() => setEditing(comp)} style={{ display: 'flex', alignItems: 'center', gap: '5px', padding: '6px 12px', background: 'rgba(255,255,255,0.04)', border: '1px solid #2A2A2A', borderRadius: '5px', ...f('rgba(255,255,255,0.6)', 11), cursor: 'pointer' }}>
@@ -233,28 +233,28 @@ export default function Competitions() {
       {/* Top scorers */}
       {athleteStats.length > 0 && <div className="nadgol-card" style={{ padding: '20px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '16px' }}>
-          <Target size={16} color="#CC1A1A" />
-          <h3 style={{ fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 700, fontSize: '16px', color: '#fff', textTransform: 'uppercase', letterSpacing: '1px' }}>
+          <Target size={16} color="#C93434" />
+          <h3 style={{ fontFamily: 'system-ui, sans-serif', fontWeight: 700, fontSize: '16px', color: '#fff', textTransform: 'uppercase', letterSpacing: '1px' }}>
             Artilheiros
           </h3>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
           {athleteStats.map((a, i) => (
-            <div key={a.id} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '10px', background: '#1A1A1A', borderRadius: '6px' }}>
-              <span style={{ fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 800, fontSize: '18px', color: 'rgba(255,255,255,0.2)', width: '24px' }}>{i + 1}</span>
+            <div key={a.id} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '10px', background: '#1A1A1A', borderRadius: '14px' }}>
+              <span style={{ fontFamily: 'system-ui, sans-serif', fontWeight: 800, fontSize: '18px', color: 'rgba(255,255,255,0.2)', width: '24px' }}>{i + 1}</span>
               <AvatarAtleta nome={a.name} foto={a.photo} tamanho={34} />
               <div style={{ flex: 1 }}>
-                <p style={{ fontFamily: 'DM Sans, sans-serif', fontWeight: 600, fontSize: '13px', color: '#fff' }}>{a.name}</p>
-                <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '11px', color: 'rgba(255,255,255,0.35)' }}>{a.position}</p>
+                <p style={{ fontFamily: 'system-ui, sans-serif', fontWeight: 600, fontSize: '13px', color: '#fff' }}>{a.name}</p>
+                <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '11px', color: 'rgba(255,255,255,0.35)' }}>{a.position}</p>
               </div>
               <div style={{ display: 'flex', gap: '16px' }}>
                 <div style={{ textAlign: 'center' }}>
-                  <p style={{ fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 800, fontSize: '20px', color: '#CC1A1A', lineHeight: 1 }}>{a.goals}</p>
-                  <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '10px', color: 'rgba(255,255,255,0.35)' }}>Gols</p>
+                  <p style={{ fontFamily: 'system-ui, sans-serif', fontWeight: 800, fontSize: '20px', color: '#C93434', lineHeight: 1 }}>{a.goals}</p>
+                  <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '10px', color: 'rgba(255,255,255,0.35)' }}>Gols</p>
                 </div>
                 <div style={{ textAlign: 'center' }}>
-                  <p style={{ fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 800, fontSize: '20px', color: '#22C55E', lineHeight: 1 }}>{a.assists}</p>
-                  <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '10px', color: 'rgba(255,255,255,0.35)' }}>Assist.</p>
+                  <p style={{ fontFamily: 'system-ui, sans-serif', fontWeight: 800, fontSize: '20px', color: '#E8E8E8', lineHeight: 1 }}>{a.assists}</p>
+                  <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '10px', color: 'rgba(255,255,255,0.35)' }}>Assist.</p>
                 </div>
               </div>
             </div>

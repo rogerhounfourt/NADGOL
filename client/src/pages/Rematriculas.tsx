@@ -38,13 +38,13 @@ function Card({ r }: { r: Rematricula }) {
               <AlertDialogTrigger disabled={apagar.isPending} className={`${botao} text-[#ff8a80]`}>{apagar.isPending ? 'Apagando…' : 'Apagar'}</AlertDialogTrigger>
               <AlertDialogContent className="max-w-sm border-[#2A2A2A] bg-[#111] text-white">
                 <AlertDialogHeader className="items-center text-center sm:text-center">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#CC1A1A]/15 text-[#ff6b61]"><Trash2 size={22} aria-hidden /></span>
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#C93434]/15 text-[#ff6b61]"><Trash2 size={22} aria-hidden /></span>
                   <AlertDialogTitle>Apagar rematrícula?</AlertDialogTitle>
                   <AlertDialogDescription className="text-[#bbb]">A ficha e a foto de <strong className="text-white">{r.aluno_nome}</strong> serão apagadas. Não dá para desfazer.</AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter className="grid grid-cols-2 gap-2">
                   <AlertDialogCancel className="mt-0 border-[#2A2A2A] bg-transparent text-white hover:bg-[#1A1A1A] hover:text-white">Cancelar</AlertDialogCancel>
-                  <AlertDialogAction className="bg-[#CC1A1A] text-white hover:bg-[#a81515]" onClick={() => apagar.mutate(r)}>Apagar</AlertDialogAction>
+                  <AlertDialogAction className="bg-[#C93434] text-white hover:bg-[#a81515]" onClick={() => apagar.mutate(r)}>Apagar</AlertDialogAction>
                 </AlertDialogFooter>
               </AlertDialogContent>
             </AlertDialog>
@@ -69,12 +69,12 @@ export default function Rematriculas() {
 
   return (
     <div style={{ padding: '24px', maxWidth: '900px' }}>
-      <h2 className="text-2xl font-extrabold uppercase text-white" style={{ fontFamily: 'Barlow Condensed, sans-serif' }}>Rematrículas</h2>
+      <h2 className="text-2xl font-extrabold uppercase text-white" style={{ fontFamily: 'system-ui, sans-serif' }}>Rematrículas</h2>
       <p className="mb-4 text-xs text-[#888]">{todas.length} recebida(s){UNIDADES.map(u => ` · ${u} ${todas.filter(r => r.unidade === u).length}`).join('')}</p>
-      {demo && <p className="mb-4 text-xs text-[#EAB308]">Modo demonstração: conecte o banco para ver as rematrículas reais.</p>}
+      {demo && <p className="mb-4 text-xs text-[#9CA3AF]">Modo demonstração: conecte o banco para ver as rematrículas reais.</p>}
       <input aria-label="Buscar aluno, responsável ou WhatsApp" value={busca} onChange={e => setBusca(e.target.value)} placeholder="Buscar aluno, responsável ou WhatsApp" className="mb-3 w-full rounded-md border border-[#2A2A2A] bg-[#1A1A1A] px-3 py-2 text-sm text-white" />
       <div className="mb-4 flex flex-wrap gap-2">
-        {['Todas', ...UNIDADES].map(u => <button key={u} type="button" aria-pressed={unidade === u} onClick={() => setUnidade(u)} className={`${botao} ${unidade === u ? 'bg-[#CC1A1A]' : ''}`}>{u}</button>)}
+        {['Todas', ...UNIDADES].map(u => <button key={u} type="button" aria-pressed={unidade === u} onClick={() => setUnidade(u)} className={`${botao} ${unidade === u ? 'bg-[#C93434]' : ''}`}>{u}</button>)}
       </div>
       {query.isLoading ? <Loading /> : query.isError ? <ErrorState onRetry={() => query.refetch()} />
         : lista.length === 0 ? <Empty title={todas.length ? 'Nada encontrado com esse filtro' : 'Nenhuma rematrícula recebida'} />

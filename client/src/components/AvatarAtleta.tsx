@@ -15,8 +15,8 @@ export default function AvatarAtleta({ nome, foto, tamanho = 44, ativo = true, b
   }
   return (
     <div style={{
-      ...base, background: ativo ? 'linear-gradient(135deg, #CC1A1A, #991414)' : '#2A2A2A',
-      fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 800, fontSize: Math.round(tamanho * 0.45), color: '#fff',
+      ...base, background: ativo ? 'linear-gradient(135deg, #C93434, #8F0505)' : '#2A2A2A',
+      fontFamily: 'system-ui, sans-serif', fontWeight: 800, fontSize: Math.round(tamanho * 0.45), color: '#fff',
     }}>
       {nome.trim().charAt(0).toUpperCase()}
     </div>

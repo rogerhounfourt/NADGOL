@@ -118,7 +118,7 @@ export default function PublicEnrollment() {
     <div style={styles.wrapper}>
       <div style={{ ...styles.card, textAlign: 'center' as const }}>
         <div style={{ fontSize: '56px', marginBottom: '16px' }}>⚽</div>
-        <h1 style={{ ...styles.title, color: '#22C55E' }}>Pré-matrícula enviada!</h1>
+        <h1 style={{ ...styles.title, color: '#E8E8E8' }}>Pré-matrícula enviada!</h1>
         <p style={{ color: '#A0A0A0', fontSize: '15px', lineHeight: '1.6', marginTop: '12px' }}>
           Recebemos sua solicitação de pré-matrícula.<br/>
           A equipe da escolinha entrará em contato em breve para confirmar a vaga.
@@ -270,7 +270,7 @@ const styles: Record<string, React.CSSProperties> = {
   label: { display: 'block', fontSize: '13px', fontWeight: 500, color: '#999', marginBottom: '6px' },
   input: {
     width: '100%', padding: '10px 12px', background: '#1A1A1A', border: '1px solid #2A2A2A',
-    borderRadius: '8px', color: '#E0E0E0', fontSize: '14px', outline: 'none',
+    borderRadius: '18px', color: '#E0E0E0', fontSize: '14px', outline: 'none',
     transition: 'border-color 0.2s',
   },
   fieldset: { border: '1px solid #1E1E1E', borderRadius: '12px', padding: '16px', display: 'flex', flexDirection: 'column', gap: '14px' },
@@ -278,20 +278,20 @@ const styles: Record<string, React.CSSProperties> = {
   grid2: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' },
   grid3: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '14px' },
   btn: {
-    width: '100%', padding: '14px', background: '#22C55E', border: 'none', borderRadius: '10px',
+    width: '100%', padding: '14px', background: '#C93434', border: 'none', borderRadius: '10px',
     color: '#000', fontSize: '15px', fontWeight: 700, cursor: 'pointer', letterSpacing: '0.3px',
     transition: 'opacity 0.2s, transform 0.1s',
   },
   btnSecondary: {
     marginTop: '20px', padding: '12px 24px', background: 'transparent', border: '1px solid #333',
-    borderRadius: '8px', color: '#A0A0A0', fontSize: '14px', cursor: 'pointer',
+    borderRadius: '18px', color: '#A0A0A0', fontSize: '14px', cursor: 'pointer',
   },
   errorBox: {
     padding: '12px 16px', background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.3)',
-    borderRadius: '8px', color: '#EF4444', fontSize: '13px', marginBottom: '12px',
+    borderRadius: '18px', color: '#EF4444', fontSize: '13px', marginBottom: '12px',
   },
   spinner: {
-    width: '32px', height: '32px', border: '3px solid #222', borderTopColor: '#22C55E',
+    width: '32px', height: '32px', border: '3px solid #222', borderTopColor: '#E8E8E8',
     borderRadius: '50%', animation: 'spin 0.8s linear infinite',
   },
 };

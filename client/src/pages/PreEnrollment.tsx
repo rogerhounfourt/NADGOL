@@ -7,12 +7,12 @@ import { usePreMatriculas, useUpdatePreMatricula, type PreMatricula } from '@/li
 import { resumo, type Linha as LinhaPreMatricula } from '@/lib/prematricula';
 import { dataBr } from '@/lib/rematricula';
 
-const txt = (c = '#fff', s = 13): React.CSSProperties => ({ fontFamily: 'DM Sans, sans-serif', fontSize: `${s}px`, color: c });
-const btn: React.CSSProperties = { display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '8px 14px', borderRadius: '6px', fontSize: '12px', fontFamily: 'DM Sans, sans-serif', cursor: 'pointer', border: 'none' };
+const txt = (c = '#fff', s = 13): React.CSSProperties => ({ fontFamily: 'system-ui, sans-serif', fontSize: `${s}px`, color: c });
+const btn: React.CSSProperties = { display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '8px 14px', borderRadius: '14px', fontSize: '12px', fontFamily: 'system-ui, sans-serif', cursor: 'pointer', border: 'none' };
 
 const STATUS_COLORS: Record<string, { bg: string; border: string; text: string; label: string }> = {
-  pendente: { bg: 'rgba(234,179,8,0.08)', border: 'rgba(234,179,8,0.3)', text: '#EAB308', label: 'Pendente' },
-  aprovada: { bg: 'rgba(34,197,94,0.08)', border: 'rgba(34,197,94,0.3)', text: '#22C55E', label: 'Aprovada' },
+  pendente: { bg: 'rgba(156,163,175,0.08)', border: 'rgba(156,163,175,0.3)', text: '#9CA3AF', label: 'Pendente' },
+  aprovada: { bg: 'rgba(232,232,232,0.08)', border: 'rgba(232,232,232,0.3)', text: '#E8E8E8', label: 'Aprovada' },
   rejeitada: { bg: 'rgba(239,68,68,0.08)', border: 'rgba(239,68,68,0.3)', text: '#EF4444', label: 'Rejeitada' },
 };
 
@@ -53,7 +53,7 @@ function Card({ pm, onAprovar, onRejeitar }: { pm: PreMatricula; onAprovar: () =
         <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
           {pm.status === 'pendente' && (
             <>
-              <button onClick={onAprovar} style={{ ...btn, background: '#22C55E20', color: '#22C55E', border: '1px solid #22C55E40' }}><Check size={14} /> Aprovar</button>
+              <button onClick={onAprovar} style={{ ...btn, background: '#E8E8E820', color: '#E8E8E8', border: '1px solid #E8E8E840' }}><Check size={14} /> Aprovar</button>
               <button onClick={() => setShowReject(true)} style={{ ...btn, background: '#EF444420', color: '#EF4444', border: '1px solid #EF444440' }}><X size={14} /> Rejeitar</button>
             </>
           )}
@@ -112,7 +112,7 @@ function Card({ pm, onAprovar, onRejeitar }: { pm: PreMatricula; onAprovar: () =
 
       {showReject && (
         <div style={{ marginTop: '12px', paddingTop: '12px', borderTop: '1px solid #1E1E1E', display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-          <input type="text" value={motivo} onChange={e => setMotivo(e.target.value)} placeholder="Motivo da rejeição (opcional)" style={{ flex: 1, minWidth: '200px', padding: '8px 12px', background: '#1A1A1A', border: '1px solid #2A2A2A', borderRadius: '6px', color: '#E0E0E0', fontSize: '13px', fontFamily: 'DM Sans, sans-serif' }} />
+          <input type="text" value={motivo} onChange={e => setMotivo(e.target.value)} placeholder="Motivo da rejeição (opcional)" style={{ flex: 1, minWidth: '200px', padding: '8px 12px', background: '#1A1A1A', border: '1px solid #2A2A2A', borderRadius: '14px', color: '#E0E0E0', fontSize: '13px', fontFamily: 'system-ui, sans-serif' }} />
           <button onClick={() => { onRejeitar(motivo); setShowReject(false); setMotivo(''); }} style={{ ...btn, background: '#EF4444', color: '#fff' }}>Confirmar rejeição</button>
           <button onClick={() => { setShowReject(false); setMotivo(''); }} style={{ ...btn, background: 'transparent', color: '#888', border: '1px solid #2A2A2A' }}>Cancelar</button>
         </div>
@@ -141,12 +141,12 @@ export default function PreEnrollment() {
   return (
     <div style={{ padding: '24px', maxWidth: '900px' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '24px' }}>
-        <div style={{ width: '3px', height: '20px', background: '#CC1A1A', borderRadius: '2px' }} />
-        <h2 style={{ fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 800, fontSize: '24px', color: '#fff', textTransform: 'uppercase', letterSpacing: '1px' }}>Pré-Matrículas</h2>
+        <div style={{ width: '3px', height: '20px', background: '#C93434', borderRadius: '2px' }} />
+        <h2 style={{ fontFamily: 'system-ui, sans-serif', fontWeight: 800, fontSize: '24px', color: '#fff', textTransform: 'uppercase', letterSpacing: '1px' }}>Pré-Matrículas</h2>
         <span style={txt('rgba(255,255,255,0.4)', 12)}>· {currentUser?.escolaNome}</span>
       </div>
 
-      {demo && <p style={{ ...txt('#EAB308', 12), marginBottom: '16px' }}>Modo demonstração: conecte o banco para ver as pré-matrículas reais.</p>}
+      {demo && <p style={{ ...txt('#9CA3AF', 12), marginBottom: '16px' }}>Modo demonstração: conecte o banco para ver as pré-matrículas reais.</p>}
 
       <div style={{ display: 'flex', gap: '8px', marginBottom: '20px', flexWrap: 'wrap' }}>
         {([['pendente', `Pendentes (${counts.pendente})`], ['aprovada', `Aprovadas (${counts.aprovada})`], ['rejeitada', `Rejeitadas (${counts.rejeitada})`], ['todos', 'Todas']] as const).map(([k, label]) => (

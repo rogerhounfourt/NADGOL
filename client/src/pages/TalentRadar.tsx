@@ -59,7 +59,7 @@ const TalentRadar = () => {
           onClick={() => setSelectedTab("prospects")}
           style={{
             padding: "8px 16px",
-            background: selectedTab === "prospects" ? "#CC1A1A" : "transparent",
+            background: selectedTab === "prospects" ? "#C93434" : "transparent",
             color: "#FFFFFF",
             border: "none",
             borderRadius: "4px",
@@ -75,7 +75,7 @@ const TalentRadar = () => {
           onClick={() => setSelectedTab("categories")}
           style={{
             padding: "8px 16px",
-            background: selectedTab === "categories" ? "#CC1A1A" : "transparent",
+            background: selectedTab === "categories" ? "#C93434" : "transparent",
             color: "#FFFFFF",
             border: "none",
             borderRadius: "4px",
@@ -145,7 +145,7 @@ const TalentRadar = () => {
                   <span
                     style={{
                       display: "inline-block",
-                      background: "#CC1A1A",
+                      background: "#C93434",
                       color: "#FFFFFF",
                       padding: "4px 8px",
                       borderRadius: "4px",
@@ -160,7 +160,7 @@ const TalentRadar = () => {
                 {/* Stats */}
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px", marginBottom: "12px" }}>
                   <div style={{ background: "#0A0A0A", borderRadius: "6px", padding: "8px", textAlign: "center" }}>
-                    <div style={{ fontSize: "16px", fontWeight: "700", color: "#CC1A1A" }}>
+                    <div style={{ fontSize: "16px", fontWeight: "700", color: "#C93434" }}>
                       {prospect.overall}
                     </div>
                     <div style={{ fontSize: "10px", color: "#999999" }}>Overall</div>
@@ -219,8 +219,8 @@ const TalentRadar = () => {
                   transition: "all 200ms",
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = "#CC1A1A";
-                  e.currentTarget.style.boxShadow = "0 0 20px rgba(204, 26, 26, 0.2)";
+                  e.currentTarget.style.borderColor = "#C93434";
+                  e.currentTarget.style.boxShadow = "0 0 20px rgba(201, 52, 52, 0.2)";
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.borderColor = "#333333";
@@ -228,7 +228,7 @@ const TalentRadar = () => {
                 }}
               >
                 <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "12px" }}>
-                  <div style={{ color: "#CC1A1A", fontSize: "20px" }}>
+                  <div style={{ color: "#C93434", fontSize: "20px" }}>
                     {category.icon}
                   </div>
                   <h3 style={{ fontSize: "14px", fontWeight: "600", color: "#FFFFFF", margin: 0 }}>
@@ -239,7 +239,7 @@ const TalentRadar = () => {
                   <p style={{ fontSize: "12px", color: "#999999", margin: 0 }}>
                     Atletas identificados
                   </p>
-                  <div style={{ fontSize: "24px", fontWeight: "700", color: "#CC1A1A" }}>
+                  <div style={{ fontSize: "24px", fontWeight: "700", color: "#C93434" }}>
                     {category.count}
                   </div>
                 </div>

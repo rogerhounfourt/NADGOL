@@ -16,9 +16,9 @@ const CSS = `
   100% { transform: translate(0, -74vh) scale(.28); opacity: 0; }
 }
 @keyframes nb-hit {
-  0%   { transform: scale(1); filter: drop-shadow(0 0 32px rgba(204,26,26,.5)) drop-shadow(0 8px 24px rgba(0,0,0,.9)); }
-  40%  { transform: scale(1.16); filter: drop-shadow(0 0 60px rgba(255,255,255,.9)) drop-shadow(0 0 40px rgba(204,26,26,1)); }
-  100% { transform: scale(1); filter: drop-shadow(0 0 32px rgba(204,26,26,.5)) drop-shadow(0 8px 24px rgba(0,0,0,.9)); }
+  0%   { transform: scale(1); filter: drop-shadow(0 0 32px rgba(201,52,52,.5)) drop-shadow(0 8px 24px rgba(0,0,0,.9)); }
+  40%  { transform: scale(1.16); filter: drop-shadow(0 0 60px rgba(255,255,255,.9)) drop-shadow(0 0 40px rgba(201,52,52,1)); }
+  100% { transform: scale(1); filter: drop-shadow(0 0 32px rgba(201,52,52,.5)) drop-shadow(0 8px 24px rgba(0,0,0,.9)); }
 }
 @keyframes nb-gol {
   0%   { opacity: 0; transform: translateX(-50%) scale(.4); }
@@ -85,8 +85,8 @@ export default function LoginFutebol({ chute }: { chute: number }) {
             <BolaFutebol tamanho={52} giroClasse="nb-anim" />
           </div>
           <div className="nb-anim" style={{
-            position: 'absolute', top: '9vh', left: '50%', fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 900,
-            fontSize: 'clamp(40px, 9vw, 72px)', letterSpacing: 4, color: '#fff', textShadow: '0 0 24px rgba(204,26,26,.95), 0 4px 12px rgba(0,0,0,.8)',
+            position: 'absolute', top: '9vh', left: '50%', fontFamily: 'system-ui, sans-serif', fontWeight: 900,
+            fontSize: 'clamp(40px, 9vw, 72px)', letterSpacing: 4, color: '#fff', textShadow: '0 0 24px rgba(201,52,52,.95), 0 4px 12px rgba(0,0,0,.8)',
             opacity: 0, animation: 'nb-gol .9s ease-out .55s forwards',
           }}>GOL!</div>
         </div>

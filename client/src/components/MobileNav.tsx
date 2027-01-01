@@ -77,7 +77,7 @@ export default function MobileNav() {
             top: '-14px',
             left: `calc(${idxAtivo * larg + larg / 2}% - 25px)`,
             width: '50px', height: '50px', borderRadius: '50%',
-            boxShadow: '0 10px 22px rgba(0,0,0,0.6), 0 0 0 3px #080808, 0 0 18px rgba(204,26,26,0.45)',
+            boxShadow: '0 10px 22px rgba(0,0,0,0.6), 0 0 0 3px #080808, 0 0 18px rgba(201,52,52,0.45)',
             transition: `left 520ms ${MOLA}`,
             pointerEvents: 'none',
           }}
@@ -115,7 +115,7 @@ export default function MobileNav() {
               {id === 'notifications' && naoLidas > 0 && (
                 <span style={{
                   position: 'absolute', top: '-3px', right: '-6px', minWidth: '16px', height: '16px', padding: '0 4px',
-                  borderRadius: '8px', background: '#CC1A1A', color: '#fff', fontSize: '10px', fontWeight: 700,
+                  borderRadius: '18px', background: '#C93434', color: '#fff', fontSize: '10px', fontWeight: 700,
                   display: 'flex', alignItems: 'center', justifyContent: 'center', border: '2px solid #101010', boxSizing: 'content-box',
                 }}>
                   {naoLidas > 9 ? '9+' : naoLidas}
@@ -123,7 +123,7 @@ export default function MobileNav() {
               )}
             </span>
             <span style={{
-              fontFamily: 'DM Sans, sans-serif', fontSize: '10px', fontWeight: ativo ? 700 : 500, letterSpacing: '0.3px',
+              fontFamily: 'system-ui, sans-serif', fontSize: '10px', fontWeight: ativo ? 700 : 500, letterSpacing: '0.3px',
               position: 'absolute', bottom: '8px',
               opacity: ativo ? 1 : 0.0,
               transform: ativo ? 'translateY(0)' : 'translateY(4px)',

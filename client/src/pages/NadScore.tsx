@@ -143,7 +143,7 @@ const NadScore = () => {
                   <Tooltip contentStyle={{ backgroundColor: "#1f2937", border: "1px solid #444", borderRadius: "8px" }} labelStyle={{ color: "#fff" }} />
                   <Legend />
                   <Bar dataKey="gols" name="Gols" fill="#ef4444" />
-                  <Bar dataKey="assistencias" name="Assistências" fill="#eab308" />
+                  <Bar dataKey="assistencias" name="Assistências" fill="#9CA3AF" />
                 </BarChart>
               </ResponsiveContainer>
             </div>

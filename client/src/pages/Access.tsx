@@ -9,16 +9,16 @@ import {
   linkConvite, PAPEL_NOME, type Papel,
 } from '@/lib/queries';
 
-const btn: React.CSSProperties = { display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '8px 14px', borderRadius: '6px', fontSize: '12px', fontFamily: 'DM Sans, sans-serif', cursor: 'pointer', border: 'none' };
+const btn: React.CSSProperties = { display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '8px 14px', borderRadius: '14px', fontSize: '12px', fontFamily: 'system-ui, sans-serif', cursor: 'pointer', border: 'none' };
 const ghost: React.CSSProperties = { ...btn, background: 'transparent', border: '1px solid #2A2A2A', color: 'rgba(255,255,255,0.7)' };
-const txt = (c = '#fff', s = 13): React.CSSProperties => ({ fontFamily: 'DM Sans, sans-serif', fontSize: `${s}px`, color: c });
+const txt = (c = '#fff', s = 13): React.CSSProperties => ({ fontFamily: 'system-ui, sans-serif', fontSize: `${s}px`, color: c });
 
 function Card({ title, icon: Icon, action, children }: { title: string; icon: any; action?: React.ReactNode; children: React.ReactNode }) {
   return (
     <div className="nadgol-card" style={{ padding: '20px', marginBottom: '16px' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px', gap: '12px', flexWrap: 'wrap' }}>
-        <h3 style={{ fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 700, fontSize: '16px', color: '#fff', textTransform: 'uppercase', letterSpacing: '1px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <Icon size={16} color="#CC1A1A" /> {title}
+        <h3 style={{ fontFamily: 'system-ui, sans-serif', fontWeight: 700, fontSize: '16px', color: '#fff', textTransform: 'uppercase', letterSpacing: '1px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <Icon size={16} color="#C93434" /> {title}
         </h3>
         {action}
       </div>
@@ -60,12 +60,12 @@ export default function Access() {
   return (
     <div style={{ padding: '24px', maxWidth: '860px' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '24px' }}>
-        <div style={{ width: '3px', height: '20px', background: '#CC1A1A', borderRadius: '2px' }} />
-        <h2 style={{ fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 800, fontSize: '24px', color: '#fff', textTransform: 'uppercase', letterSpacing: '1px' }}>Acessos</h2>
+        <div style={{ width: '3px', height: '20px', background: '#C93434', borderRadius: '2px' }} />
+        <h2 style={{ fontFamily: 'system-ui, sans-serif', fontWeight: 800, fontSize: '24px', color: '#fff', textTransform: 'uppercase', letterSpacing: '1px' }}>Acessos</h2>
         <span style={txt('rgba(255,255,255,0.4)', 12)}>· {currentUser?.escolaNome}</span>
       </div>
 
-      {demo && <p style={{ ...txt('#EAB308', 12), marginBottom: '16px' }}>Modo demonstração: conecte o banco para criar escolinhas e convites de verdade.</p>}
+      {demo && <p style={{ ...txt('#9CA3AF', 12), marginBottom: '16px' }}>Modo demonstração: conecte o banco para criar escolinhas e convites de verdade.</p>}
 
       {superAdmin && (
         <Card title="Escolinhas" icon={Building2} action={<button className="nadgol-btn-primary" style={btn} onClick={() => setModal('escola')}><Plus size={14} /> Nova escolinha</button>}>
@@ -78,9 +78,9 @@ export default function Access() {
                     <p style={txt('rgba(255,255,255,0.4)', 11)}>{e.slug} · plano {e.plano}</p>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    {badge(e.status, e.status === 'ativa' ? '#22C55E' : '#EF4444')}
+                    {badge(e.status, e.status === 'ativa' ? '#E8E8E8' : '#EF4444')}
                     {e.id === currentUser?.escolaId
-                      ? badge('atual', '#3B82F6')
+                      ? badge('atual', '#C93434')
                       : escolas.some(x => x.id === e.id) && <button style={ghost} onClick={() => trocarEscola(e.id)}>Abrir</button>}
                   </div>
                 </Row>
@@ -103,7 +103,7 @@ export default function Access() {
                     <p style={txt('rgba(255,255,255,0.4)', 11)}>{PAPEL_NOME[c.papel]} · expira em {new Date(c.expiraEm).toLocaleDateString('pt-BR')}</p>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    {c.usadoEm ? badge('usado', '#22C55E') : expirado ? badge('expirado', '#EF4444') : badge('pendente', '#EAB308')}
+                    {c.usadoEm ? badge('usado', '#E8E8E8') : expirado ? badge('expirado', '#EF4444') : badge('pendente', '#9CA3AF')}
                     {!c.usadoEm && !expirado && <button style={ghost} onClick={() => copiar(linkConvite(c.token))}><Copy size={13} /> Copiar link</button>}
                     {!c.usadoEm && <button style={ghost} aria-label="Cancelar convite" onClick={() => revoke.mutate(c.id)}><Trash2 size={13} /></button>}
                   </div>
@@ -122,7 +122,7 @@ export default function Access() {
                   <p style={txt('rgba(255,255,255,0.4)', 11)}>{m.email}</p>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  {badge(PAPEL_NOME[m.papel], '#3B82F6')}
+                  {badge(PAPEL_NOME[m.papel], '#C93434')}
                   {m.usuarioId !== currentUser?.id && (
                     <button style={ghost} onClick={() => setActive.mutate({ id: m.id, ativo: !m.ativo })}>{m.ativo ? 'Desativar' : 'Reativar'}</button>
                   )}
@@ -164,10 +164,10 @@ export default function Access() {
       {modal === 'convite' && novoLink && (
         <div style={{ position: 'fixed', inset: 0, zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px' }} onClick={() => { setModal(null); setNovoLink(null); }}>
           <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.8)' }} />
-          <div onClick={e => e.stopPropagation()} style={{ position: 'relative', background: '#111', border: '1px solid #2A2A2A', borderRadius: '8px', padding: '24px', width: '100%', maxWidth: '520px' }}>
-            <h2 style={{ fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 800, fontSize: '22px', color: '#fff', textTransform: 'uppercase', marginBottom: '12px' }}>Convite criado</h2>
+          <div onClick={e => e.stopPropagation()} style={{ position: 'relative', background: '#111', border: '1px solid #2A2A2A', borderRadius: '18px', padding: '24px', width: '100%', maxWidth: '520px' }}>
+            <h2 style={{ fontFamily: 'system-ui, sans-serif', fontWeight: 800, fontSize: '22px', color: '#fff', textTransform: 'uppercase', marginBottom: '12px' }}>Convite criado</h2>
             <p style={{ ...txt('rgba(255,255,255,0.5)', 12), marginBottom: '10px' }}>Envie este link para a pessoa. Vale por 7 dias e uma única vez.</p>
-            <input readOnly value={novoLink} onFocus={e => e.currentTarget.select()} style={{ width: '100%', padding: '10px 12px', background: '#1A1A1A', border: '1px solid #2A2A2A', borderRadius: '6px', ...txt('#fff', 12) }} />
+            <input readOnly value={novoLink} onFocus={e => e.currentTarget.select()} style={{ width: '100%', padding: '10px 12px', background: '#1A1A1A', border: '1px solid #2A2A2A', borderRadius: '14px', ...txt('#fff', 12) }} />
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '16px' }}>
               <button style={ghost} onClick={() => { setModal(null); setNovoLink(null); }}>Fechar</button>
               <button className="nadgol-btn-primary" style={btn} onClick={() => copiar(novoLink)}><Copy size={14} /> Copiar link</button>

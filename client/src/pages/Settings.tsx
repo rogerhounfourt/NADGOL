@@ -2,7 +2,7 @@ import { useApp } from '@/contexts/AppContext';
 import ExcluirConta from '@/components/ExcluirConta';
 
 const PAPEL = { admin: 'Administrador', coach: 'Treinador', parent: 'Responsável', athlete: 'Atleta' } as const;
-const titulo = { fontFamily: 'Barlow Condensed, sans-serif' };
+const titulo = { fontFamily: 'system-ui, sans-serif' };
 
 export default function Settings() {
   const { currentUser, signOut } = useApp();
@@ -14,7 +14,7 @@ export default function Settings() {
   ];
 
   return (
-    <div className="p-6" style={{ maxWidth: 720, fontFamily: 'DM Sans, sans-serif' }}>
+    <div className="p-6" style={{ maxWidth: 720, fontFamily: 'system-ui, sans-serif' }}>
       <h2 className="mb-6 text-2xl font-extrabold uppercase text-white" style={titulo}>Configurações</h2>
 
       <div className="nadgol-card mb-4 p-5">

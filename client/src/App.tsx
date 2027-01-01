@@ -107,7 +107,7 @@ function AppContent() {
       }}>
         <TopHeader />
         {dadosDeExemplo && (
-          <div role="note" style={{ padding: '8px 24px', background: 'rgba(234,179,8,0.08)', borderBottom: '1px solid rgba(234,179,8,0.25)', fontFamily: 'DM Sans, sans-serif', fontSize: '12px', color: '#EAB308', letterSpacing: '0.5px' }}>
+          <div role="note" style={{ padding: '8px 24px', background: 'rgba(156,163,175,0.08)', borderBottom: '1px solid rgba(156,163,175,0.25)', fontFamily: 'system-ui, sans-serif', fontSize: '12px', color: '#9CA3AF', letterSpacing: '0.5px' }}>
             Esta tela ainda mostra dados de exemplo. A ligação com os dados reais da escolinha está em construção.
           </div>
         )}

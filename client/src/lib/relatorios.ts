@@ -11,14 +11,14 @@ const CSS = `
   @page { size: A4; margin: 14mm 12mm; }
   * { box-sizing: border-box; }
   body { font-family: 'Helvetica Neue', Arial, sans-serif; color: #111; font-size: 12px; margin: 0; }
-  header { display: flex; align-items: center; gap: 14px; border-bottom: 3px solid #CC1A1A; padding-bottom: 10px; margin-bottom: 16px; }
+  header { display: flex; align-items: center; gap: 14px; border-bottom: 3px solid #C93434; padding-bottom: 10px; margin-bottom: 16px; }
   header img { width: 42px; }
   header h1 { font-size: 20px; margin: 0; letter-spacing: 1px; }
   header p { margin: 2px 0 0; color: #666; font-size: 11px; }
-  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; color: #CC1A1A; margin: 18px 0 8px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; color: #C93434; margin: 18px 0 8px; }
   .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
   .kpi { border: 1px solid #ddd; border-radius: 8px; padding: 10px; text-align: center; }
-  .kpi b { display: block; font-size: 20px; color: #CC1A1A; }
+  .kpi b { display: block; font-size: 20px; color: #C93434; }
   .kpi span { font-size: 10px; color: #666; text-transform: uppercase; letter-spacing: 1px; }
   table { width: 100%; border-collapse: collapse; }
   th { background: #111; color: #fff; text-align: left; padding: 6px 8px; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; }

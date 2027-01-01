@@ -98,21 +98,21 @@ export default function MindGame() {
   const moedas = demo ? coins : xpQ.data?.coins ?? 0;
 
   if (!demo && currentUser?.role !== 'athlete') {
-    return <div style={{ padding: '24px', fontFamily: 'DM Sans, sans-serif', color: 'rgba(255,255,255,0.6)', fontSize: '14px' }}>O Mind Game é jogado pelos atletas. Entre com a conta de um atleta para participar.</div>;
+    return <div style={{ padding: '24px', fontFamily: 'system-ui, sans-serif', color: 'rgba(255,255,255,0.6)', fontSize: '14px' }}>O Mind Game é jogado pelos atletas. Entre com a conta de um atleta para participar.</div>;
   }
   if (!demo && (jogo.isLoading || xpQ.isLoading)) return <Loading />;
   if (!demo && !challenge) {
-    return <div style={{ padding: '24px', fontFamily: 'DM Sans, sans-serif', color: 'rgba(255,255,255,0.7)', fontSize: '14px' }}>🎉 Você respondeu todos os desafios disponíveis. Volte em breve para novos desafios!</div>;
+    return <div style={{ padding: '24px', fontFamily: 'system-ui, sans-serif', color: 'rgba(255,255,255,0.7)', fontSize: '14px' }}>🎉 Você respondeu todos os desafios disponíveis. Volte em breve para novos desafios!</div>;
   }
 
   return (
     <div style={{ padding: '24px', background: '#0a0a0a', minHeight: '100vh' }}>
       {/* Header */}
       <div style={{ marginBottom: '32px' }}>
-        <h1 style={{ fontFamily: 'Barlow Condensed, sans-serif', fontSize: '32px', fontWeight: 800, color: '#fff', letterSpacing: '2px', margin: 0, marginBottom: '8px' }}>
+        <h1 style={{ fontFamily: 'system-ui, sans-serif', fontSize: '32px', fontWeight: 800, color: '#fff', letterSpacing: '2px', margin: 0, marginBottom: '8px' }}>
           NADGOL MIND GAME
         </h1>
-        <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '13px', color: 'rgba(255,255,255,0.5)', margin: 0 }}>
+        <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '13px', color: 'rgba(255,255,255,0.5)', margin: 0 }}>
           Desenvolva sua inteligência tática através de desafios reais
         </p>
       </div>
@@ -120,16 +120,16 @@ export default function MindGame() {
       {/* Stats Bar */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px', marginBottom: '32px' }}>
         <div style={{
-          background: 'linear-gradient(135deg, rgba(204,26,26,0.1), rgba(204,26,26,0.05))',
-          border: '1px solid rgba(204,26,26,0.2)',
+          background: 'linear-gradient(135deg, rgba(201,52,52,0.1), rgba(201,52,52,0.05))',
+          border: '1px solid rgba(201,52,52,0.2)',
           borderRadius: '12px',
           padding: '16px',
           textAlign: 'center',
         }}>
-          <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '11px', color: 'rgba(255,255,255,0.5)', margin: '0 0 8px 0', textTransform: 'uppercase' }}>
+          <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '11px', color: 'rgba(255,255,255,0.5)', margin: '0 0 8px 0', textTransform: 'uppercase' }}>
             Pontuação
           </p>
-          <p style={{ fontFamily: 'Barlow Condensed, sans-serif', fontSize: '24px', fontWeight: 800, color: '#CC1A1A', margin: 0 }}>
+          <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '24px', fontWeight: 800, color: '#C93434', margin: 0 }}>
             {placar}
           </p>
         </div>
@@ -140,10 +140,10 @@ export default function MindGame() {
           padding: '16px',
           textAlign: 'center',
         }}>
-          <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '11px', color: 'rgba(255,255,255,0.5)', margin: '0 0 8px 0', textTransform: 'uppercase' }}>
+          <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '11px', color: 'rgba(255,255,255,0.5)', margin: '0 0 8px 0', textTransform: 'uppercase' }}>
             Nadgol Coins
           </p>
-          <p style={{ fontFamily: 'Barlow Condensed, sans-serif', fontSize: '24px', fontWeight: 800, color: '#FFD700', margin: 0 }}>
+          <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '24px', fontWeight: 800, color: '#FFD700', margin: 0 }}>
             {moedas}
           </p>
         </div>
@@ -154,10 +154,10 @@ export default function MindGame() {
           padding: '16px',
           textAlign: 'center',
         }}>
-          <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '11px', color: 'rgba(255,255,255,0.5)', margin: '0 0 8px 0', textTransform: 'uppercase' }}>
+          <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '11px', color: 'rgba(255,255,255,0.5)', margin: '0 0 8px 0', textTransform: 'uppercase' }}>
             Nível Mental
           </p>
-          <p style={{ fontFamily: 'Barlow Condensed, sans-serif', fontSize: '24px', fontWeight: 800, color: '#00D4FF', margin: 0 }}>
+          <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '24px', fontWeight: 800, color: '#00D4FF', margin: 0 }}>
             {Math.floor(placar / 300) + 1}
           </p>
         </div>
@@ -165,8 +165,8 @@ export default function MindGame() {
 
       {/* Challenge Card */}
       <div style={{
-        background: 'linear-gradient(135deg, rgba(204,26,26,0.15), rgba(204,26,26,0.08))',
-        border: '2px solid rgba(204,26,26,0.3)',
+        background: 'linear-gradient(135deg, rgba(201,52,52,0.15), rgba(201,52,52,0.08))',
+        border: '2px solid rgba(201,52,52,0.3)',
         borderRadius: '16px',
         padding: '32px',
         backdropFilter: 'blur(10px)',
@@ -175,22 +175,22 @@ export default function MindGame() {
         {/* Progress */}
         <div style={{ marginBottom: '24px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-            <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '11px', color: 'rgba(255,255,255,0.5)', margin: 0 }}>
+            <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '11px', color: 'rgba(255,255,255,0.5)', margin: 0 }}>
               DESAFIO {currentChallenge + 1} DE {challenges.length}
             </p>
-            <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '11px', color: '#CC1A1A', margin: 0, fontWeight: 600 }}>
+            <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '11px', color: '#C93434', margin: 0, fontWeight: 600 }}>
               {Math.round(((currentChallenge + 1) / challenges.length) * 100)}%
             </p>
           </div>
           <div style={{
             height: '4px',
-            background: 'rgba(204,26,26,0.1)',
+            background: 'rgba(201,52,52,0.1)',
             borderRadius: '2px',
             overflow: 'hidden',
           }}>
             <div style={{
               height: '100%',
-              background: 'linear-gradient(90deg, #CC1A1A, #991414)',
+              background: 'linear-gradient(90deg, #C93434, #8F0505)',
               width: `${((currentChallenge + 1) / challenges.length) * 100}%`,
               transition: 'width 300ms ease-out',
             }} />
@@ -203,7 +203,7 @@ export default function MindGame() {
             {challenge.image}
           </p>
           <h2 style={{
-            fontFamily: 'DM Sans, sans-serif',
+            fontFamily: 'system-ui, sans-serif',
             fontSize: '18px',
             fontWeight: 600,
             color: '#fff',
@@ -221,15 +221,15 @@ export default function MindGame() {
             const isCorrect = option.correct;
             const showResult = answered && isSelected;
 
-            let bgColor = 'rgba(204,26,26,0.1)';
-            let borderColor = 'rgba(204,26,26,0.2)';
+            let bgColor = 'rgba(201,52,52,0.1)';
+            let borderColor = 'rgba(201,52,52,0.2)';
             let textColor = '#fff';
 
             if (answered) {
               if (isCorrect) {
-                bgColor = 'rgba(34,197,94,0.2)';
-                borderColor = 'rgba(34,197,94,0.4)';
-                textColor = '#22C55E';
+                bgColor = 'rgba(232,232,232,0.2)';
+                borderColor = 'rgba(232,232,232,0.4)';
+                textColor = '#E8E8E8';
               } else if (isSelected && !isCorrect) {
                 bgColor = 'rgba(239,68,68,0.2)';
                 borderColor = 'rgba(239,68,68,0.4)';
@@ -248,7 +248,7 @@ export default function MindGame() {
                   border: `2px solid ${borderColor}`,
                   borderRadius: '12px',
                   color: textColor,
-                  fontFamily: 'DM Sans, sans-serif',
+                  fontFamily: 'system-ui, sans-serif',
                   fontSize: '14px',
                   fontWeight: 600,
                   cursor: answered ? 'default' : 'pointer',
@@ -260,14 +260,14 @@ export default function MindGame() {
                 }}
                 onMouseEnter={(e) => {
                   if (!answered) {
-                    e.currentTarget.style.background = 'rgba(204,26,26,0.15)';
-                    e.currentTarget.style.borderColor = 'rgba(204,26,26,0.4)';
+                    e.currentTarget.style.background = 'rgba(201,52,52,0.15)';
+                    e.currentTarget.style.borderColor = 'rgba(201,52,52,0.4)';
                   }
                 }}
                 onMouseLeave={(e) => {
                   if (!answered) {
-                    e.currentTarget.style.background = 'rgba(204,26,26,0.1)';
-                    e.currentTarget.style.borderColor = 'rgba(204,26,26,0.2)';
+                    e.currentTarget.style.background = 'rgba(201,52,52,0.1)';
+                    e.currentTarget.style.borderColor = 'rgba(201,52,52,0.2)';
                   }
                 }}
               >
@@ -305,7 +305,7 @@ export default function MindGame() {
             marginBottom: '24px',
           }}>
             <p style={{
-              fontFamily: 'DM Sans, sans-serif',
+              fontFamily: 'system-ui, sans-serif',
               fontSize: '12px',
               color: '#00D4FF',
               margin: 0,
@@ -324,11 +324,11 @@ export default function MindGame() {
             style={{
               width: '100%',
               padding: '12px 20px',
-              background: currentChallenge === challenges.length - 1 ? 'rgba(204,26,26,0.1)' : 'linear-gradient(135deg, #CC1A1A, #991414)',
+              background: currentChallenge === challenges.length - 1 ? 'rgba(201,52,52,0.1)' : 'linear-gradient(135deg, #C93434, #8F0505)',
               border: 'none',
               borderRadius: '12px',
               color: '#fff',
-              fontFamily: 'DM Sans, sans-serif',
+              fontFamily: 'system-ui, sans-serif',
               fontSize: '14px',
               fontWeight: 600,
               cursor: currentChallenge === challenges.length - 1 ? 'default' : 'pointer',
@@ -337,7 +337,7 @@ export default function MindGame() {
             onMouseEnter={(e) => {
               if (currentChallenge !== challenges.length - 1) {
                 e.currentTarget.style.transform = 'translateY(-2px)';
-                e.currentTarget.style.boxShadow = '0 8px 24px rgba(204,26,26,0.3)';
+                e.currentTarget.style.boxShadow = '0 8px 24px rgba(201,52,52,0.3)';
               }
             }}
             onMouseLeave={(e) => {
@@ -352,12 +352,12 @@ export default function MindGame() {
 
       {/* Leaderboard */}
       <div style={{
-        background: 'linear-gradient(135deg, rgba(204,26,26,0.1), rgba(204,26,26,0.05))',
-        border: '1px solid rgba(204,26,26,0.2)',
+        background: 'linear-gradient(135deg, rgba(201,52,52,0.1), rgba(201,52,52,0.05))',
+        border: '1px solid rgba(201,52,52,0.2)',
         borderRadius: '12px',
         padding: '24px',
       }}>
-        <h3 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '14px', fontWeight: 600, color: '#fff', margin: '0 0 16px 0' }}>
+        <h3 style={{ fontFamily: 'system-ui, sans-serif', fontSize: '14px', fontWeight: 600, color: '#fff', margin: '0 0 16px 0' }}>
           🏆 RANKING MENTAL
         </h3>
         <div style={{ display: 'grid', gap: '12px' }}>
@@ -371,17 +371,17 @@ export default function MindGame() {
               alignItems: 'center',
               gap: '12px',
               padding: '12px',
-              background: player.rank === 1 ? 'rgba(255,215,0,0.1)' : 'rgba(204,26,26,0.05)',
-              borderRadius: '8px',
-              border: player.rank === 1 ? '1px solid rgba(255,215,0,0.2)' : '1px solid rgba(204,26,26,0.1)',
+              background: player.rank === 1 ? 'rgba(255,215,0,0.1)' : 'rgba(201,52,52,0.05)',
+              borderRadius: '18px',
+              border: player.rank === 1 ? '1px solid rgba(255,215,0,0.2)' : '1px solid rgba(201,52,52,0.1)',
             }}>
               <span style={{ fontSize: '20px' }}>{player.medal}</span>
               <div style={{ flex: 1 }}>
-                <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '12px', fontWeight: 600, color: '#fff', margin: 0 }}>
+                <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '12px', fontWeight: 600, color: '#fff', margin: 0 }}>
                   {player.name}
                 </p>
               </div>
-              <p style={{ fontFamily: 'Barlow Condensed, sans-serif', fontSize: '14px', fontWeight: 800, color: '#CC1A1A', margin: 0 }}>
+              <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '14px', fontWeight: 800, color: '#C93434', margin: 0 }}>
                 {player.score} pts
               </p>
             </div>

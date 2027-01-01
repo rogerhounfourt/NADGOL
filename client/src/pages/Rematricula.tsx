@@ -7,10 +7,10 @@ import {
 } from '@/lib/rematricula';
 
 const TOTAL = 6;
-const campo = 'w-full rounded-xl border border-[#2A2A2A] bg-[#111] px-4 py-3.5 text-base text-white placeholder:text-[#5c5c5c] outline-none focus:border-[#E02020]';
-const titulo = { fontFamily: 'Barlow Condensed, sans-serif' };
-const marcado = (on: boolean) => (on ? 'border-[#E02020] bg-[#2a0505]' : 'border-[#2A2A2A] bg-[#111]');
-const botao = 'w-full rounded-xl bg-[#CC1A1A] py-4 text-2xl font-bold uppercase tracking-wider text-white disabled:opacity-40';
+const campo = 'w-full rounded-xl border border-[#2A2A2A] bg-[#111] px-4 py-3.5 text-base text-white placeholder:text-[#5c5c5c] outline-none focus:border-[#DD4444]';
+const titulo = { fontFamily: 'system-ui, sans-serif' };
+const marcado = (on: boolean) => (on ? 'border-[#DD4444] bg-[#2a0505]' : 'border-[#2A2A2A] bg-[#111]');
+const botao = 'w-full rounded-xl bg-[#C93434] py-4 text-2xl font-bold uppercase tracking-wider text-white disabled:opacity-40';
 
 function Campo({ rotulo, dica, erro, grupo, children }: { rotulo: string; dica?: string; erro?: string; grupo?: boolean; children: ReactNode }) {
   // grupo de botões não pode ficar dentro de <label>: o toque no título acionaria o primeiro
@@ -100,7 +100,7 @@ export default function Rematricula() {
   const anos = idade(f.alunoNascimento);
 
   return (
-    <div className="min-h-screen bg-[#080808] text-white" style={{ fontFamily: 'DM Sans, sans-serif', colorScheme: 'dark' }}>
+    <div className="min-h-screen bg-[#080808] text-white" style={{ fontFamily: 'system-ui, sans-serif', colorScheme: 'dark' }}>
       <main className="mx-auto w-full max-w-xl px-5 pb-16 pt-6">
         <div className="flex items-center gap-3">
           <img src="/escudo.png" alt="" className="h-16 w-16" />
@@ -111,7 +111,7 @@ export default function Rematricula() {
           <div className="mt-8">
             <p className="flex justify-between text-sm text-[#999]"><span>Etapa {etapa} de {TOTAL}</span><span>Rematrícula · atualização de dados</span></p>
             <div className="mt-2 flex gap-1.5" aria-hidden>
-              {Array.from({ length: TOTAL }, (_, i) => <span key={i} className={`h-1.5 flex-1 rounded-full ${i < etapa ? 'bg-[#E02020]' : 'bg-[#2c2c2c]'}`} />)}
+              {Array.from({ length: TOTAL }, (_, i) => <span key={i} className={`h-1.5 flex-1 rounded-full ${i < etapa ? 'bg-[#DD4444]' : 'bg-[#2c2c2c]'}`} />)}
             </div>
             <h1 className="mt-8 text-4xl font-bold uppercase" style={titulo}>
               {['O aluno', 'Unidade e plano', 'Responsável', 'Mais um pouco', 'Corpo e saúde', 'Confira'][etapa - 1]}
@@ -121,9 +121,9 @@ export default function Rematricula() {
 
         {etapa === 0 && (
           <section className="mt-7">
-            <p className="text-xl font-bold uppercase tracking-[0.2em] text-[#E02020]" style={titulo}>Atualização de dados</p>
+            <p className="text-xl font-bold uppercase tracking-[0.2em] text-[#DD4444]" style={titulo}>Atualização de dados</p>
             <h1 className="mt-1 text-5xl font-extrabold uppercase leading-none" style={titulo}>Rematrícula</h1>
-            <div className="mt-5 rounded-xl border border-[#CC1A1A] bg-[#1c0303] p-5">
+            <div className="mt-5 rounded-xl border border-[#C93434] bg-[#1c0303] p-5">
               <p className="text-3xl font-bold uppercase leading-tight" style={titulo}>Pronto para a nova temporada</p>
               <p className="mt-2">A rematrícula atualiza o cadastro do aluno para 2027.</p>
             </div>
@@ -142,7 +142,7 @@ export default function Rematricula() {
               <input type="date" className={campo} value={f.alunoNascimento} onChange={e => set('alunoNascimento', e.target.value)} />
             </Campo>
             <Campo rotulo="Foto do atleta" dica="Para o perfil dele no aplicativo. Pode ser uma foto da galeria." erro={erros.foto}>
-              <span className={`flex cursor-pointer items-center gap-4 rounded-xl border p-4 focus-within:border-[#E02020] ${marcado(Boolean(foto))}`}>
+              <span className={`flex cursor-pointer items-center gap-4 rounded-xl border p-4 focus-within:border-[#DD4444] ${marcado(Boolean(foto))}`}>
                 {foto ? <img src={foto.url} alt="Foto escolhida" className="h-20 w-20 rounded-full object-cover" />
                   : <span aria-hidden className="flex h-20 w-20 items-center justify-center rounded-full bg-[#1A1A1A] text-3xl">📷</span>}
                 <span className="font-semibold">{foto ? 'Trocar foto' : 'Escolher foto'}</span>
@@ -233,7 +233,7 @@ export default function Rematricula() {
 
         {etapa === TOTAL && (
           <section className="mt-6 space-y-6">
-            {foto && <img src={foto.url} alt="Foto do atleta" className="h-24 w-24 rounded-full border-2 border-[#E02020] object-cover" />}
+            {foto && <img src={foto.url} alt="Foto do atleta" className="h-24 w-24 rounded-full border-2 border-[#DD4444] object-cover" />}
             <dl className="divide-y divide-[#2A2A2A] rounded-xl border border-[#2A2A2A] bg-[#111] px-5">
               {resumo(paraLinha({ ...f, observacao: '' }, '', '')).map(([k, v]) => (
                 <div key={k} className="flex items-baseline justify-between gap-4 py-3.5">
@@ -247,7 +247,7 @@ export default function Rematricula() {
             <p className="text-sm text-[#999]">Os dados, a foto e as informações de saúde são usados apenas pela Nadgol Academy para o cadastro e o acompanhamento do aluno (LGPD). Para corrigir ou apagar, fale com a escola.</p>
             <div>
               <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-[#2A2A2A] bg-[#111] p-4">
-                <input type="checkbox" checked={confirmado} onChange={e => { setConfirmado(e.target.checked); setErros({}); }} className="mt-0.5 h-6 w-6 shrink-0 accent-[#CC1A1A]" />
+                <input type="checkbox" checked={confirmado} onChange={e => { setConfirmado(e.target.checked); setErros({}); }} className="mt-0.5 h-6 w-6 shrink-0 accent-[#C93434]" />
                 <span>Confirmo que os dados estão corretos e autorizo a Nadgol Academy a atualizar o cadastro do aluno.</span>
               </label>
               {(erros.confirmado || erros.envio) && <p role="alert" className="mt-2 text-sm font-medium text-[#ff6b61]">{erros.confirmado || erros.envio}</p>}

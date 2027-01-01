@@ -105,7 +105,7 @@ export default function Sidebar() {
           borderBottom: '1px solid #1E1E1E',
           flexShrink: 0,
         }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', overflow: 'hidden', filter: 'drop-shadow(0 0 12px rgba(204,26,26,0.25))' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', overflow: 'hidden', filter: 'drop-shadow(0 0 12px rgba(201,52,52,0.25))' }}>
             <img
               src="/escudo.png"
               alt="Nadgol Academy Shield"
@@ -113,8 +113,8 @@ export default function Sidebar() {
             />
             {showLabels && (
               <div style={{ whiteSpace: 'nowrap' }}>
-                <p style={{ fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 800, fontSize: '16px', color: '#fff', letterSpacing: '2px', lineHeight: 1 }}>NADGOL</p>
-                <p style={{ fontFamily: 'DM Sans, sans-serif', fontWeight: 400, fontSize: '9px', color: 'rgba(255,255,255,0.4)', letterSpacing: '3px' }}>ACADEMY</p>
+                <p style={{ fontFamily: 'system-ui, sans-serif', fontWeight: 800, fontSize: '16px', color: '#fff', letterSpacing: '2px', lineHeight: 1 }}>NADGOL</p>
+                <p style={{ fontFamily: 'system-ui, sans-serif', fontWeight: 400, fontSize: '9px', color: 'rgba(255,255,255,0.4)', letterSpacing: '3px' }}>ACADEMY</p>
               </div>
             )}
           </div>
@@ -136,18 +136,18 @@ export default function Sidebar() {
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
               <div style={{
                 width: '36px', height: '36px', borderRadius: '50%',
-                background: 'linear-gradient(135deg, #CC1A1A, #991414)',
+                background: 'linear-gradient(135deg, #C93434, #8F0505)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-                fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 700, fontSize: '16px', color: '#fff',
+                fontFamily: 'system-ui, sans-serif', fontWeight: 700, fontSize: '16px', color: '#fff',
                 flexShrink: 0,
               }}>
                 {currentUser.name.charAt(0)}
               </div>
               <div style={{ overflow: 'hidden' }}>
-                <p style={{ fontFamily: 'DM Sans, sans-serif', fontWeight: 600, fontSize: '13px', color: '#fff', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                <p style={{ fontFamily: 'system-ui, sans-serif', fontWeight: 600, fontSize: '13px', color: '#fff', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                   {currentUser.name}
                 </p>
-                <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '11px', color: '#CC1A1A', textTransform: 'uppercase', letterSpacing: '1px' }}>
+                <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '11px', color: '#C93434', textTransform: 'uppercase', letterSpacing: '1px' }}>
                   {currentUser.role === 'admin' ? 'Administrador' : currentUser.role === 'coach' ? 'Treinador' : currentUser.role === 'parent' ? 'Responsável' : 'Atleta'}
                 </p>
               </div>
@@ -166,10 +166,10 @@ export default function Sidebar() {
                 {showLabels && (
                   <button
                     onClick={() => setOpenCategory(prev => prev === category.id ? '' : category.id)}
-                    style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 16px', marginTop: '6px', background: isOpen ? 'rgba(204,26,26,0.12)' : 'transparent', border: 'none', borderLeft: isOpen ? '3px solid #CC1A1A' : '3px solid transparent', cursor: 'pointer', color: isOpen ? '#fff' : 'rgba(255,255,255,0.45)', fontFamily: 'DM Sans, sans-serif', fontSize: '11px', fontWeight: 800, letterSpacing: '2px', textTransform: 'uppercase' }}
+                    style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 16px', marginTop: '6px', background: isOpen ? 'rgba(201,52,52,0.12)' : 'transparent', border: 'none', borderLeft: isOpen ? '3px solid #C93434' : '3px solid transparent', cursor: 'pointer', color: isOpen ? '#fff' : 'rgba(255,255,255,0.45)', fontFamily: 'system-ui, sans-serif', fontSize: '11px', fontWeight: 800, letterSpacing: '2px', textTransform: 'uppercase' }}
                   >
                     <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <category.icon size={16} style={{ color: isOpen ? '#CC1A1A' : 'rgba(255,255,255,0.45)' }} />
+                      <category.icon size={16} style={{ color: isOpen ? '#C93434' : 'rgba(255,255,255,0.45)' }} />
                       {category.label}
                     </span>
                     <ChevronDown size={14} style={{ transform: isOpen ? 'rotate(0deg)' : 'rotate(-90deg)', transition: 'transform 150ms' }} />
@@ -189,14 +189,14 @@ export default function Sidebar() {
                   gap: '12px',
                   padding: showLabels ? '10px 16px' : '10px 0',
                   justifyContent: showLabels ? 'flex-start' : 'center',
-                  background: isActive ? 'rgba(204,26,26,0.08)' : 'transparent',
-                  borderLeft: isActive ? '2px solid #CC1A1A' : '2px solid transparent',
-                  color: isActive ? '#CC1A1A' : 'rgba(255,255,255,0.5)',
+                  background: isActive ? 'rgba(201,52,52,0.08)' : 'transparent',
+                  borderLeft: isActive ? '2px solid #C93434' : '2px solid transparent',
+                  color: isActive ? '#C93434' : 'rgba(255,255,255,0.5)',
                   border: 'none',
                   cursor: 'pointer',
                   transition: 'all 150ms ease-out',
                   whiteSpace: 'nowrap',
-                  fontFamily: 'DM Sans, sans-serif',
+                  fontFamily: 'system-ui, sans-serif',
                   fontSize: '13px',
                   fontWeight: isActive ? 600 : 400,
                 }}
@@ -239,7 +239,7 @@ export default function Sidebar() {
               border: 'none',
               cursor: 'pointer',
               transition: 'color 150ms',
-              fontFamily: 'DM Sans, sans-serif',
+              fontFamily: 'system-ui, sans-serif',
               fontSize: '13px',
             }}
             onMouseEnter={e => (e.currentTarget.style.color = '#EF4444')}

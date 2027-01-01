@@ -24,7 +24,7 @@ export default function ExcluirConta() {
 
   return (
     <AlertDialog>
-      <AlertDialogTrigger disabled={excluindo || demo} className="rounded-md border border-[#CC1A1A]/50 px-4 py-2.5 text-sm font-semibold text-[#ff6b61] disabled:opacity-50">
+      <AlertDialogTrigger disabled={excluindo || demo} className="rounded-md border border-[#C93434]/50 px-4 py-2.5 text-sm font-semibold text-[#ff6b61] disabled:opacity-50">
         {excluindo ? 'Excluindo…' : 'Excluir minha conta'}
       </AlertDialogTrigger>
       <AlertDialogContent className="max-w-sm border-[#2A2A2A] bg-[#111] text-white">
@@ -36,7 +36,7 @@ export default function ExcluirConta() {
         </AlertDialogHeader>
         <AlertDialogFooter className="grid grid-cols-2 gap-2">
           <AlertDialogCancel className="mt-0 border-[#2A2A2A] bg-transparent text-white hover:bg-[#1A1A1A] hover:text-white">Cancelar</AlertDialogCancel>
-          <AlertDialogAction className="bg-[#CC1A1A] text-white hover:bg-[#a81515]" onClick={() => void excluir()}>Excluir</AlertDialogAction>
+          <AlertDialogAction className="bg-[#C93434] text-white hover:bg-[#a81515]" onClick={() => void excluir()}>Excluir</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

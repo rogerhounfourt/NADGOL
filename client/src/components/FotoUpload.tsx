@@ -28,8 +28,8 @@ export default function FotoUpload({ nome, atual, value, onChange }: {
   }
 
   const botao: React.CSSProperties = {
-    display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '8px 12px', borderRadius: '6px', fontSize: '12px',
-    fontFamily: 'DM Sans, sans-serif', cursor: 'pointer', border: '1px solid #2A2A2A', background: '#1A1A1A', color: '#fff',
+    display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '8px 12px', borderRadius: '14px', fontSize: '12px',
+    fontFamily: 'system-ui, sans-serif', cursor: 'pointer', border: '1px solid #2A2A2A', background: '#1A1A1A', color: '#fff',
   };
 
   return (
@@ -37,7 +37,7 @@ export default function FotoUpload({ nome, atual, value, onChange }: {
       <AvatarAtleta nome={nome || '?'} foto={exibida} tamanho={84} borda="2px solid #2A2A2A" />
       <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-          <button type="button" onClick={() => input.current?.click()} disabled={processando} style={{ ...botao, borderColor: '#CC1A1A' }}>
+          <button type="button" onClick={() => input.current?.click()} disabled={processando} style={{ ...botao, borderColor: '#C93434' }}>
             <Camera size={14} /> {processando ? 'Preparando…' : temFoto ? 'Trocar foto' : 'Adicionar foto'}
           </button>
           {temFoto && (
@@ -46,7 +46,7 @@ export default function FotoUpload({ nome, atual, value, onChange }: {
             </button>
           )}
         </div>
-        <span style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '11px', color: 'rgba(255,255,255,0.35)' }}>
+        <span style={{ fontFamily: 'system-ui, sans-serif', fontSize: '11px', color: 'rgba(255,255,255,0.35)' }}>
           Tire na hora ou escolha da galeria. A foto é recortada em quadrado.
         </span>
         <input ref={input} type="file" accept="image/*" hidden onChange={e => void escolher(e.target.files?.[0])} />

@@ -8,7 +8,7 @@ export default function ReportButton({ onClick, disabled, label = 'Relatório PD
       disabled={disabled}
       title="Gera um PDF para salvar ou compartilhar"
       style={{
-        display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '10px 16px', borderRadius: '6px',
+        display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '10px 16px', borderRadius: '14px',
         fontSize: '13px', fontWeight: 600, cursor: disabled ? 'not-allowed' : 'pointer', opacity: disabled ? 0.5 : 1,
         background: 'transparent', color: '#fff', border: '1px solid #333',
       }}

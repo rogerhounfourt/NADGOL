@@ -1,6 +1,7 @@
 // Camada de dados do NADGOL: toda leitura/escrita no banco passa por aqui.
 // As telas recebem os mesmos formatos de antes (Athlete, TrainingClass...),
 // então o layout não muda. No modo demonstração, devolve os dados de exemplo.
+import type { Ficha } from './ficha';
 import type { Linha as LinhaPreMatricula } from './prematricula';
 import { useEffect } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -69,6 +70,7 @@ export interface NovoAtleta {
   objetivo?: string; observacoes?: string;
   /** foto já recortada (Blob JPEG) */
   foto?: Blob;
+  /** só equipe */ ficha?: Ficha;
 }
 
 export function useCreateAthlete() {
@@ -89,6 +91,10 @@ export function useCreateAthlete() {
       if (a.turmaId) {
         const r = await supabase.from('nadgol_turmas_atletas').insert({ turma_id: a.turmaId, atleta_id: data!.id, escola_id: escolaId });
         falha(r.error);
+      }
+      if (a.ficha) {
+        try { await gravarFicha(escolaId, data!.id, a.ficha); }
+        catch { toast.warning('Atleta cadastrado, mas a ficha complementar não foi salva. Abra o cadastro e tente de novo.'); }
       }
       if (a.foto) {
         // O atleta já está salvo; se só a foto falhar, avisa sem perder o cadastro.
@@ -114,6 +120,7 @@ export interface EdicaoAtleta {
   /** só administrador */ valorMensalidade?: number | null; diaVencimento?: number | null;
   /** só equipe: trocar de turma */ turmaId?: string; turmaAnteriorId?: string;
   /** undefined = não mexeu · Blob = nova foto · null = remover */ foto?: Blob | null; fotoAtual?: string;
+  /** só equipe */ ficha?: Ficha;
 }
 
 const MAPA_CAMPOS: Record<string, string> = {
@@ -158,6 +165,7 @@ export function useUpdateAthlete() {
       const r = await supabase.rpc('nadgol_atualizar_atleta', { p_atleta: e.id, p });
       falha(r.error);
       if (novaFoto !== undefined) void removerFotoAntiga(e.fotoAtual);
+      if (e.ficha) await gravarFicha(escolaId, e.id, e.ficha);
 
       if (e.turmaId !== undefined && e.turmaId !== (e.turmaAnteriorId ?? '')) {
         const del = await supabase.from('nadgol_turmas_atletas').delete().eq('atleta_id', e.id);
@@ -170,9 +178,65 @@ export function useUpdateAthlete() {
     },
     onSuccess: () => {
       if (!demo) toast.success('Cadastro atualizado.');
-      for (const k of ['atletas', 'turmas', 'ranking', 'metricas', 'xp-ranking']) qc.invalidateQueries({ queryKey: [k] });
+      for (const k of ['atletas', 'turmas', 'ranking', 'metricas', 'xp-ranking', 'ficha']) qc.invalidateQueries({ queryKey: [k] });
     },
     onError: erroPadrao,
+  });
+}
+
+// Ficha complementar. Se a leitura falhar, as telas não oferecem salvar (para não apagar o que já existe).
+async function gravarFicha(escolaId: string, atletaId: string, dados: Ficha) {
+  const { error } = await supabase.from('nadgol_atleta_ficha').upsert({ atleta_id: atletaId, escola_id: escolaId, dados });
+  falha(error);
+}
+
+export function useFicha(atletaId: string) {
+  const { demo } = useEscola();
+  return useQuery({
+    queryKey: ['ficha', atletaId],
+    enabled: !demo && !!atletaId,
+    retry: 1,
+    queryFn: async (): Promise<Ficha> => {
+      const { data, error } = await supabase.from('nadgol_atleta_ficha').select('dados').eq('atleta_id', atletaId).maybeSingle();
+      falha(error);
+      return (data?.dados ?? {}) as Ficha;
+    },
+  });
+}
+
+export function useSaveFicha() {
+  const { escolaId, demo } = useEscola();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (v: { atletaId: string; dados: Ficha }) => {
+      if (demo) { avisoDemo(); return; }
+      await gravarFicha(escolaId, v.atletaId, v.dados);
+    },
+    onSuccess: () => { if (!demo) toast.success('Salvo.'); qc.invalidateQueries({ queryKey: ['ficha'] }); },
+    onError: erroPadrao,
+  });
+}
+
+export function useAthleteFees(atletaId: string) {
+  const { demo } = useEscola();
+  return useQuery({
+    queryKey: ['mensalidades', 'atleta', atletaId],
+    enabled: !!atletaId,
+    queryFn: async (): Promise<FinancialRecord[]> => {
+      if (demo) return FINANCIAL.filter(f => f.athleteId === atletaId);
+      const { data, error } = await supabase.from('nadgol_mensalidades')
+        .select('id, atleta_id, competencia, valor, vencimento, status, pago_em')
+        .eq('atleta_id', atletaId).neq('status', 'cancelado').order('competencia', { ascending: false }).limit(24);
+      falha(error);
+      const hoje = hojeISO();
+      return (data ?? []).map((m: any) => ({
+        id: m.id, athleteId: m.atleta_id,
+        month: MESES[Number(String(m.competencia).slice(5, 7)) - 1], year: Number(String(m.competencia).slice(0, 4)),
+        amount: Number(m.valor),
+        status: m.status === 'pago' ? 'paid' : m.vencimento < hoje ? 'overdue' : 'pending',
+        paidDate: m.pago_em ?? undefined,
+      }));
+    },
   });
 }
 

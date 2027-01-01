@@ -65,7 +65,7 @@ function EscudoPicker({ value, atual, onChange }: { value: Blob | null | undefin
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-          <button type="button" disabled={busy} onClick={() => input.current?.click()} style={{ ...btn, borderColor: "#CC1A1A" }}>{busy ? "Preparando…" : exibido ? "Trocar escudo" : "Adicionar escudo do clube"}</button>
+          <button type="button" disabled={busy} onClick={() => input.current?.click()} style={{ ...btn, borderColor: "#C93434" }}>{busy ? "Preparando…" : exibido ? "Trocar escudo" : "Adicionar escudo do clube"}</button>
           {exibido && <button type="button" onClick={() => onChange(atual ? null : undefined)} style={btn}>Remover</button>}
         </div>
         <span style={{ fontSize: 11, color: "#888" }}>Opcional. Use o escudo em PNG ou JPG (de preferência com fundo transparente).</span>
@@ -126,7 +126,7 @@ const AthleteJourney = () => {
             </select>
           )}
           {podeEditar && <button onClick={() => setNovo(true)} className="nadgol-btn-primary" style={{ padding: "8px 14px", borderRadius: "6px", fontSize: "12px", border: "none", cursor: "pointer" }}>+ Novo evento</button>}
-          {podeEditar && <button onClick={() => setNovoClube(true)} style={{ padding: "8px 14px", borderRadius: "6px", fontSize: "12px", border: "1px solid #CC1A1A", background: "transparent", color: "#fff", cursor: "pointer" }}>+ Passagem por clube</button>}
+          {podeEditar && <button onClick={() => setNovoClube(true)} style={{ padding: "8px 14px", borderRadius: "6px", fontSize: "12px", border: "1px solid #C93434", background: "transparent", color: "#fff", cursor: "pointer" }}>+ Passagem por clube</button>}
         </div>
       </div>
 
@@ -142,7 +142,7 @@ const AthleteJourney = () => {
             top: 0,
             bottom: 0,
             width: "2px",
-            background: "linear-gradient(180deg, #CC1A1A 0%, #1A1A1A 100%)",
+            background: "linear-gradient(180deg, #C93434 0%, #1A1A1A 100%)",
           }}
         />
 
@@ -181,7 +181,7 @@ const AthleteJourney = () => {
                     alignItems: "center",
                     justifyContent: "center",
                     color: "#FFFFFF",
-                    boxShadow: "0 0 20px rgba(204, 26, 26, 0.4)",
+                    boxShadow: "0 0 20px rgba(201, 52, 52, 0.4)",
                     border: "2px solid #1A1A1A",
                   }}
                 >
@@ -194,7 +194,7 @@ const AthleteJourney = () => {
                 style={{
                   flex: 1,
                   background: "#1A1A1A",
-                  border: selectedEvent?.id === event.id ? "2px solid #CC1A1A" : "1px solid #333333",
+                  border: selectedEvent?.id === event.id ? "2px solid #C93434" : "1px solid #333333",
                   borderRadius: "12px",
                   padding: "16px",
                   transition: "all 200ms",
@@ -227,7 +227,7 @@ const AthleteJourney = () => {
                   <span
                     style={{
                       fontSize: "11px",
-                      background: "#CC1A1A",
+                      background: "#C93434",
                       color: "#FFFFFF",
                       padding: "4px 8px",
                       borderRadius: "4px",
@@ -262,7 +262,7 @@ const AthleteJourney = () => {
       {/* Stats */}
       <div style={{ marginTop: "48px", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "16px" }}>
         <div style={{ background: "#1A1A1A", border: "1px solid #333333", borderRadius: "12px", padding: "16px", textAlign: "center" }}>
-          <div style={{ fontSize: "24px", fontWeight: "700", color: "#CC1A1A", marginBottom: "4px" }}>
+          <div style={{ fontSize: "24px", fontWeight: "700", color: "#C93434", marginBottom: "4px" }}>
             {journeyEvents.length}
           </div>
           <div style={{ fontSize: "14px", color: "#999999" }}>
@@ -270,7 +270,7 @@ const AthleteJourney = () => {
           </div>
         </div>
         <div style={{ background: "#1A1A1A", border: "1px solid #333333", borderRadius: "12px", padding: "16px", textAlign: "center" }}>
-          <div style={{ fontSize: "24px", fontWeight: "700", color: "#CC1A1A", marginBottom: "4px" }}>
+          <div style={{ fontSize: "24px", fontWeight: "700", color: "#C93434", marginBottom: "4px" }}>
             {meses} {meses === 1 ? "mês" : "meses"}
           </div>
           <div style={{ fontSize: "14px", color: "#999999" }}>
@@ -278,7 +278,7 @@ const AthleteJourney = () => {
           </div>
         </div>
         <div style={{ background: "#1A1A1A", border: "1px solid #333333", borderRadius: "12px", padding: "16px", textAlign: "center" }}>
-          <div style={{ fontSize: "24px", fontWeight: "700", color: "#CC1A1A", marginBottom: "4px" }}>
+          <div style={{ fontSize: "24px", fontWeight: "700", color: "#C93434", marginBottom: "4px" }}>
             {atleta?.goals ?? 0} {(atleta?.goals ?? 0) === 1 ? "gol" : "gols"}
           </div>
           <div style={{ fontSize: "14px", color: "#999999" }}>

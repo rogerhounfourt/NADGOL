@@ -73,7 +73,7 @@ export default function IntroScreen({ role, name, onComplete }: IntroScreenProps
       }} />
 
       {/* Red accent line at bottom */}
-      <div className="absolute bottom-0 left-0 right-0 h-1" style={{ background: '#CC1A1A' }} />
+      <div className="absolute bottom-0 left-0 right-0 h-1" style={{ background: '#C93434' }} />
 
       {/* Shield watermark in corner */}
       <div className="absolute top-8 right-8" style={{
@@ -84,7 +84,7 @@ export default function IntroScreen({ role, name, onComplete }: IntroScreenProps
         <img
           src="/escudo.png"
           alt="Nadgol Academy Shield"
-          style={{ width: '120px', height: 'auto', filter: 'drop-shadow(0 0 32px rgba(204,26,26,0.5)) drop-shadow(0 0 16px rgba(204,26,26,0.3))' }}
+          style={{ width: '120px', height: 'auto', filter: 'drop-shadow(0 0 32px rgba(201,52,52,0.5)) drop-shadow(0 0 16px rgba(201,52,52,0.3))' }}
         />
       </div>
 
@@ -97,7 +97,7 @@ export default function IntroScreen({ role, name, onComplete }: IntroScreenProps
         <img
           src="/escudo.png"
           alt="Nadgol Academy Shield"
-          style={{ width: '80px', height: 'auto', filter: 'drop-shadow(0 0 24px rgba(204,26,26,0.4))' }}
+          style={{ width: '80px', height: 'auto', filter: 'drop-shadow(0 0 24px rgba(201,52,52,0.4))' }}
         />
       </div>
 
@@ -114,14 +114,14 @@ export default function IntroScreen({ role, name, onComplete }: IntroScreenProps
           }}
         >
           <span style={{
-            fontFamily: 'DM Sans, sans-serif',
+            fontFamily: 'system-ui, sans-serif',
             fontSize: '11px',
             fontWeight: 600,
             letterSpacing: '4px',
-            color: '#CC1A1A',
+            color: '#C93434',
             textTransform: 'uppercase',
-            background: 'rgba(204,26,26,0.12)',
-            border: '1px solid rgba(204,26,26,0.3)',
+            background: 'rgba(201,52,52,0.12)',
+            border: '1px solid rgba(201,52,52,0.3)',
             padding: '6px 14px',
             borderRadius: '3px',
           }}>
@@ -139,7 +139,7 @@ export default function IntroScreen({ role, name, onComplete }: IntroScreenProps
           }}
         >
           <h1 style={{
-            fontFamily: 'Barlow Condensed, sans-serif',
+            fontFamily: 'system-ui, sans-serif',
             fontSize: 'clamp(40px, 8vw, 88px)',
             fontWeight: 900,
             lineHeight: 1,
@@ -150,11 +150,11 @@ export default function IntroScreen({ role, name, onComplete }: IntroScreenProps
             {config.title}
           </h1>
           <h1 style={{
-            fontFamily: 'Barlow Condensed, sans-serif',
+            fontFamily: 'system-ui, sans-serif',
             fontSize: 'clamp(40px, 8vw, 88px)',
             fontWeight: 900,
             lineHeight: 1,
-            color: '#CC1A1A',
+            color: '#C93434',
             letterSpacing: '0.02em',
             textTransform: 'uppercase',
           }}>
@@ -173,7 +173,7 @@ export default function IntroScreen({ role, name, onComplete }: IntroScreenProps
           }}
         >
           <p style={{
-            fontFamily: 'Barlow Condensed, sans-serif',
+            fontFamily: 'system-ui, sans-serif',
             fontSize: 'clamp(14px, 2.5vw, 22px)',
             fontWeight: 600,
             letterSpacing: '4px',
@@ -194,9 +194,9 @@ export default function IntroScreen({ role, name, onComplete }: IntroScreenProps
             transitionDelay: '350ms',
           }}
         >
-          <div style={{ width: '48px', height: '2px', background: '#CC1A1A', marginBottom: '16px' }} />
+          <div style={{ width: '48px', height: '2px', background: '#C93434', marginBottom: '16px' }} />
           <p style={{
-            fontFamily: 'DM Sans, sans-serif',
+            fontFamily: 'system-ui, sans-serif',
             fontSize: 'clamp(14px, 2vw, 18px)',
             fontWeight: 400,
             color: 'rgba(255,255,255,0.7)',
@@ -215,15 +215,15 @@ export default function IntroScreen({ role, name, onComplete }: IntroScreenProps
             transitionDelay: '500ms',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', filter: 'drop-shadow(0 4px 16px rgba(204,26,26,0.3))' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', filter: 'drop-shadow(0 4px 16px rgba(201,52,52,0.3))' }}>
             <img
               src="/escudo.png"
               alt="Nadgol Academy Shield"
               style={{ width: '48px', height: 'auto' }}
             />
             <div>
-              <p style={{ fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 800, fontSize: '18px', color: '#fff', letterSpacing: '2px', lineHeight: 1 }}>NADGOL</p>
-              <p style={{ fontFamily: 'DM Sans, sans-serif', fontWeight: 400, fontSize: '11px', color: 'rgba(255,255,255,0.5)', letterSpacing: '3px' }}>ACADEMY</p>
+              <p style={{ fontFamily: 'system-ui, sans-serif', fontWeight: 800, fontSize: '18px', color: '#fff', letterSpacing: '2px', lineHeight: 1 }}>NADGOL</p>
+              <p style={{ fontFamily: 'system-ui, sans-serif', fontWeight: 400, fontSize: '11px', color: 'rgba(255,255,255,0.5)', letterSpacing: '3px' }}>ACADEMY</p>
             </div>
           </div>
         </div>

@@ -199,7 +199,7 @@ const TacticalBoard = () => {
                 style={{
                   flex: 1,
                   padding: "10px",
-                  background: color === "red" ? "#CC1A1A" : "#1A1A1A",
+                  background: color === "red" ? "#C93434" : "#1A1A1A",
                   border: color === teamColor ? "2px solid #FFFFFF" : "1px solid #333333",
                   borderRadius: "6px",
                   color: "#FFFFFF",
@@ -235,7 +235,7 @@ const TacticalBoard = () => {
                 {(boards.data ?? []).map(b => <option key={b.id} value={b.id}>{b.nome} ({b.formacao})</option>)}
               </select>
               {podeSalvar && carregado && (
-                <button onClick={() => { excluirQuadro.mutate(carregado); setCarregado(""); }} aria-label="Excluir estratégia" style={{ padding: "10px", background: "transparent", border: "1px solid #CC1A1A", borderRadius: "6px", color: "#CC1A1A", cursor: "pointer" }}>
+                <button onClick={() => { excluirQuadro.mutate(carregado); setCarregado(""); }} aria-label="Excluir estratégia" style={{ padding: "10px", background: "transparent", border: "1px solid #C93434", borderRadius: "6px", color: "#C93434", cursor: "pointer" }}>
                   <Trash2 style={{ width: "16px", height: "16px" }} />
                 </button>
               )}
@@ -250,8 +250,8 @@ const TacticalBoard = () => {
             style={{
               flex: 1,
               padding: "10px",
-              background: "#CC1A1A",
-              border: "1px solid #CC1A1A",
+              background: "#C93434",
+              border: "1px solid #C93434",
               borderRadius: "6px",
               color: "#FFFFFF",
               fontSize: "12px",
@@ -341,7 +341,7 @@ const TacticalBoard = () => {
               width: "50px",
               height: "50px",
               borderRadius: "50%",
-              background: teamColor === "red" ? "#CC1A1A" : "#000000",
+              background: teamColor === "red" ? "#C93434" : "#000000",
               border: selectedPlayer === player.id ? "3px solid #FFFF00" : "2px solid #FFFFFF",
               display: "flex",
               alignItems: "center",
@@ -412,9 +412,9 @@ const TacticalBoard = () => {
                 style={{
                   padding: "8px 12px",
                   background: "transparent",
-                  border: "1px solid #CC1A1A",
+                  border: "1px solid #C93434",
                   borderRadius: "6px",
-                  color: "#CC1A1A",
+                  color: "#C93434",
                   fontSize: "12px",
                   cursor: "pointer",
                   display: "flex",

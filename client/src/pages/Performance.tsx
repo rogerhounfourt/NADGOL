@@ -45,15 +45,15 @@ export default function Performance() {
     <div style={{ padding: '24px' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', marginBottom: '24px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <div style={{ width: '3px', height: '20px', background: '#CC1A1A', borderRadius: '2px' }} />
-          <h2 style={{ fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 800, fontSize: '24px', color: '#fff', textTransform: 'uppercase', letterSpacing: '1px' }}>
+          <div style={{ width: '3px', height: '20px', background: '#C93434', borderRadius: '2px' }} />
+          <h2 style={{ fontFamily: 'system-ui, sans-serif', fontWeight: 800, fontSize: '24px', color: '#fff', textTransform: 'uppercase', letterSpacing: '1px' }}>
             Controle de Performance
           </h2>
         </div>
         {podeEditar && (
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-            <button onClick={() => setModal('avaliacao')} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '10px 14px', background: 'transparent', border: '1px solid #2A2A2A', borderRadius: '6px', color: 'rgba(255,255,255,0.7)', fontFamily: 'DM Sans, sans-serif', fontSize: '12px', cursor: 'pointer' }}><Plus size={14} /> Nova avaliação</button>
-            <button onClick={() => setModal('fisica')} className="nadgol-btn-primary" style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '10px 14px', borderRadius: '6px', fontSize: '12px', border: 'none', cursor: 'pointer' }}><Plus size={14} /> Medição física</button>
+            <button onClick={() => setModal('avaliacao')} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '10px 14px', background: 'transparent', border: '1px solid #2A2A2A', borderRadius: '14px', color: 'rgba(255,255,255,0.7)', fontFamily: 'system-ui, sans-serif', fontSize: '12px', cursor: 'pointer' }}><Plus size={14} /> Nova avaliação</button>
+            <button onClick={() => setModal('fisica')} className="nadgol-btn-primary" style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '10px 14px', borderRadius: '14px', fontSize: '12px', border: 'none', cursor: 'pointer' }}><Plus size={14} /> Medição física</button>
           </div>
         )}
       </div>
@@ -66,11 +66,11 @@ export default function Performance() {
             onClick={() => setSelectedAthlete(a.id)}
             style={{
               padding: '8px 14px',
-              background: selectedAthlete === a.id ? '#CC1A1A' : '#111111',
-              border: `1px solid ${selectedAthlete === a.id ? '#CC1A1A' : '#2A2A2A'}`,
-              borderRadius: '6px',
+              background: selectedAthlete === a.id ? '#C93434' : '#111111',
+              border: `1px solid ${selectedAthlete === a.id ? '#C93434' : '#2A2A2A'}`,
+              borderRadius: '14px',
               color: selectedAthlete === a.id ? '#fff' : 'rgba(255,255,255,0.5)',
-              fontFamily: 'DM Sans, sans-serif', fontSize: '12px', fontWeight: 500,
+              fontFamily: 'system-ui, sans-serif', fontSize: '12px', fontWeight: 500,
               cursor: 'pointer', transition: 'all 150ms',
             }}
           >
@@ -83,8 +83,8 @@ export default function Performance() {
       <div className="nadgol-card nadgol-card-active" style={{ padding: '20px', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
         <AvatarAtleta nome={athlete.name} foto={athlete.photo} tamanho={56} />
         <div>
-          <h3 style={{ fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 800, fontSize: '22px', color: '#fff', textTransform: 'uppercase' }}>{athlete.name}</h3>
-          <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '13px', color: 'rgba(255,255,255,0.4)' }}>{athlete.position} · {getCategory(athlete.birthYear)}</p>
+          <h3 style={{ fontFamily: 'system-ui, sans-serif', fontWeight: 800, fontSize: '22px', color: '#fff', textTransform: 'uppercase' }}>{athlete.name}</h3>
+          <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '13px', color: 'rgba(255,255,255,0.4)' }}>{athlete.position} · {getCategory(athlete.birthYear)}</p>
         </div>
         <div style={{ marginLeft: 'auto', display: 'grid', gridTemplateColumns: 'repeat(4, auto)', gap: '20px' }}>
           {[
@@ -94,8 +94,8 @@ export default function Performance() {
             { label: 'Velocidade', value: fmt(ultima?.velocidade, 'km/h') },
           ].map(({ label, value }) => (
             <div key={label} style={{ textAlign: 'center' }}>
-              <p style={{ fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 800, fontSize: '22px', color: '#CC1A1A', lineHeight: 1 }}>{value}</p>
-              <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '11px', color: 'rgba(255,255,255,0.35)' }}>{label}</p>
+              <p style={{ fontFamily: 'system-ui, sans-serif', fontWeight: 800, fontSize: '22px', color: '#C93434', lineHeight: 1 }}>{value}</p>
+              <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '11px', color: 'rgba(255,255,255,0.35)' }}>{label}</p>
             </div>
           ))}
         </div>
@@ -105,8 +105,8 @@ export default function Performance() {
         {/* Evolution chart */}
         <div className="nadgol-card" style={{ padding: '20px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '20px' }}>
-            <TrendingUp size={16} color="#CC1A1A" />
-            <h3 style={{ fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 700, fontSize: '16px', color: '#fff', textTransform: 'uppercase', letterSpacing: '1px' }}>
+            <TrendingUp size={16} color="#C93434" />
+            <h3 style={{ fontFamily: 'system-ui, sans-serif', fontWeight: 700, fontSize: '16px', color: '#fff', textTransform: 'uppercase', letterSpacing: '1px' }}>
               Evolução Física
             </h3>
           </div>
@@ -114,10 +114,10 @@ export default function Performance() {
             <LineChart data={PERF_HISTORY}>
               <XAxis dataKey="month" tick={{ fill: 'rgba(255,255,255,0.35)', fontSize: 11, fontFamily: 'DM Sans' }} axisLine={false} tickLine={false} />
               <YAxis tick={{ fill: 'rgba(255,255,255,0.35)', fontSize: 11, fontFamily: 'DM Sans' }} axisLine={false} tickLine={false} />
-              <Tooltip contentStyle={{ background: '#1A1A1A', border: '1px solid #2A2A2A', borderRadius: '6px', fontFamily: 'DM Sans', fontSize: '12px', color: '#fff' }} />
-              <Line type="monotone" dataKey="vo2" stroke="#CC1A1A" strokeWidth={2} dot={{ fill: '#CC1A1A', r: 4 }} name="VO2" />
-              <Line type="monotone" dataKey="resistencia" stroke="#22C55E" strokeWidth={2} dot={{ fill: '#22C55E', r: 4 }} name="Resistência" />
-              <Line type="monotone" dataKey="velocidade" stroke="#EAB308" strokeWidth={2} dot={{ fill: '#EAB308', r: 4 }} name="Velocidade" />
+              <Tooltip contentStyle={{ background: '#1A1A1A', border: '1px solid #2A2A2A', borderRadius: '14px', fontFamily: 'DM Sans', fontSize: '12px', color: '#fff' }} />
+              <Line type="monotone" dataKey="vo2" stroke="#C93434" strokeWidth={2} dot={{ fill: '#C93434', r: 4 }} name="VO2" />
+              <Line type="monotone" dataKey="resistencia" stroke="#E8E8E8" strokeWidth={2} dot={{ fill: '#E8E8E8', r: 4 }} name="Resistência" />
+              <Line type="monotone" dataKey="velocidade" stroke="#9CA3AF" strokeWidth={2} dot={{ fill: '#9CA3AF', r: 4 }} name="Velocidade" />
             </LineChart>
           </ResponsiveContainer>}
         </div>
@@ -125,8 +125,8 @@ export default function Performance() {
         {/* Radar chart */}
         <div className="nadgol-card" style={{ padding: '20px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '20px' }}>
-            <Activity size={16} color="#CC1A1A" />
-            <h3 style={{ fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 700, fontSize: '16px', color: '#fff', textTransform: 'uppercase', letterSpacing: '1px' }}>
+            <Activity size={16} color="#C93434" />
+            <h3 style={{ fontFamily: 'system-ui, sans-serif', fontWeight: 700, fontSize: '16px', color: '#fff', textTransform: 'uppercase', letterSpacing: '1px' }}>
               Perfil Atlético
             </h3>
           </div>
@@ -134,7 +134,7 @@ export default function Performance() {
             <RadarChart data={RADAR_DATA}>
               <PolarGrid stroke="#2A2A2A" />
               <PolarAngleAxis dataKey="subject" tick={{ fill: 'rgba(255,255,255,0.4)', fontSize: 11, fontFamily: 'DM Sans' }} />
-              <Radar dataKey="A" stroke="#CC1A1A" fill="#CC1A1A" fillOpacity={0.2} strokeWidth={2} />
+              <Radar dataKey="A" stroke="#C93434" fill="#C93434" fillOpacity={0.2} strokeWidth={2} />
             </RadarChart>
           </ResponsiveContainer>
         </div>

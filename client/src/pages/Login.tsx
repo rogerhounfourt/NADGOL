@@ -7,10 +7,10 @@ import LoginSocial, { NOME_PROVEDOR, type Provedor } from '@/components/LoginSoc
 import { Shield, User, Users, Dumbbell, Mail } from 'lucide-react';
 
 const ROLE_OPTIONS = [
-  { role: 'admin' as UserRole, label: 'Administrador', desc: 'Acesso total ao sistema', icon: Shield, color: '#CC1A1A' },
-  { role: 'coach' as UserRole, label: 'Treinador', desc: 'Presença, avaliações e desempenho', icon: Dumbbell, color: '#3B82F6' },
-  { role: 'parent' as UserRole, label: 'Responsável', desc: 'Acompanhe seu atleta', icon: Users, color: '#22C55E' },
-  { role: 'athlete' as UserRole, label: 'Atleta', desc: 'Seu desempenho e evolução', icon: User, color: '#EAB308' },
+  { role: 'admin' as UserRole, label: 'Administrador', desc: 'Acesso total ao sistema', icon: Shield, color: '#C93434' },
+  { role: 'coach' as UserRole, label: 'Treinador', desc: 'Presença, avaliações e desempenho', icon: Dumbbell, color: '#C93434' },
+  { role: 'parent' as UserRole, label: 'Responsável', desc: 'Acompanhe seu atleta', icon: Users, color: '#E8E8E8' },
+  { role: 'athlete' as UserRole, label: 'Atleta', desc: 'Seu desempenho e evolução', icon: User, color: '#9CA3AF' },
 ];
 
 type Modo = 'entrar' | 'cadastro' | 'recuperar';
@@ -24,7 +24,7 @@ const provedorPendente = () => {
 const campoStyle: React.CSSProperties = {
   width: '100%', padding: '14px 16px', background: 'rgba(17,17,17,0.85)', backdropFilter: 'blur(10px)',
   border: '2px solid rgba(255,255,255,0.1)', borderRadius: '10px', color: '#fff',
-  fontFamily: 'DM Sans, sans-serif', fontSize: '14px', outline: 'none',
+  fontFamily: 'system-ui, sans-serif', fontSize: '14px', outline: 'none',
 };
 
 export default function Login() {
@@ -128,7 +128,7 @@ export default function Login() {
         width: '400px',
         height: '400px',
         borderRadius: '50%',
-        background: 'radial-gradient(circle, rgba(204,26,26,0.15) 0%, transparent 70%)',
+        background: 'radial-gradient(circle, rgba(201,52,52,0.15) 0%, transparent 70%)',
         filter: 'blur(40px)',
         animation: 'pulse 4s ease-in-out infinite',
       }} />
@@ -147,13 +147,13 @@ export default function Login() {
               style={{
                 width: '110px',
                 height: 'auto',
-                filter: 'drop-shadow(0 0 32px rgba(204,26,26,0.5)) drop-shadow(0 8px 24px rgba(0,0,0,0.9))',
+                filter: 'drop-shadow(0 0 32px rgba(201,52,52,0.5)) drop-shadow(0 8px 24px rgba(0,0,0,0.9))',
                 animation: 'fadeInDown 0.6s cubic-bezier(0.23, 1, 0.32, 1) forwards',
               }}
             />
           </div>
           <h1 style={{
-            fontFamily: 'Barlow Condensed, sans-serif',
+            fontFamily: 'system-ui, sans-serif',
             fontWeight: 900, fontSize: '42px',
             color: '#fff', letterSpacing: '3px',
             textTransform: 'uppercase', lineHeight: 1, marginBottom: '8px',
@@ -162,7 +162,7 @@ export default function Login() {
             textShadow: '0 4px 16px rgba(0,0,0,0.8)',
           }}>NADGOL</h1>
           <p style={{
-            fontFamily: 'DM Sans, sans-serif',
+            fontFamily: 'system-ui, sans-serif',
             fontSize: '12px', color: 'rgba(255,255,255,0.5)',
             letterSpacing: '5px', textTransform: 'uppercase', marginBottom: '16px',
             animation: 'fadeInUp 0.6s cubic-bezier(0.23, 1, 0.32, 1) 150ms forwards',
@@ -170,13 +170,13 @@ export default function Login() {
             textShadow: '0 2px 8px rgba(0,0,0,0.7)',
           }}>ACADEMY</p>
           <div style={{
-            width: '48px', height: '2px', background: '#CC1A1A', margin: '0 auto 16px',
+            width: '48px', height: '2px', background: '#C93434', margin: '0 auto 16px',
             animation: 'scaleIn 0.6s cubic-bezier(0.23, 1, 0.32, 1) 200ms forwards',
             opacity: 0,
-            boxShadow: '0 0 16px rgba(204,26,26,0.6)',
+            boxShadow: '0 0 16px rgba(201,52,52,0.6)',
           }} />
           <p style={{
-            fontFamily: 'DM Sans, sans-serif', fontSize: '13px', color: 'rgba(255,255,255,0.6)',
+            fontFamily: 'system-ui, sans-serif', fontSize: '13px', color: 'rgba(255,255,255,0.6)',
             letterSpacing: '1px',
             animation: 'fadeInUp 0.6s cubic-bezier(0.23, 1, 0.32, 1) 250ms forwards',
             opacity: 0,
@@ -206,9 +206,9 @@ export default function Login() {
                 onMouseLeave={() => setHoveredRole(null)}
                 style={{
                   padding: '20px',
-                  background: isSelected ? '#CC1A1A' : 'rgba(17,17,17,0.85)',
+                  background: isSelected ? '#C93434' : 'rgba(17,17,17,0.85)',
                   backdropFilter: 'blur(10px)',
-                  border: `2px solid ${isSelected ? '#CC1A1A' : isHovered ? 'rgba(255,255,255,0.2)' : 'rgba(255,255,255,0.1)'}`,
+                  border: `2px solid ${isSelected ? '#C93434' : isHovered ? 'rgba(255,255,255,0.2)' : 'rgba(255,255,255,0.1)'}`,
                   borderRadius: '10px',
                   cursor: 'pointer',
                   transition: 'all 200ms cubic-bezier(0.23, 1, 0.32, 1)',
@@ -237,7 +237,7 @@ export default function Login() {
                 </div>
                 <div style={{ textAlign: 'left', flex: 1 }}>
                   <p style={{
-                    fontFamily: 'Barlow Condensed, sans-serif',
+                    fontFamily: 'system-ui, sans-serif',
                     fontSize: '16px',
                     fontWeight: 700,
                     color: isSelected ? '#fff' : '#fff',
@@ -249,7 +249,7 @@ export default function Login() {
                     {option.label}
                   </p>
                   <p style={{
-                    fontFamily: 'DM Sans, sans-serif',
+                    fontFamily: 'system-ui, sans-serif',
                     fontSize: '12px',
                     color: isSelected ? 'rgba(255,255,255,0.7)' : 'rgba(255,255,255,0.5)',
                     textShadow: '0 1px 3px rgba(0,0,0,0.5)',
@@ -299,8 +299,8 @@ export default function Login() {
           )}
           </div>
           )}
-          {erro && <p role="alert" style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '13px', color: '#FCA5A5', background: 'rgba(204,26,26,0.15)', border: '1px solid rgba(204,26,26,0.4)', borderRadius: '8px', padding: '10px 12px' }}>{erro}</p>}
-          {aviso && <p role="status" style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '13px', color: '#86EFAC', background: 'rgba(34,197,94,0.12)', border: '1px solid rgba(34,197,94,0.35)', borderRadius: '8px', padding: '10px 12px' }}>{aviso}</p>}
+          {erro && <p role="alert" style={{ fontFamily: 'system-ui, sans-serif', fontSize: '13px', color: '#FCA5A5', background: 'rgba(201,52,52,0.15)', border: '1px solid rgba(201,52,52,0.4)', borderRadius: '18px', padding: '10px 12px' }}>{erro}</p>}
+          {aviso && <p role="status" style={{ fontFamily: 'system-ui, sans-serif', fontSize: '13px', color: '#86EFAC', background: 'rgba(232,232,232,0.12)', border: '1px solid rgba(232,232,232,0.35)', borderRadius: '18px', padding: '10px 12px' }}>{aviso}</p>}
         </div>
         )}
 
@@ -313,11 +313,11 @@ export default function Login() {
           style={{
             width: '100%',
             padding: '14px',
-            background: podeEnviar ? '#CC1A1A' : 'rgba(26,26,26,0.7)',
+            background: podeEnviar ? '#C93434' : 'rgba(26,26,26,0.7)',
             color: podeEnviar ? '#fff' : 'rgba(255,255,255,0.3)',
-            border: `1px solid ${podeEnviar ? '#CC1A1A' : 'rgba(255,255,255,0.1)'}`,
-            borderRadius: '8px',
-            fontFamily: 'Barlow Condensed, sans-serif',
+            border: `1px solid ${podeEnviar ? '#C93434' : 'rgba(255,255,255,0.1)'}`,
+            borderRadius: '18px',
+            fontFamily: 'system-ui, sans-serif',
             fontSize: '14px',
             fontWeight: 700,
             letterSpacing: '2px',
@@ -326,19 +326,19 @@ export default function Login() {
             transition: 'all 200ms cubic-bezier(0.23, 1, 0.32, 1)',
             opacity: 0,
             animation: 'fadeInUp 0.35s cubic-bezier(0.23, 1, 0.32, 1) forwards',
-            boxShadow: podeEnviar ? '0 0 24px rgba(204,26,26,0.4), inset 0 0 20px rgba(255,255,255,0.1)' : 'none',
+            boxShadow: podeEnviar ? '0 0 24px rgba(201,52,52,0.4), inset 0 0 20px rgba(255,255,255,0.1)' : 'none',
             backdropFilter: 'blur(10px)',
             textShadow: '0 2px 4px rgba(0,0,0,0.5)',
           }}
           onMouseEnter={(e) => {
             if (podeEnviar) {
-              e.currentTarget.style.boxShadow = '0 0 32px rgba(204,26,26,0.6), inset 0 0 20px rgba(255,255,255,0.15)';
+              e.currentTarget.style.boxShadow = '0 0 32px rgba(201,52,52,0.6), inset 0 0 20px rgba(255,255,255,0.15)';
               e.currentTarget.style.transform = 'translateY(-2px)';
             }
           }}
           onMouseLeave={(e) => {
             if (podeEnviar) {
-              e.currentTarget.style.boxShadow = '0 0 24px rgba(204,26,26,0.4), inset 0 0 20px rgba(255,255,255,0.1)';
+              e.currentTarget.style.boxShadow = '0 0 24px rgba(201,52,52,0.4), inset 0 0 20px rgba(255,255,255,0.1)';
               e.currentTarget.style.transform = 'translateY(0)';
             }
           }}
@@ -351,26 +351,26 @@ export default function Login() {
           <div style={{ display: 'flex', justifyContent: 'center', gap: '28px', marginTop: '32px', opacity: 0, animation: 'fadeIn 0.6s cubic-bezier(0.23, 1, 0.32, 1) 600ms forwards' }}>
             {(['entrar', 'cadastro', 'recuperar'] as Modo[]).filter(m => m !== modo).map(m => (
               <button key={m} type="button" onClick={() => { setModo(m); setErro(null); setAviso(null); }}
-                style={{ background: 'transparent', border: 'none', color: 'rgba(255,255,255,0.65)', fontFamily: 'DM Sans, sans-serif', fontSize: '12px', cursor: 'pointer', textDecoration: 'underline', textUnderlineOffset: '3px', padding: '6px 0' }}>
+                style={{ background: 'transparent', border: 'none', color: 'rgba(255,255,255,0.65)', fontFamily: 'system-ui, sans-serif', fontSize: '12px', cursor: 'pointer', textDecoration: 'underline', textUnderlineOffset: '3px', padding: '6px 0' }}>
                 {m === 'entrar' ? 'Já tenho acesso' : m === 'cadastro' ? 'Tenho um convite' : 'Esqueci a senha'}
               </button>
             ))}
           </div>
         )}
         {demo && (
-          <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '11px', color: '#EAB308', textAlign: 'center', marginTop: '14px', letterSpacing: '1px', textTransform: 'uppercase' }}>
+          <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '11px', color: '#9CA3AF', textAlign: 'center', marginTop: '14px', letterSpacing: '1px', textTransform: 'uppercase' }}>
             Modo demonstração · dados de exemplo
           </p>
         )}
 
 
-        <p style={{ textAlign: 'center', marginTop: '16px', fontSize: '12px', color: 'rgba(255,255,255,0.65)', fontFamily: 'DM Sans, sans-serif' }}>
+        <p style={{ textAlign: 'center', marginTop: '16px', fontSize: '12px', color: 'rgba(255,255,255,0.65)', fontFamily: 'system-ui, sans-serif' }}>
           <a href="/privacidade.html" target="_blank" rel="noreferrer" style={{ textDecoration: 'underline' }}>Privacidade</a> · <a href="/termos.html" target="_blank" rel="noreferrer" style={{ textDecoration: 'underline' }}>Termos de uso</a>
         </p>
 
         {/* Footer */}
         <p style={{
-          fontFamily: 'DM Sans, sans-serif',
+          fontFamily: 'system-ui, sans-serif',
           fontSize: '11px',
           color: 'rgba(255,255,255,0.4)',
           textAlign: 'center',
