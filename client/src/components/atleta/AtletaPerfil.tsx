@@ -19,7 +19,7 @@ export default function AtletaPerfil({ atleta, ficha, fichaErro, role, jogos, on
   const abas = ['Treino do dia', 'Ficha', 'Treino', 'Performance Física', 'Boletim', ...(role === 'admin' || role === 'parent' ? ['Financeiro'] : []), 'Carga', 'Jornada'];
   const treinos = useTreinos(atleta.id);
   const sessoes = useSessoes(atleta.id);
-  const [aba, setAba] = useState('Ficha');
+  const [aba, setAba] = useState('Treino do dia');
   const st = STATUS_ATLETA[atleta.status];
 
   return (
@@ -60,7 +60,7 @@ export default function AtletaPerfil({ atleta, ficha, fichaErro, role, jogos, on
       {fichaErro && (aba === 'Ficha' || aba === 'Boletim') && <p role="alert" style={apoio}>A ficha complementar ainda não está disponível no banco de dados.</p>}
 
       <div key={aba} className="nadgol-entra" style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-      {aba === 'Treino do dia' && <AbaTreinoDoDia atletaId={atleta.id} />}
+      {aba === 'Treino do dia' && <AbaTreinoDoDia atletaId={atleta.id} equipe={equipe} categoria={getCategory(atleta.birthYear)} />}
       {aba === 'Treino' && <AbaFichasDeTreino atletaId={atleta.id} equipe={equipe} />}
       {aba === 'Carga' && <AbaCarga atletaId={atleta.id} />}
       {aba === 'Ficha' && <AbaFicha atleta={atleta} ficha={ficha} onEdit={onEdit} onDeactivate={onDeactivate} />}

@@ -1,25 +1,50 @@
 // Treino do dia (marcar exercícios e finalizar), montagem das fichas (equipe) e carga registrada.
 import { useEffect, useState } from 'react';
-import { Check, Pencil, Play, Plus, Trash2 } from 'lucide-react';
+import { Check, ChevronDown, ChevronRight, Pencil, Play, Plus, Trash2 } from 'lucide-react';
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
+import Boneco from './Boneco';
+import { MODELO, MUSCULOS, emBlocos, proximoTreino } from '@/lib/treino';
+import { numero } from '@/lib/testes';
 import { useRegistrarSessao, useSaveTreino, useSessoes, useTreinos, type Exercicio, type Treino } from '@/lib/queries';
 import { Campo, FONTE, VERMELHO, apoio, botao, campo, duasColunas, titulo, rotulo } from './ui';
 
 const relogio = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
-export function AbaTreinoDoDia({ atletaId }: { atletaId: string }) {
+export function AbaTreinoDoDia({ atletaId, equipe, categoria }: { atletaId: string; equipe: boolean; categoria: string }) {
   const { data: treinos = [], isLoading, isError } = useTreinos(atletaId);
+  const { data: sessoes = [] } = useSessoes(atletaId);
+  const salvar = useSaveTreino();
   const [id, setId] = useState('');
-  const treino = treinos.find(t => t.id === id) ?? treinos[0];
+  const [editando, setEditando] = useState(false);
+  const treino = treinos.find(t => t.id === id) ?? treinos[proximoTreino(treinos, sessoes[0]?.titulo)];
+
+  async function montarModelo() {
+    // um por vez, para os dias ficarem na ordem de criação
+    for (const t of MODELO) await salvar.mutateAsync({ atletaId, treino: t }).catch(() => {});
+  }
+
   if (isLoading) return <p style={apoio}>Carregando...</p>;
   if (isError) return <p role="alert" style={apoio}>Não foi possível carregar o treino.</p>;
-  if (!treino) return <p style={apoio}>Nenhum treino montado ainda. A equipe monta na aba Treino.</p>;
+  if (!treino) return (<>
+    <p style={apoio}>Este atleta ainda não tem treino montado.</p>
+    {equipe && <button disabled={salvar.isPending} onClick={montarModelo} style={{ ...botao(true), padding: '14px' }}>{salvar.isPending ? 'Montando...' : 'Montar Dia 1, 2 e 3 com o modelo'}</button>}
+    {equipe && <p style={apoio}>Depois é só editar cada dia na aba Treino.</p>}
+  </>);
+  if (editando) return <Editor atletaId={atletaId} treino={treino} onClose={() => setEditando(false)} />;
   return (<>
-    {treinos.length > 1 && <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>{treinos.map(t => <button key={t.id} aria-pressed={t.id === treino.id} onClick={() => setId(t.id)} style={botao(t.id === treino.id)}>{t.titulo}</button>)}</div>}
-    <Execucao key={treino.id} treino={treino} atletaId={atletaId} />
+    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}>
+      <div style={{ borderLeft: `3px solid ${VERMELHO}`, paddingLeft: '10px' }}>
+        <h3 style={titulo}>Ficha de treino</h3>
+        {treino.foco && <p style={{ ...apoio, fontSize: '12px' }}>{treino.foco}</p>}
+      </div>
+      {equipe && <button onClick={() => setEditando(true)} style={{ ...botao(false), display: 'inline-flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}><Pencil size={12} /> Editar</button>}
+    </div>
+    {treinos.length > 1 && <div style={{ display: 'flex', gap: '8px', overflowX: 'auto' }}>{treinos.map(t => <button key={t.id} aria-pressed={t.id === treino.id} onClick={() => setId(t.id)} style={{ ...botao(t.id === treino.id), flexShrink: 0 }}>{t.titulo}</button>)}</div>}
+    <Execucao key={treino.id} treino={treino} atletaId={atletaId} equipe={equipe} categoria={categoria} />
   </>);
 }
 
-function Execucao({ treino, atletaId }: { treino: Treino; atletaId: string }) {
+function Execucao({ treino, atletaId, equipe, categoria }: { treino: Treino; atletaId: string; equipe: boolean; categoria: string }) {
   const registrar = useRegistrarSessao();
   const [feitos, setFeitos] = useState<number[]>([]);
   const [inicio, setInicio] = useState<number | null>(null);
@@ -27,6 +52,8 @@ function Execucao({ treino, atletaId }: { treino: Treino; atletaId: string }) {
   const [descanso, setDescanso] = useState<{ i: number; fim: number } | null>(null);
   const [esforco, setEsforco] = useState<number | null>(null);
   const [finalizando, setFinalizando] = useState(false);
+  const [fechados, setFechados] = useState<string[]>([]);
+  const [aberto, setAberto] = useState<number | null>(null);
   useEffect(() => {
     if (!inicio && !descanso) return;
     const t = setInterval(() => setAgora(Date.now()), 500);
@@ -38,14 +65,15 @@ function Execucao({ treino, atletaId }: { treino: Treino; atletaId: string }) {
   const marcar = (i: number) => { setInicio(x => x ?? Date.now()); setFeitos(f => (f.includes(i) ? f.filter(x => x !== i) : [...f, i])); };
 
   function salvar() {
-    registrar.mutate({ atletaId, titulo: treino.titulo, feitos: feitos.length, total, duracaoMin: Math.min(600, Math.round(segundos / 60)), esforco },
+    registrar.mutate({ atletaId, titulo: treino.titulo, feitos: feitos.length, total, duracaoMin: Math.min(600, Math.round(segundos / 60)), esforco,
+      cargas: Object.fromEntries(treino.exercicios.filter((e, i) => e.cargaKg && feitos.includes(i)).map(e => [e.nome, e.cargaKg!])) },
       { onSuccess: () => { setFeitos([]); setInicio(null); setEsforco(null); setFinalizando(false); } });
   }
 
   return (<>
     <div style={{ background: '#fff', borderRadius: '18px', padding: '18px', color: '#0a0a0a', fontFamily: FONTE }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}>
-        <p style={{ ...rotulo, color: '#666', margin: 0 }}>Treino de hoje</p>
+        <p style={{ ...rotulo, color: '#666', margin: 0 }}>Treino de hoje · {categoria}</p>
         <button onClick={() => { setAgora(Date.now()); setInicio(x => (x ? null : Date.now())); }} aria-label={inicio ? 'Parar cronômetro' : 'Iniciar cronômetro'} style={{ ...botao(false), background: '#0a0a0a', color: '#fff', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
           <Play size={12} /> {relogio(segundos)}
         </button>
@@ -61,25 +89,45 @@ function Execucao({ treino, atletaId }: { treino: Treino; atletaId: string }) {
       <div style={{ height: '6px', background: '#222', borderRadius: '3px', marginTop: '6px' }}><div style={{ width: `${total ? (feitos.length / total) * 100 : 0}%`, height: '100%', background: VERMELHO, borderRadius: '3px', transition: 'width 300ms ease-out' }} /></div>
     </div>
 
-    {treino.exercicios.map((e, i) => {
-      const ok = feitos.includes(i);
-      const resta = descanso?.i === i ? Math.max(0, Math.ceil((descanso.fim - agora) / 1000)) : 0;
-      return (<div key={i}>
-        {e.bloco && e.bloco !== treino.exercicios[i - 1]?.bloco && <p style={{ ...titulo, fontSize: '15px', margin: '4px 0 8px' }}>{e.bloco}</p>}
-        <div className="nadgol-card" style={{ padding: '14px', display: 'flex', gap: '12px', opacity: ok ? 0.65 : 1, transition: 'opacity 200ms' }}>
-          <button aria-pressed={ok} aria-label={`Marcar ${e.nome} como feito`} onClick={() => marcar(i)} style={{ width: 32, height: 32, flexShrink: 0, borderRadius: '10px', cursor: 'pointer', border: `2px solid ${ok ? VERMELHO : '#444'}`, background: ok ? VERMELHO : 'transparent', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{ok && <Check size={18} />}</button>
-          <div style={{ minWidth: 0, fontFamily: FONTE }}>
-            <p style={{ fontWeight: 700, fontSize: '14px', color: '#fff', textDecoration: ok ? 'line-through' : 'none' }}>{e.nome}</p>
-            {e.series && <p style={{ fontWeight: 800, fontSize: '13px', color: VERMELHO }}>{e.series}</p>}
-            {e.obs && <p style={{ ...apoio, fontSize: '12px' }}>{e.obs}</p>}
-            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '8px' }}>
-              {!!e.descansoSeg && <button onClick={() => { setAgora(Date.now()); setDescanso({ i, fim: Date.now() + e.descansoSeg! * 1000 }); }} style={{ ...botao(resta > 0), padding: '6px 12px' }}>{resta > 0 ? `Descanso ${relogio(resta)}` : `▶ Descanso ${relogio(e.descansoSeg)}`}</button>}
-              {e.video && /^https:\/\//.test(e.video) && <a href={e.video} target="_blank" rel="noreferrer" style={{ ...botao(false), padding: '6px 12px', textDecoration: 'none' }}>Vídeo ↗</a>}
+    {emBlocos(treino.exercicios).map((bloco, n) => {
+      const fechado = fechados.includes(bloco.nome);
+      return (<div key={`${bloco.nome}-${n}`} style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+        <button aria-expanded={!fechado} onClick={() => setFechados(f => (fechado ? f.filter(x => x !== bloco.nome) : [...f, bloco.nome]))} style={{ display: 'flex', alignItems: 'center', gap: '12px', textAlign: 'left', background: '#fff', border: 'none', borderRadius: '18px', padding: '14px', cursor: 'pointer', color: '#0a0a0a', fontFamily: FONTE }}>
+          <span style={{ width: 38, height: 38, borderRadius: '50%', background: VERMELHO, color: '#fff', fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{n + 1}</span>
+          <span style={{ flex: 1, minWidth: 0 }}>
+            <span style={{ display: 'block', fontWeight: 900, fontSize: '16px', textTransform: 'uppercase' }}>{bloco.nome}</span>
+            <span style={{ display: 'block', fontSize: '11px', color: '#666', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{bloco.itens.map(x => x.ex.nome).join(' · ')}</span>
+          </span>
+          <span style={{ background: '#fbe4e4', color: VERMELHO, borderRadius: '10px', padding: '6px 10px', fontWeight: 800, fontSize: '11px', whiteSpace: 'nowrap' }}>{bloco.itens.length} EX.</span>
+          <ChevronDown size={16} style={{ transform: fechado ? 'rotate(-90deg)' : 'none', transition: 'transform 200ms', flexShrink: 0 }} />
+        </button>
+        {!fechado && bloco.itens.map(({ ex: e, i }) => {
+          const ok = feitos.includes(i);
+          const resta = descanso?.i === i ? Math.max(0, Math.ceil((descanso.fim - agora) / 1000)) : 0;
+          return (
+            <div key={i} className="nadgol-card nadgol-entra" style={{ padding: '14px', display: 'flex', gap: '12px', opacity: ok ? 0.65 : 1, transition: 'opacity 200ms' }}>
+              <button aria-pressed={ok} aria-label={`Marcar ${e.nome} como feito`} onClick={() => marcar(i)} style={{ width: 32, height: 32, flexShrink: 0, borderRadius: '10px', cursor: 'pointer', border: `2px solid ${ok ? VERMELHO : '#444'}`, background: ok ? VERMELHO : 'transparent', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{ok && <Check size={18} />}</button>
+              <div style={{ minWidth: 0, flex: 1, fontFamily: FONTE }}>
+                <button onClick={() => setAberto(i)} aria-label={`Ver ${e.nome}`} style={{ display: 'flex', width: '100%', gap: '8px', alignItems: 'center', textAlign: 'left', background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontFamily: FONTE }}>
+                  <span style={{ flex: 1, minWidth: 0 }}>
+                    <span style={{ display: 'block', fontWeight: 700, fontSize: '14px', color: '#fff', textDecoration: ok ? 'line-through' : 'none' }}>{e.nome}</span>
+                    <span style={{ display: 'block', fontWeight: 800, fontSize: '13px', color: VERMELHO }}>{[e.series, e.cargaKg && `${e.cargaKg} kg`].filter(Boolean).join(' · ')}</span>
+                  </span>
+                  <ChevronRight size={16} color="#888" />
+                </button>
+                {e.obs && <p style={{ ...apoio, fontSize: '12px' }}>{e.obs}</p>}
+                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '8px' }}>
+                  {!!e.descansoSeg && <button onClick={() => { setAgora(Date.now()); setDescanso({ i, fim: Date.now() + e.descansoSeg! * 1000 }); }} style={{ ...botao(resta > 0), padding: '6px 12px' }}>{resta > 0 ? `Descanso ${relogio(resta)}` : `▶ Descanso ${relogio(e.descansoSeg)}`}</button>}
+                  {e.video && /^https:\/\//.test(e.video) && <a href={e.video} target="_blank" rel="noreferrer" style={{ ...botao(false), padding: '6px 12px', textDecoration: 'none' }}>Vídeo ↗</a>}
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
+          );
+        })}
       </div>);
     })}
+
+    {aberto !== null && treino.exercicios[aberto] && <Detalhe treino={treino} indice={aberto} atletaId={atletaId} equipe={equipe} onClose={() => setAberto(null)} />}
 
     {finalizando ? (
       <div className="nadgol-card nadgol-entra" style={{ padding: '16px' }}>
@@ -92,6 +140,52 @@ function Execucao({ treino, atletaId }: { treino: Treino; atletaId: string }) {
       <button disabled={!feitos.length} onClick={() => setFinalizando(true)} style={{ ...botao(true), padding: '15px', fontSize: '14px', opacity: feitos.length ? 1 : 0.5 }}>Finalizar treino</button>
     )}
   </>);
+}
+
+function Detalhe({ treino, indice, atletaId, equipe, onClose }: { treino: Treino; indice: number; atletaId: string; equipe: boolean; onClose: () => void }) {
+  const ex = treino.exercicios[indice];
+  const salvar = useSaveTreino();
+  const { data: sessoes = [] } = useSessoes(atletaId);
+  const [series, setSeries] = useState(ex.series ?? '');
+  const [carga, setCarga] = useState(ex.cargaKg ? String(ex.cargaKg) : '');
+  const [descanso, setDescanso] = useState(ex.descansoSeg ? String(ex.descansoSeg) : '');
+  const historico = sessoes.filter(s => s.cargas?.[ex.nome] != null);
+
+  function gravar(e: React.FormEvent) {
+    e.preventDefault();
+    const kg = numero(carga);
+    const exercicios = treino.exercicios.map((x, i) => (i === indice
+      ? { ...x, series: series.trim() || undefined, cargaKg: kg && kg > 0 && kg <= 500 ? kg : undefined, descansoSeg: Math.min(600, Number(descanso.replace(/\D/g, ''))) || undefined }
+      : x));
+    salvar.mutate({ atletaId, treino: { ...treino, exercicios } }, { onSuccess: onClose });
+  }
+
+  return (
+    <Dialog open onOpenChange={o => { if (!o) onClose(); }}>
+      <DialogContent onOpenAutoFocus={e => e.preventDefault()} style={{ background: '#111', border: '1px solid #262626', borderRadius: '18px', maxHeight: '85vh', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+        <div>
+          <DialogTitle style={titulo}>{ex.nome}</DialogTitle>
+          <DialogDescription style={{ ...apoio, color: VERMELHO, fontWeight: 700 }}>{ex.musculo ?? ex.bloco ?? 'Exercício'}</DialogDescription>
+        </div>
+        <form onSubmit={gravar} style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+            <Campo titulo="Séries x repetições"><input readOnly={!equipe} value={series} maxLength={40} onChange={e => setSeries(e.target.value)} style={campo} /></Campo>
+            <Campo titulo="Carga (kg)"><input readOnly={!equipe} inputMode="decimal" value={carga} placeholder="—" onChange={e => setCarga(e.target.value)} style={campo} /></Campo>
+          </div>
+          <Campo titulo="Descanso entre séries (s)"><input readOnly={!equipe} inputMode="numeric" value={descanso} placeholder="60" onChange={e => setDescanso(e.target.value)} style={campo} /></Campo>
+          {equipe && <button type="submit" disabled={salvar.isPending} style={{ ...botao(true), padding: '13px' }}>{salvar.isPending ? 'Salvando...' : 'Salvar na ficha'}</button>}
+        </form>
+        {ex.obs && <p style={apoio}>{ex.obs}</p>}
+        <Boneco musculo={ex.musculo} />
+        <div>
+          <p style={rotulo}>Evolução de carga</p>
+          {historico.length
+            ? historico.slice(0, 10).map(s => <p key={s.id} style={apoio}>{new Date(`${s.data}T12:00:00`).toLocaleDateString('pt-BR')} · {s.cargas![ex.nome].toLocaleString('pt-BR')} kg</p>)
+            : <p style={apoio}>Aparece aqui depois de finalizar treinos com carga preenchida.</p>}
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
 }
 
 export function AbaFichasDeTreino({ atletaId, equipe }: { atletaId: string; equipe: boolean }) {
@@ -137,6 +231,7 @@ function Editor({ atletaId, treino, onClose }: { atletaId: string; treino?: Trei
             <button type="button" aria-label={`Remover exercício ${i + 1}`} onClick={() => setItens(l => l.filter((_, k) => k !== i))} style={{ ...botao(false), padding: '8px' }}><Trash2 size={14} /></button>
           </div>
           {texto('Nome do exercício', ex.nome, x => muda(i, { nome: x }), { maxLength: 100, placeholder: 'Agachamento livre' })}
+          <Campo titulo="Músculo principal (pinta o boneco)"><select value={ex.musculo ?? ''} onChange={e => muda(i, { musculo: e.target.value || undefined })} style={campo}><option value="">—</option>{MUSCULOS.map(m => <option key={m}>{m}</option>)}</select></Campo>
           <div style={duasColunas}>
             {texto('Bloco', ex.bloco, x => muda(i, { bloco: x }), { maxLength: 60, placeholder: 'Fundamento' })}
             {texto('Séries x repetições', ex.series, x => muda(i, { series: x }), { maxLength: 40, placeholder: '3x 8' })}

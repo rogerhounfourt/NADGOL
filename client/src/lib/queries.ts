@@ -1123,9 +1123,9 @@ export function useCreatePhysicalEval() {
 // ----------------------------------------------------------------------------
 // Fichas de treino e sessões feitas
 // ----------------------------------------------------------------------------
-export interface Exercicio { bloco?: string; nome: string; series?: string; descansoSeg?: number; obs?: string; video?: string }
+export interface Exercicio { bloco?: string; nome: string; musculo?: string; cargaKg?: number; series?: string; descansoSeg?: number; obs?: string; video?: string }
 export interface Treino { id: string; titulo: string; foco?: string; exercicios: Exercicio[] }
-export interface Sessao { id: string; titulo: string; data: string; feitos: number; total: number; duracaoMin: number; esforco: number | null }
+export interface Sessao { id: string; titulo: string; data: string; feitos: number; total: number; duracaoMin: number; esforco: number | null; cargas?: Record<string, number> }
 
 export function useTreinos(atletaId: string) {
   const { demo } = useEscola();
@@ -1163,9 +1163,9 @@ export function useSessoes(atletaId: string) {
     queryKey: ['sessoes', atletaId],
     enabled: !demo && !!atletaId,
     queryFn: async (): Promise<Sessao[]> => {
-      const { data, error } = await supabase.from('nadgol_treino_sessoes').select('id, titulo, data, feitos, total, duracao_min, esforco').eq('atleta_id', atletaId).order('data', { ascending: false }).order('criado_em', { ascending: false }).limit(100);
+      const { data, error } = await supabase.from('nadgol_treino_sessoes').select('id, titulo, data, feitos, total, duracao_min, esforco, cargas').eq('atleta_id', atletaId).order('data', { ascending: false }).order('criado_em', { ascending: false }).limit(100);
       falha(error);
-      return (data ?? []).map((r: any) => ({ id: r.id, titulo: r.titulo, data: r.data, feitos: r.feitos, total: r.total, duracaoMin: r.duracao_min, esforco: r.esforco }));
+      return (data ?? []).map((r: any) => ({ id: r.id, titulo: r.titulo, data: r.data, feitos: r.feitos, total: r.total, duracaoMin: r.duracao_min, esforco: r.esforco, cargas: r.cargas ?? undefined }));
     },
   });
 }
@@ -1177,7 +1177,7 @@ export function useRegistrarSessao() {
     mutationFn: async (v: Omit<Sessao, 'id' | 'data'> & { atletaId: string }) => {
       if (demo) { avisoDemo(); return; }
       const { error } = await supabase.from('nadgol_treino_sessoes').insert({
-        escola_id: escolaId, atleta_id: v.atletaId, titulo: v.titulo, data: hojeISO(), feitos: v.feitos, total: v.total, duracao_min: v.duracaoMin, esforco: v.esforco,
+        escola_id: escolaId, atleta_id: v.atletaId, titulo: v.titulo, data: hojeISO(), feitos: v.feitos, total: v.total, duracao_min: v.duracaoMin, esforco: v.esforco, cargas: v.cargas ?? null,
       });
       falha(error);
     },
