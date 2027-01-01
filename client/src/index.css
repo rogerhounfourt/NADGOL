@@ -342,3 +342,13 @@
 
 /* Título de página com barra vermelha, como na Plataforma de Performance */
 main h1 { border-left: 4px solid #C93434; padding-left: 12px; line-height: 1.1 !important; }
+
+/* Movimentos: entrada de telas e abas, e toque nos botões e cartões. */
+.nadgol-entra { animation: nadgol-entra 0.28s cubic-bezier(0.23, 1, 0.32, 1) both; }
+@keyframes nadgol-entra { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+button { transition: scale 120ms ease-out, background-color 150ms, border-color 150ms; }
+button:not(:disabled):active { scale: 0.97; }
+@media (prefers-reduced-motion: reduce) {
+  .nadgol-entra { animation: none; }
+  button:not(:disabled):active { scale: 1; }
+}

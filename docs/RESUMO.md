@@ -68,3 +68,14 @@ Para cada item, escreva: em qual tela, o que deve aparecer e quem pode ver (admi
 | 1 | | | |
 | 2 | | | |
 | 3 | | | |
+
+## Ficha do atleta: treinos e testes físicos (31/12)
+
+- Aba **Treino do dia**: cronômetro, marcar exercícios, descanso, finalizar com o esforço (0 a 10).
+- Aba **Treino**: a equipe monta, edita e apaga os treinos de cada atleta.
+- Aba **Carga**: histórico dos treinos finalizados (exercícios, minutos, esforço). Sem fórmula de carga: no projeto está como "decisão pendente".
+- Aba **Performance Física**: 9 categorias de testes, IMC calculado e diferença para a avaliação anterior.
+- Movimentos de entrada nas telas e abas e toque nos botões.
+- Atletas de demonstração têm um treino de exemplo.
+- Ainda falta do projeto do Muse: bioimpedância com anexo, biblioteca de exercícios com vídeo, gráficos, fisiologia, nutrição.
+- O app Android precisa de nova versão para receber isso.

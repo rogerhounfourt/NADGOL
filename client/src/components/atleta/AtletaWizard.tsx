@@ -107,7 +107,7 @@ export default function AtletaWizard({ atleta, ficha, classes, role, onClose }: 
           <div style={{ height: '100%', width: `${((i + 1) / etapas.length) * 100}%`, background: VERMELHO, borderRadius: '2px', transition: 'width 200ms' }} />
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+        <div key={etapa} className="nadgol-entra" style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
           {etapa === 'Foto e nome' && (<>
             <FotoUpload nome={v.nome} atual={atleta?.photo} value={foto} onChange={setFoto} />
             {texto('Nome completo *', v.nome, set('nome'), { maxLength: 120, placeholder: 'Nome do atleta' })}

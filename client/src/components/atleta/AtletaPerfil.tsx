@@ -2,28 +2,28 @@
 import { useState } from 'react';
 import { Camera, ChevronLeft, Pencil, Trash2 } from 'lucide-react';
 import AvatarAtleta from '@/components/AvatarAtleta';
-import FormModal from '@/components/FormModal';
 import { getAge, getCategory, type Athlete, type UserRole } from '@/lib/data';
-import { useAthleteFees, useCreatePhysicalEval, useJourney, usePhysicalEvals, useSaveFicha } from '@/lib/queries';
+import { useAthleteFees, useJourney, useSaveFicha, useSessoes, useTreinos } from '@/lib/queries';
+import AbaFisica from './AbaFisica';
+import { AbaCarga, AbaFichasDeTreino, AbaTreinoDoDia } from './AbaTreino';
 import { MATERIAS, NOTA_MINIMA, QUALIDADES_FISICAS, mediaNotas, type Ficha } from '@/lib/ficha';
-import { Bloco, FONTE, Numero, VERMELHO, botao, campo, duasColunas, rotulo } from './ui';
+import { Bloco, FONTE, Numero, VERMELHO, apoio, botao, campo, duasColunas, rotulo, titulo } from './ui';
 import { STATUS_ATLETA } from './status';
 
 const data = (d?: string) => (d ? new Date(`${d}T12:00:00`).toLocaleDateString('pt-BR') : '—');
-const titulo: React.CSSProperties = { fontFamily: FONTE, fontWeight: 800, fontSize: '18px', color: '#fff', textTransform: 'uppercase' };
-const apoio: React.CSSProperties = { fontFamily: FONTE, fontSize: '13px', color: 'rgba(255,255,255,0.5)' };
-
 export default function AtletaPerfil({ atleta, ficha, fichaErro, role, jogos, onBack, onEdit, onDeactivate }: {
   atleta: Athlete; ficha?: Ficha; fichaErro: boolean; role: UserRole; jogos?: number;
   onBack: () => void; onEdit?: () => void; onDeactivate?: () => void;
 }) {
   const equipe = role === 'admin' || role === 'coach';
-  const abas = ['Ficha', 'Performance Física', 'Boletim', ...(role === 'admin' || role === 'parent' ? ['Financeiro'] : []), 'Jornada'];
+  const abas = ['Treino do dia', 'Ficha', 'Treino', 'Performance Física', 'Boletim', ...(role === 'admin' || role === 'parent' ? ['Financeiro'] : []), 'Carga', 'Jornada'];
+  const treinos = useTreinos(atleta.id);
+  const sessoes = useSessoes(atleta.id);
   const [aba, setAba] = useState('Ficha');
   const st = STATUS_ATLETA[atleta.status];
 
   return (
-    <div style={{ padding: '16px', maxWidth: '760px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+    <div className="nadgol-entra" style={{ padding: '16px', maxWidth: '760px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '14px' }}>
       <div><button onClick={onBack} style={{ ...botao(false), display: 'inline-flex', alignItems: 'center', gap: '4px' }}><ChevronLeft size={16} /> Voltar</button></div>
 
       <div className="nadgol-card" style={{ padding: '18px', borderLeft: `4px solid ${VERMELHO}` }}>
@@ -38,10 +38,12 @@ export default function AtletaPerfil({ atleta, ficha, fichaErro, role, jogos, on
             <span style={{ display: 'inline-block', marginTop: '6px', fontFamily: FONTE, fontSize: '11px', color: st.cor, background: st.fundo, padding: '3px 10px', borderRadius: '999px' }}>{st.nome}</span>
           </div>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '8px', marginTop: '18px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px 8px', marginTop: '18px' }}>
           <Numero titulo="Peso (kg)" valor={atleta.weight || '—'} />
           <Numero titulo="Altura (cm)" valor={atleta.height || '—'} />
           <Numero titulo="Jogos" valor={jogos ?? '—'} />
+          <Numero titulo="Treinos feitos" valor={sessoes.data?.length ?? '—'} />
+          <Numero titulo="Fichas de treino" valor={treinos.data?.length ?? '—'} />
           <Numero titulo="Presença" valor={`${atleta.attendance ?? 0}%`} />
         </div>
         {!!ficha?.momentos?.length && (
@@ -57,11 +59,16 @@ export default function AtletaPerfil({ atleta, ficha, fichaErro, role, jogos, on
 
       {fichaErro && (aba === 'Ficha' || aba === 'Boletim') && <p role="alert" style={apoio}>A ficha complementar ainda não está disponível no banco de dados.</p>}
 
+      <div key={aba} className="nadgol-entra" style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+      {aba === 'Treino do dia' && <AbaTreinoDoDia atletaId={atleta.id} />}
+      {aba === 'Treino' && <AbaFichasDeTreino atletaId={atleta.id} equipe={equipe} />}
+      {aba === 'Carga' && <AbaCarga atletaId={atleta.id} />}
       {aba === 'Ficha' && <AbaFicha atleta={atleta} ficha={ficha} onEdit={onEdit} onDeactivate={onDeactivate} />}
       {aba === 'Performance Física' && <AbaFisica atleta={atleta} equipe={equipe} />}
       {aba === 'Boletim' && <AbaBoletim atletaId={atleta.id} ficha={ficha} equipe={equipe} />}
       {aba === 'Financeiro' && <AbaFinanceiro atletaId={atleta.id} />}
       {aba === 'Jornada' && <AbaJornada atletaId={atleta.id} />}
+      </div>
     </div>
   );
 }
@@ -113,44 +120,6 @@ function AbaFicha({ atleta, ficha, onEdit, onDeactivate }: { atleta: Athlete; fi
       </div>
     )}
     {onDeactivate && <button onClick={onDeactivate} style={{ ...botao(false), alignSelf: 'flex-start', color: '#ff5555', display: 'inline-flex', alignItems: 'center', gap: '8px' }}><Trash2 size={14} /> Desativar aluno</button>}
-  </>);
-}
-
-function AbaFisica({ atleta, equipe }: { atleta: Athlete; equipe: boolean }) {
-  const { data: avals = [], isLoading, isError } = usePhysicalEvals(atleta.id);
-  const criar = useCreatePhysicalEval();
-  const [novo, setNovo] = useState(false);
-  return (<>
-    {equipe && <button onClick={() => setNovo(true)} style={{ ...botao(true), alignSelf: 'flex-start' }}>+ Registrar avaliação</button>}
-    {isLoading && <p style={apoio}>Carregando...</p>}
-    {isError && <p role="alert" style={apoio}>Não foi possível carregar as avaliações.</p>}
-    {!isLoading && !isError && !avals.length && <p style={apoio}>Nenhuma avaliação física registrada.</p>}
-    {[...avals].reverse().map(a => (
-      <div key={a.id} className="nadgol-card" style={{ padding: '16px' }}>
-        <p style={{ ...rotulo, color: VERMELHO }}>{data(a.data)}</p>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(76px, 1fr))', gap: '8px' }}>
-          <Numero titulo="Peso (kg)" valor={a.peso ?? '—'} />
-          <Numero titulo="Altura (cm)" valor={a.altura ?? '—'} />
-          <Numero titulo="VO2máx" valor={a.vo2 ?? '—'} />
-          <Numero titulo="Velocidade" valor={a.velocidade ?? '—'} />
-          <Numero titulo="Resistência" valor={a.resistencia ?? '—'} />
-        </div>
-      </div>
-    ))}
-    {novo && (
-      <FormModal title="Avaliação física" saving={criar.isPending} onClose={() => setNovo(false)}
-        initial={{ data: new Date().toLocaleDateString('en-CA') }}
-        fields={[
-          { name: 'data', label: 'Data', type: 'date', required: true },
-          { name: 'peso', label: 'Peso (kg)', type: 'number', half: true },
-          { name: 'altura', label: 'Altura (cm)', type: 'number', half: true },
-          { name: 'vo2', label: 'VO2máx', type: 'number', half: true },
-          { name: 'velocidade', label: 'Velocidade', type: 'number', half: true },
-          { name: 'resistencia', label: 'Resistência', type: 'number', half: true },
-        ]}
-        onSubmit={v => criar.mutate({ atletaId: atleta.id, data: v.data, peso: v.peso, altura: v.altura, vo2: v.vo2, velocidade: v.velocidade, resistencia: v.resistencia }, { onSuccess: () => setNovo(false) })}
-      />
-    )}
   </>);
 }
 

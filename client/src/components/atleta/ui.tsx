@@ -53,3 +53,6 @@ export function Numero({ titulo, valor }: { titulo: string; valor: ReactNode }) 
 }
 
 export const duasColunas: React.CSSProperties = { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '10px' };
+
+export const titulo: React.CSSProperties = { fontFamily: FONTE, fontWeight: 800, fontSize: '18px', color: '#fff', textTransform: 'uppercase' };
+export const apoio: React.CSSProperties = { fontFamily: FONTE, fontSize: '13px', color: 'rgba(255,255,255,0.5)' };

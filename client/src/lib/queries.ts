@@ -2,6 +2,7 @@
 // As telas recebem os mesmos formatos de antes (Athlete, TrainingClass...),
 // então o layout não muda. No modo demonstração, devolve os dados de exemplo.
 import type { Ficha } from './ficha';
+import { numero } from './testes';
 import type { Linha as LinhaPreMatricula } from './prematricula';
 import { useEffect } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -1076,7 +1077,7 @@ export function useSaveMatchStats() {
 // ----------------------------------------------------------------------------
 // Performance: avaliações físicas e avaliações técnicas/táticas/mentais
 // ----------------------------------------------------------------------------
-export interface AvalFisica { id: string; data: string; peso: number | null; altura: number | null; vo2: number | null; velocidade: number | null; resistencia: number | null }
+export interface AvalFisica { id: string; data: string; peso: number | null; altura: number | null; vo2: number | null; velocidade: number | null; resistencia: number | null; periodo?: string; responsavel?: string; observacoes?: string; extras?: Record<string, number> }
 export type TipoAvaliacao = 'tecnica' | 'tatica' | 'fisica' | 'mentalidade' | 'disciplina';
 export const TIPO_AVALIACAO: Record<TipoAvaliacao, string> = { tecnica: 'Técnica', tatica: 'Tático', fisica: 'Físico', mentalidade: 'Mental', disciplina: 'Disciplina' };
 export interface Avaliacao { id: string; tipo: TipoAvaliacao; data: string; nota: number | null; comentario: string | null }
@@ -1090,9 +1091,12 @@ export function usePhysicalEvals(atletaId: string) {
     enabled: !demo && !!atletaId,
     queryFn: async (): Promise<AvalFisica[]> => {
       const { data, error } = await supabase.from('nadgol_avaliacoes_fisicas')
-        .select('id, data, peso_kg, altura_cm, vo2, velocidade, resistencia').eq('atleta_id', atletaId).order('data').limit(60);
+        .select('id, data, peso_kg, altura_cm, vo2, velocidade, resistencia, periodo, responsavel, observacoes, extras').eq('atleta_id', atletaId).order('data').limit(60);
       falha(error);
-      return (data ?? []).map((r: any) => ({ id: r.id, data: r.data, peso: numOuNull(r.peso_kg), altura: numOuNull(r.altura_cm), vo2: numOuNull(r.vo2), velocidade: numOuNull(r.velocidade), resistencia: numOuNull(r.resistencia) }));
+      return (data ?? []).map((r: any) => ({
+        id: r.id, data: r.data, peso: numOuNull(r.peso_kg), altura: numOuNull(r.altura_cm), vo2: numOuNull(r.vo2), velocidade: numOuNull(r.velocidade), resistencia: numOuNull(r.resistencia),
+        periodo: r.periodo ?? undefined, responsavel: r.responsavel ?? undefined, observacoes: r.observacoes ?? undefined, extras: r.extras ?? undefined,
+      }));
     },
   });
 }
@@ -1101,16 +1105,83 @@ export function useCreatePhysicalEval() {
   const { escolaId, demo, userId } = useEscola();
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async (v: { atletaId: string; data: string; peso?: string; altura?: string; vo2?: string; velocidade?: string; resistencia?: string }) => {
+    mutationFn: async (v: { atletaId: string; data: string; peso?: string; altura?: string; vo2?: string; velocidade?: string; resistencia?: string; periodo?: string; responsavel?: string; observacoes?: string; extras?: Record<string, number> }) => {
       if (demo) { avisoDemo(); return; }
-      const n = (x?: string) => (x === undefined || x === '' ? null : Number(x));
+      const n = (x?: string) => numero(x);
       const { error } = await supabase.from('nadgol_avaliacoes_fisicas').insert({
         escola_id: escolaId, atleta_id: v.atletaId, data: v.data, peso_kg: n(v.peso), altura_cm: n(v.altura),
         vo2: n(v.vo2), velocidade: n(v.velocidade), resistencia: n(v.resistencia), registrado_por: userId,
+        periodo: v.periodo || null, responsavel: v.responsavel || null, observacoes: v.observacoes || null, extras: v.extras ?? null,
       });
       falha(error);
     },
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ['aval-fisicas'] }); toast.success('Avaliação física registrada.'); },
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ['aval-fisicas'] }); qc.invalidateQueries({ queryKey: ['metricas'] }); if (!demo) toast.success('Avaliação física registrada.'); },
+    onError: erroPadrao,
+  });
+}
+
+// ----------------------------------------------------------------------------
+// Fichas de treino e sessões feitas
+// ----------------------------------------------------------------------------
+export interface Exercicio { bloco?: string; nome: string; series?: string; descansoSeg?: number; obs?: string; video?: string }
+export interface Treino { id: string; titulo: string; foco?: string; exercicios: Exercicio[] }
+export interface Sessao { id: string; titulo: string; data: string; feitos: number; total: number; duracaoMin: number; esforco: number | null }
+
+export function useTreinos(atletaId: string) {
+  const { demo } = useEscola();
+  return useQuery({
+    queryKey: ['treinos', atletaId],
+    enabled: !demo && !!atletaId,
+    queryFn: async (): Promise<Treino[]> => {
+      const { data, error } = await supabase.from('nadgol_treinos').select('id, titulo, foco, exercicios').eq('atleta_id', atletaId).order('criado_em').limit(30);
+      falha(error);
+      return (data ?? []).map((r: any) => ({ id: r.id, titulo: r.titulo, foco: r.foco ?? undefined, exercicios: r.exercicios ?? [] }));
+    },
+  });
+}
+
+export function useSaveTreino() {
+  const { escolaId, demo } = useEscola();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ atletaId, treino, apagar }: { atletaId: string; treino: Omit<Treino, 'id'> & { id?: string }; apagar?: boolean }) => {
+      if (demo) { avisoDemo(); return; }
+      const linha = { titulo: treino.titulo.trim(), foco: treino.foco?.trim() || null, exercicios: treino.exercicios };
+      const r = apagar ? await supabase.from('nadgol_treinos').delete().eq('id', treino.id!)
+        : treino.id ? await supabase.from('nadgol_treinos').update(linha).eq('id', treino.id)
+        : await supabase.from('nadgol_treinos').insert({ ...linha, escola_id: escolaId, atleta_id: atletaId });
+      falha(r.error);
+    },
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ['treinos'] }); if (!demo) toast.success('Treino salvo.'); },
+    onError: erroPadrao,
+  });
+}
+
+export function useSessoes(atletaId: string) {
+  const { demo } = useEscola();
+  return useQuery({
+    queryKey: ['sessoes', atletaId],
+    enabled: !demo && !!atletaId,
+    queryFn: async (): Promise<Sessao[]> => {
+      const { data, error } = await supabase.from('nadgol_treino_sessoes').select('id, titulo, data, feitos, total, duracao_min, esforco').eq('atleta_id', atletaId).order('data', { ascending: false }).order('criado_em', { ascending: false }).limit(100);
+      falha(error);
+      return (data ?? []).map((r: any) => ({ id: r.id, titulo: r.titulo, data: r.data, feitos: r.feitos, total: r.total, duracaoMin: r.duracao_min, esforco: r.esforco }));
+    },
+  });
+}
+
+export function useRegistrarSessao() {
+  const { escolaId, demo } = useEscola();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (v: Omit<Sessao, 'id' | 'data'> & { atletaId: string }) => {
+      if (demo) { avisoDemo(); return; }
+      const { error } = await supabase.from('nadgol_treino_sessoes').insert({
+        escola_id: escolaId, atleta_id: v.atletaId, titulo: v.titulo, data: hojeISO(), feitos: v.feitos, total: v.total, duracao_min: v.duracaoMin, esforco: v.esforco,
+      });
+      falha(error);
+    },
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ['sessoes'] }); if (!demo) toast.success('Treino finalizado.'); },
     onError: erroPadrao,
   });
 }
